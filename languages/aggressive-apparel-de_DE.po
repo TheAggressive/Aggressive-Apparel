@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Aggressive Apparel 1.164.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aggressive-"
 "apparel\n"
-"POT-Creation-Date: 2026-11-26T07:02:04+00:00\n"
+"POT-Creation-Date: 2026-11-29T19:57:14+00:00\n"
 "PO-Revision-Date: 2026-07-18T08:28:48+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -7248,7 +7248,7 @@ msgid "Shop all hoodies"
 msgstr "Alle Hoodies ansehen"
 
 #. Auto-translated (aa-mt) via deepl — review before release.
-#: patterns/editorial-hoodies-feature.php:62
+#: patterns/editorial-hoodies-feature.php:66
 #, aa-mt
 msgid "Hoodies lineup"
 msgstr "Hoodies-Sortiment"
@@ -8831,14 +8831,14 @@ msgstr "Schmaler horizontaler Streifen mit Angaben zur Bestellfrist für Versand
 msgid "[Order cutoff and dispatch time. Match your fulfilment.]"
 msgstr "[Bestellschluss und Versandzeitpunkt. Passen Sie Ihre Auftragsabwicklung entsprechend an.]"
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: patterns/pdp-delivery-estimate.php:26
 #, aa-mt
 msgid "[Free shipping threshold. Match your shipping settings.]"
-msgstr ""
+msgstr "[Schwellenwert für kostenlosen Versand. Passen Sie Ihre Versandeinstellungen entsprechend an.]"
 
 #: patterns/pdp-delivery-estimate.php:30
 #, aa-mt
-#| msgid "What is your return policy?"
 msgid "[Return window. Match your return policy.]"
 msgstr "Wie lauten Ihre Rückgabebedingungen?"
 
@@ -8859,10 +8859,11 @@ msgstr "Ausverkaufter / vorbestellbarer Begleitstreifen mit einem Text, der Drin
 msgid "Get notified when it's back"
 msgstr "Benachrichtigung erhalten, sobald es wieder verfügbar ist"
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: patterns/pdp-notify-me-strip.php:24
 #, aa-mt
 msgid "Leave your email and we'll tell you when this size is back."
-msgstr ""
+msgstr "Geben Sie Ihre E-Mail-Adresse an, dann informieren wir Sie, sobald diese Größe wieder vorrätig ist."
 
 #: patterns/pdp-notify-me-strip.php:36
 #, aa-mt
@@ -9183,10 +9184,11 @@ msgstr "Ausführliche Seite zu den Rückgabe- und Umtauschbedingungen mit einer 
 msgid "Returns &amp; Exchanges"
 msgstr "Rückgabe und Umtausch"
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: patterns/return-policy.php:20
 #, aa-mt
 msgid "Changed your mind? Here is how returns work."
-msgstr ""
+msgstr "Hast du es dir anders überlegt? Hier erfährst du, wie die Rückgabe funktioniert."
 
 #: patterns/return-policy.php:24
 #, aa-mt
@@ -9336,7 +9338,6 @@ msgstr "Wie passt das zusammen?"
 
 #: patterns/size-fit-finder.php:20
 #, aa-mt
-#| msgid "Pick a size to see its measurements."
 msgid "Pick the silhouette you want. Each one has its own measurements."
 msgstr "Wählen Sie eine Größe aus, um die Maße anzuzeigen."
 
@@ -9363,9 +9364,6 @@ msgstr "Am Körper konisch zulaufend mit einer klaren Linie. Liegt eng an, ohne 
 
 #: patterns/size-fit-finder.php:96
 #, aa-mt
-#| msgid ""
-#| "Dropped shoulders, extended body, and extra volume. The streetwear "
-#| "silhouette — size down one for a less dramatic drape."
 msgid "Dropped shoulders, extended body, and extra volume. The oversized silhouette — size down one for a less dramatic drape."
 msgstr "Tief sitzende Schultern, verlängerter Schnitt und zusätzliches Volumen. Die Streetwear-Silhouette – wählen Sie eine Nummer kleiner, um den Fall weniger dramatisch zu gestalten."
 
@@ -9727,7 +9725,6 @@ msgstr "Benachrichtigungen bei leerem Warenkorb und „Weiter stöbern“-CTA f�
 
 #: patterns/template-cart-empty.php:15
 #, aa-mt
-#| msgid "Your wishlist is empty."
 msgid "Your cart is empty."
 msgstr "Deine Wunschliste ist leer."
 
@@ -9755,10 +9752,11 @@ msgctxt "Pattern description"
 msgid "Cross-sell heading on the filled cart template."
 msgstr "Überschrift „Cross-Selling“ in der Vorlage für den gefüllten Warenkorb."
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: patterns/template-cart-upsell-heading.php:15
 #, aa-mt
 msgid "Add to your order"
-msgstr ""
+msgstr "Zur Bestellung hinzufügen"
 
 #: patterns/template-checkout-heading.php
 #, aa-mt
@@ -9832,7 +9830,6 @@ msgstr "Überschrift über den „Ähnlichen Produkten“ in der Einzelproduktvo
 
 #: patterns/template-related-products-heading.php:15
 #, aa-mt
-#| msgid "You Might Like"
 msgid "You might also like"
 msgstr "Das könnte Ihnen gefallen"
 
@@ -10312,10 +10309,11 @@ msgstr "Für später gespeichert"
 msgid "Your wishlist"
 msgstr "Deine Wunschliste"
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: src/blocks-interactivity/wishlist/render.php:98
 #, aa-mt
 msgid "Everything you’ve saved, in one place."
-msgstr ""
+msgstr "Alles, was Sie gespeichert haben, an einem Ort."
 
 #. Auto-translated (aa-mt) via deepl — review before release.
 #: src/blocks-interactivity/wishlist/render.php:114
@@ -11752,40 +11750,33 @@ msgctxt "Space size name"
 msgid "Display Giant"
 msgstr "Display-Riese"
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: theme.json
 #, aa-mt
 msgctxt "Space size name"
 msgid "Gutter"
-msgstr ""
+msgstr "Dachrinne"
 
 #: theme.json
 #, aa-mt
-#| msgctxt "Style variation name"
-#| msgid "Section: Surface"
 msgctxt "Space size name"
 msgid "Section: Compact"
 msgstr "Abschnitt: Oberfläche"
 
 #: theme.json
 #, aa-mt
-#| msgctxt "Style variation name"
-#| msgid "Section: Surface"
 msgctxt "Space size name"
 msgid "Section: Standard"
 msgstr "Abschnitt: Oberfläche"
 
 #: theme.json
 #, aa-mt
-#| msgctxt "Style variation name"
-#| msgid "Section: Editorial Dark"
 msgctxt "Space size name"
 msgid "Section: Editorial"
 msgstr "Rubrik: Leitartikel „Dark“"
 
 #: theme.json
 #, aa-mt
-#| msgctxt "Style variation name"
-#| msgid "Section: Surface"
 msgctxt "Space size name"
 msgid "Section: Immersive"
 msgstr "Abschnitt: Oberfläche"
@@ -11810,7 +11801,6 @@ msgstr "Schwarz"
 
 #: theme.json
 #, aa-mt
-#| msgid "Product Page"
 msgctxt "Color name"
 msgid "Product Media"
 msgstr "Produktseite"
@@ -12187,23 +12177,21 @@ msgctxt "Font size name"
 msgid "Fluid XXXXXXXXX-Large"
 msgstr "Fluid XXXXXXXXX – Large"
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: theme.json
 #, aa-mt
 msgctxt "Font size name"
 msgid "Lead"
-msgstr ""
+msgstr "Blei"
 
 #: theme.json
 #, aa-mt
-#| msgctxt "Template part name"
-#| msgid "Header"
 msgctxt "Font size name"
 msgid "Headline"
 msgstr "Kopfzeile"
 
 #: theme.json
 #, aa-mt
-#| msgid "Display"
 msgctxt "Font size name"
 msgid "Display"
 msgstr "Anzeige"
@@ -12240,16 +12228,16 @@ msgstr "Markenausstrahlung"
 
 #: theme.json
 #, aa-mt
-#| msgid "Campaign Film"
 msgctxt "Aspect ratio name"
 msgid "Campaign (21:9)"
 msgstr "Kampagnenfilm"
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: theme.json
 #, aa-mt
 msgctxt "Aspect ratio name"
 msgid "Editorial Portrait (4:5)"
-msgstr ""
+msgstr "Redaktionelles Porträt (4:5)"
 
 #: theme.json
 #, aa-mt
@@ -12271,23 +12259,23 @@ msgstr "Mobile Navigation"
 
 #: theme.json
 #, aa-mt
-#| msgctxt "Pattern title"
-#| msgid "Homepage Brand Led"
 msgctxt "Template part name"
 msgid "Homepage campaign image"
 msgstr "Startseite Marke LED"
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: theme.json
 #, aa-mt
 msgctxt "Template part name"
 msgid "Featured drop campaign image"
-msgstr ""
+msgstr "Bild der aktuellen Drop-Kampagne"
 
+#. Auto-translated (aa-mt) via deepl — review before release.
 #: theme.json
 #, aa-mt
 msgctxt "Template part name"
 msgid "Defiance Division campaign image"
-msgstr ""
+msgstr "Kampagnenbild zur „Defiance Division“"
 
 #: theme.json
 #, aa-mt

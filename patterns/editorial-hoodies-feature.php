@@ -47,9 +47,12 @@ if ( 0 === $aa_count ) {
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
+<!-- wp:group {"metadata":{"name":"Lineup band"},"align":"wide","className":"aa-scheme-light","style":{"spacing":{"padding":{"top":"var:preset|spacing|5","bottom":"var:preset|spacing|5"}}},"backgroundColor":"product-media","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide aa-scheme-light has-product-media-background-color has-background" style="padding-top:var(--wp--preset--spacing--5);padding-bottom:var(--wp--preset--spacing--5)">
 <?php
 // Garments side by side on one studio band (aa-grid-lineup): a range read
-// as one uniform. More than four scroll as a rail.
+// as one uniform. More than four scroll as a rail. The band's paint and
+// padding are the group's own block settings, so the editor restyles it.
 $aa_grid = Editorial_Product_Grid::markup(
 	array(
 		'query_id' => 308,
@@ -59,10 +62,13 @@ $aa_grid = Editorial_Product_Grid::markup(
 		'term'     => $aa_term,
 		'rail'     => $aa_count > 4,
 		'lineup'   => true,
+		'align'    => '',
 		'label'    => __( 'Hoodies lineup', 'aggressive-apparel' ),
 	)
 );
 echo $aa_grid; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup; attributes encoded by core's serializer, classes escaped.
 ?>
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->

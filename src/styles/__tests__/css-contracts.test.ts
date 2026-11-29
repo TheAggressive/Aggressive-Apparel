@@ -1350,6 +1350,55 @@ describe( 'fixed-scheme editorial sections', () => {
 	} );
 } );
 
+describe( 'editor-owned paint', () => {
+	it( 'leaves the lineup band’s paint and padding to its group block', async () => {
+		const blocks = await CompiledCss.load(
+			'src/styles/woocommerce/blocks.css'
+		);
+		const paint = blocks
+			.all()
+			.filter(
+				( d ) =>
+					d.selector.includes( '.aa-grid-lineup' ) &&
+					/^(background(-color)?|color|color-scheme|padding(-block|-inline)?)$/.test(
+						d.prop
+					) &&
+					! d.selector.includes( '.aa-editorial-card' )
+			);
+
+		expect( paint ).toEqual( [] );
+	} );
+
+	it( 'lets a link colour set in the editor win over the Shop by line names', async () => {
+		const chapters = await CompiledCss.load(
+			'src/styles/components/editorial-chapters.css'
+		);
+		const colours = chapters
+			.all()
+			.filter(
+				( d ) =>
+					d.prop === 'color' &&
+					d.selector.includes( '.aa-line-index__name' )
+			);
+
+		expect( colours.length ).toBeGreaterThan( 0 );
+		for ( const d of colours ) {
+			// The link itself sits in :where(): at most one class counts.
+			expect( d.selector ).toMatch( /:where\(a\)/ );
+		}
+		// The other rows step back by opacity, never a colour.
+		expect(
+			chapters
+				.all()
+				.some(
+					( d ) =>
+						d.prop === 'opacity' &&
+						d.selector.includes( ':not(:hover,:focus-within)' )
+				)
+		).toBe( true );
+	} );
+} );
+
 describe( 'mini-cart line items', () => {
 	it( 'keep a gutter between the photo, the details and the line total', async () => {
 		const miniCart = await CompiledCss.load(

@@ -127,9 +127,6 @@
 		overflow-wrap: anywhere;
 
 		& a {
-			color: inherit;
-			text-decoration: none;
-
 			&::after {
 				content: "";
 				position: absolute;
@@ -142,14 +139,12 @@
 		}
 	}
 
-	&:hover .aa-line-index__name a {
-		color: var(--wp--preset--color--accent);
-	}
-
+	& .aa-line-index__name,
 	& .aa-line-index__name a,
 	& .aa-line-index__thumb {
 		transition:
 			color var(--aa-duration-normal) var(--aa-ease-default),
+			opacity var(--aa-duration-normal) var(--aa-ease-default),
 			padding var(--aa-duration-slow) var(--aa-ease-enter),
 			translate var(--aa-duration-slow) var(--aa-ease-enter);
 	}
@@ -238,14 +233,30 @@
 	}
 }
 
+/* The names' colour is the editor's: a Link colour (or link hover colour)
+   set on the heading or the section wins (block link styles are 0,1,1 and
+   up). Without one, a name takes the heading's colour rather than the site's
+   default link style (0,0,1). */
+.aa-line-index__name :where(a) {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The link covers its whole row (its ::after), so hovering the row hovers
+   it. 0,2,0: above the site's link hover (0,1,1), below a link hover colour
+   set on the block (0,2,1). */
+.aa-line-index__name :where(a):hover {
+	color: var(--wp--preset--color--accent);
+}
+
 .wp-block-group.aa-line-index__rows:has(
 		> .aa-line-index__row:is(:hover, :focus-within)
 	)
 	> .aa-line-index__row:not(:hover, :focus-within)
-	.aa-line-index__name
-	a {
-	/* Steps back in either scheme while staying about 3:1. */
-	color: color-mix(in oklch, currentcolor 45%, transparent);
+	.aa-line-index__name {
+	/* Steps back whatever colour the editor gave the names (opacity, not a
+	   colour, so it never overrides one), staying about 3:1. */
+	opacity: 0.45;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

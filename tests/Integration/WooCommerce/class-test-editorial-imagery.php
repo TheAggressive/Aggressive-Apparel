@@ -419,7 +419,14 @@ class Test_Editorial_Imagery extends WP_UnitTestCase {
 		);
 		$this->create_product( array( 'category' => $hoodies->term_id ) );
 
-		$grid = $this->find_all( parse_blocks( $this->render_pattern( 'editorial-hoodies-feature' ) ), 'woocommerce/product-collection' )[0];
+		$blocks = parse_blocks( $this->render_pattern( 'editorial-hoodies-feature' ) );
+		$band   = $this->find_block( $blocks, static fn( array $b ): bool => 'Lineup band' === ( $b['attrs']['metadata']['name'] ?? '' ) );
+		$this->assertNotNull( $band, 'The studio band is a group the editor can restyle.' );
+		$this->assertSame( 'product-media', $band['attrs']['backgroundColor'] );
+		$this->assertSame( 'aa-scheme-light', $band['attrs']['className'] );
+		$this->assertSame( 'woocommerce/product-collection', $band['innerBlocks'][0]['blockName'], 'The lineup sits on it.' );
+
+		$grid = $this->find_all( $blocks, 'woocommerce/product-collection' )[0];
 		$this->assertSame( 1, $grid['attrs']['query']['perPage'] );
 		$this->assertSame( 3, $grid['attrs']['displayLayout']['columns'] );
 		$this->assertStringContainsString( 'aa-grid-lineup', $grid['attrs']['className'] );

@@ -128,17 +128,13 @@
 	}
 }
 
-/* Lineup (className `aa-grid-lineup`): the cards side by side with no gap
-   on one continuous studio band, names centred below, so a range reads as
-   one uniform. */
+/* Lineup (className `aa-grid-lineup`): the cards side by side with no gap,
+   names centred below, so a range reads as one uniform. Only layout here:
+   the studio band behind it (background, padding, light scheme) is the
+   wrapping group's own block settings, so the editor can restyle it. */
 .aa-grid-lineup .wp-block-woocommerce-product-template {
 	/* stylelint-disable-next-line length-zero-no-unit -- feeds calc() track sums, which need a length. */
 	--aa-product-grid-gap: 0px;
-
-	padding-block: var(--wp--preset--spacing--5);
-	background-color: var(--aa-product-media-surface);
-	color-scheme: light;
-	color: var(--wp--preset--color--foreground);
 
 	& .aa-editorial-card {
 		padding-inline: var(--wp--preset--spacing--2);

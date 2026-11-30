@@ -78,7 +78,7 @@
 		"@wordpress/keycodes": "^4.57.0",
 		"@wordpress/notices": "^5.57.0",
 		"@wordpress/plugins": "7.57.0",
-		"@wordpress/prettier-config": "5.1.0",
+		"@wordpress/prettier-config": "5.2.0",
 		"@wordpress/scripts": "^33.0.0",
 		"@wordpress/stylelint-config": "^24.3.0",
 		"@wordpress/url": "^4.57.0",

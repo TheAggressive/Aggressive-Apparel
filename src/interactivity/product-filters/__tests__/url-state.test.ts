@@ -426,6 +426,16 @@ describe( 'audience landing paths', () => {
 		expect( state.selectedSizes ).toEqual( [ 'm' ] );
 	} );
 
+	it( 'keeps gender on the shared hoodie archive', () => {
+		const state = audienceState();
+		const path = '/shop/hoodies/?gender=womens';
+		applyUrlState( state, visitPath( path ) );
+		expect( state.selectedCollections ).toEqual( [ 'womens' ] );
+		expect( buildFilterUrl( state, [] ) ).toBe( path );
+		state.selectedCollections = [];
+		expect( buildFilterUrl( state, [] ) ).toBe( '/shop/hoodies/' );
+	} );
+
 	it( 'writes one audience into the path', () => {
 		const state = audienceState( { selectedCollections: [ 'mens' ] } );
 		expect( buildFilterUrl( state, [] ) ).toBe( '/shop/mens/' );

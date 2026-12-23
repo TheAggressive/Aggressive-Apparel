@@ -38,7 +38,7 @@ final class Product_Filter_Renderer {
 		if ( ! empty( $data['collectionTerms'] ) ) {
 			$bar .= $this->build_bar_dropdown(
 				'collection',
-				__( 'Collection', 'aggressive-apparel' ),
+				__( 'Gender', 'aggressive-apparel' ),
 				'state.isCollectionDropdownOpen',
 			);
 		}
@@ -140,8 +140,8 @@ final class Product_Filter_Renderer {
 
 		// Collection: the audience a garment is cut for.
 		if ( ! empty( $data['collectionTerms'] ) ) {
-			$this->render_section_start( 'collection', __( 'Collection', 'aggressive-apparel' ) );
-			echo '<div class="aa-product-filters__collection-list" role="group" aria-label="' . esc_attr__( 'Filter by collection', 'aggressive-apparel' ) . '">';
+			$this->render_section_start( 'collection', __( 'Gender', 'aggressive-apparel' ) );
+			echo '<div class="aa-product-filters__collection-list" role="group" aria-label="' . esc_attr__( 'Filter by gender', 'aggressive-apparel' ) . '">';
 			foreach ( $data['collectionTerms'] as $collection ) {
 				printf(
 					'<button class="aa-product-filters__collection-chip aa-choice-pill" data-wp-on--click="actions.toggleCollection" data-filter-value="%s" aria-pressed="false" aria-label="%s"><span class="aa-product-filters__collection-chip-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><polyline points="2.5 6.5 5 9 9.5 3.5"/></svg></span><span class="aa-product-filters__collection-chip-name">%s</span></button>',

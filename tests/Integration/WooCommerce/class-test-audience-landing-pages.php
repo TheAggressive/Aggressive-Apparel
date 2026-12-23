@@ -231,6 +231,21 @@ class Test_Audience_Landing_Pages extends WP_UnitTestCase {
 		$this->assertSame( array(), Audience_Landing_Pages::audiences() );
 	}
 
+	/** Old hoodie links retain gender without publishing duplicate archives. */
+	public function test_shared_hoodie_archive(): void {
+		$id  = $this->category( 'hoodies', 'Hoodies' );
+		$men = $this->product( $id, array( 'mens' ) );
+		$this->product( $id, array( 'womens' ) );
+		$legacy = Audience_Landing_Pages::url( 'mens', get_term( $id ) );
+		$target = add_query_arg( 'gender', 'mens', (string) get_term_link( $id ) );
+		$this->visit( $legacy );
+		$this->assertSame( $target, Audience_Landing_Pages::redirect_target() );
+		$this->assertNotContains( $legacy, array_column( Audience_Landing_Pages::sitemap_links(), 'loc' ) );
+		$this->visit( $target, array( 'gender' => 'mens' ) );
+		$this->assertSame( '', Audience_Landing_Pages::redirect_target() );
+		$this->assertSame( array( $men ), $this->listed() );
+	}
+
 	/** The sitemap lists each landing page that has products. */
 	public function test_sitemap_lists_landing_pages_with_products(): void {
 		$tees  = $this->category( 'aud-tees', 'Tees' );

@@ -87,6 +87,10 @@ final class Catalog_Url_Filters {
 
 		// An audience landing page (/shop/mens/t-shirts/) is the archive with
 		// that one Collection picked.
+		if ( is_product_category( 'hoodies' ) && isset( $query['gender'] ) ) {
+			// Reuse the existing global attribute and all product assignments.
+			$query['collection'] = $query['gender'];
+		}
 		$audience = Audience_Landing_Pages::current();
 		if ( '' !== $audience ) {
 			$query['collection'] = $audience;

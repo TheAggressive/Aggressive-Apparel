@@ -239,6 +239,26 @@ final class Audience_Landing_Pages {
 		$category = self::queried_category();
 		$page     = max( 1, (int) get_query_var( 'paged' ) );
 
+		// Hoodies have one archive. Keep old audience routes as inbound links only.
+		if ( null !== $category && 'hoodies' === $category->slug ) {
+			if ( '' === $current && array() === $picked ) {
+				return '';
+			}
+			$archive = get_term_link( $category );
+			if ( ! is_string( $archive ) ) {
+				return '';
+			}
+			if ( $page > 1 ) {
+				global $wp_rewrite;
+				$archive = user_trailingslashit( trailingslashit( $archive ) . $wp_rewrite->pagination_base . '/' . $page, 'paged' );
+			}
+			unset( $query[ self::QUERY_VAR ] );
+			$gender          = is_string( $query['gender'] ?? null ) ? $query['gender'] : '';
+			$query['gender'] = implode( ',', Catalog_Filter_Set::normalize_slugs( $current . ',' . implode( ',', $picked ) . ',' . $gender ) );
+
+			return self::with_query( $archive, $query );
+		}
+
 		if ( '' !== $current ) {
 			// Reached as `?aa_audience=` rather than through its path.
 			$raw = isset( $query[ self::QUERY_VAR ] );
@@ -451,7 +471,7 @@ final class Audience_Landing_Pages {
 			);
 
 			foreach ( is_array( $categories ) ? $categories : array() as $category ) {
-				if ( ! $category instanceof \WP_Term ) {
+				if ( ! $category instanceof \WP_Term || 'hoodies' === $category->slug ) {
 					continue;
 				}
 				$modified = self::last_modified( $audience, $category );

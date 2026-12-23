@@ -239,6 +239,7 @@ export function buildFilterUrl(
 		: [];
 	const landingFilter =
 		landingCategory !== undefined &&
+		landingCategory !== 'hoodies' &&
 		audiences.length === 1 &&
 		!! state.audienceBase &&
 		( state.audiences ?? [] ).includes( audiences[ 0 ] )
@@ -256,7 +257,12 @@ export function buildFilterUrl(
 		if ( filter === archiveAttribute || filter === landingFilter ) continue;
 		const selected = state[ filter.stateKey ];
 		if ( selected.length > 0 )
-			params.set( filter.urlParam, selected.join( ',' ) );
+			params.set(
+				filter === COLLECTION_FILTER && landingCategory === 'hoodies'
+					? 'gender'
+					: filter.urlParam,
+				selected.join( ',' )
+			);
 	}
 	if ( state.priceMin > state.priceRange.min ) {
 		params.set( 'min_price', String( state.priceMin ) );
@@ -296,7 +302,13 @@ export function applyUrlState(
 		] ),
 	];
 	for ( const filter of ATTRIBUTE_FILTERS ) {
-		state[ filter.stateKey ] = ( params.get( filter.urlParam ) || '' )
+		const key =
+			filter === COLLECTION_FILTER &&
+			catFromPath === 'hoodies' &&
+			params.has( 'gender' )
+				? 'gender'
+				: filter.urlParam;
+		state[ filter.stateKey ] = ( params.get( key ) || '' )
 			.split( ',' )
 			.filter( Boolean );
 	}

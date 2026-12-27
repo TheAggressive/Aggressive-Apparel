@@ -410,19 +410,14 @@ class Adaptive_Colors {
 			}
 		}
 
-		if ( empty( $styles ) && empty( $classes ) ) {
+		// Every channel adds a style and a class together, so one check covers both.
+		if ( empty( $styles ) ) {
 			return $block_content;
 		}
 
-		if ( ! empty( $styles ) ) {
-			$block_content = $this->inject_inline_style( $block_content, implode( ';', $styles ) );
-		}
+		$block_content = $this->inject_inline_style( $block_content, implode( ';', $styles ) );
 
-		if ( ! empty( $classes ) ) {
-			$block_content = $this->inject_class_names( $block_content, $classes );
-		}
-
-		return $block_content;
+		return $this->inject_class_names( $block_content, $classes );
 	}
 
 	/**

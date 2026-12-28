@@ -210,6 +210,23 @@ test( 'a product missing from the sitemap fails', async () => {
 	] );
 } );
 
+test( 'a noindex product belongs outside the sitemap', async () => {
+	const result = await checkSite(
+		BASE,
+		store( {
+			...healthy,
+			'/product/tee/': {
+				body: page( {
+					canonical: 'product/tee/',
+					head: '<meta name="robots" content="noindex, follow">',
+				} ),
+			},
+			'/s.xml': { body: `<urlset>${ entry( 'shop/' ) }</urlset>` },
+		} )
+	);
+	assert.deepEqual( result.failures, [] );
+} );
+
 test( 'every page of the catalog is read', async () => {
 	const many = Array.from( { length: 101 }, ( _, i ) => ( {
 		permalink: `${ BASE }product/p${ i }/`,

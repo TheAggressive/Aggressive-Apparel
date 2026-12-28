@@ -76,6 +76,15 @@ export function searchDataProblems( html ) {
 }
 
 /**
+ * Whether a page asks search engines to leave it out.
+ *
+ * @param {string} html
+ */
+export function isNoindex( html ) {
+	return /<meta\b[^>]*name=["']robots["'][^>]*noindex/iu.test( html );
+}
+
+/**
  * Same-site pages linked from the given stretches of markup.
  *
  * @param {Iterable<string>} regions

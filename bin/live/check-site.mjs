@@ -13,6 +13,7 @@ import {
 	cacheStatus,
 	canonicalProblem,
 	hasPlaceholderPrices,
+	isNoindex,
 	menuLinks,
 	oversizedThumbnails,
 	pageLinks,
@@ -30,6 +31,9 @@ const SAMPLE_PRODUCTS = 3;
 
 /** The most products the Store API returns at once. */
 const PRODUCTS_PER_PAGE = 100;
+
+/** How many products absent from the sitemap are opened to see why. */
+const ABSENT_PRODUCTS_READ = 20;
 
 /** The versions the browser tests run, which should be the store's. */
 function testedVersions() {
@@ -109,7 +113,7 @@ async function catalog( { base, get, failures } ) {
 
 /**
  * Every product is in the sitemap with an image, and the other entries are
- * pages search engines may index.
+ * pages search engines may index. A product set to noindex belongs outside it.
  *
  * @param {object} site
  * @param {string} site.base
@@ -152,8 +156,7 @@ async function checkSitemap( {
 			}
 			const page = await get( entry.url );
 			const html = page.status === 200 ? await page.text() : '';
-			const noindex =
-				/<meta\b[^>]*name=["']robots["'][^>]*noindex/iu.test( html );
+			const noindex = isNoindex( html );
 			if ( page.status !== 200 || noindex ) {
 				warnings.push(
 					`The sitemap lists ${ path( entry.url ) }, which ${ noindex ? 'is noindex' : `returned ${ page.status }` }`
@@ -161,7 +164,14 @@ async function checkSitemap( {
 			}
 		}
 	}
-	const missing = productPages.size - listed.size;
+	const absent = [ ...productPages ].filter( ( url ) => ! listed.has( url ) );
+	let missing = absent.length;
+	for ( const url of absent.slice( 0, ABSENT_PRODUCTS_READ ) ) {
+		const page = await get( url );
+		if ( page.status === 200 && isNoindex( await page.text() ) ) {
+			missing -= 1;
+		}
+	}
 	if ( missing > 0 ) {
 		failures.push(
 			`${ missing } of ${ productPages.size } products are not in the sitemap`

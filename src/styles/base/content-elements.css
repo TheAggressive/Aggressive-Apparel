@@ -355,3 +355,20 @@
 		transition: none;
 	}
 }
+
+/*
+ * The reset removes link underlines, which leaves a link in running text marked
+ * by color alone. Layered above the reset and kept at (0,0,1), so a
+ * text-decoration set in the editor still wins.
+ */
+@layer aa-base {
+	:where(
+			.wp-block-post-content,
+			.aa-product-info__content,
+			.wp-block-term-description
+		)
+		:where(p, li, dd, td)
+		a:where(:not([class])) {
+		text-decoration-line: underline;
+	}
+}

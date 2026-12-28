@@ -45,7 +45,7 @@ const TEMPLATE: [ string, Record< string, unknown >? ][] = [
 	[ 'aggressive-apparel/nav-link', { label: 'Home', url: '/' } ],
 	[ 'aggressive-apparel/nav-link', { label: 'Shop', url: '/shop' } ],
 	[ 'aggressive-apparel/nav-link', { label: 'About', url: '/about' } ],
-	[ 'aggressive-apparel/nav-link', { label: 'Contact', url: '/contact' } ],
+	[ 'aggressive-apparel/nav-link', { label: 'Contact', url: '/contact/' } ],
 ];
 
 export default function Edit( {

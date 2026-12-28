@@ -253,6 +253,21 @@ class Test_Feature_Settings extends WP_UnitTestCase {
 		);
 	}
 
+	/**
+	 * A store that never chose a location level must not publish a
+	 * customer's town, and neither must an unrecognised saved value.
+	 *
+	 * @return void
+	 */
+	public function test_social_proof_location_defaults_to_state(): void {
+		delete_option( Feature_Settings::SOCIAL_PROOF_LOCATION_GRANULARITY_OPTION );
+		$this->assertSame( 'state', Feature_Settings::get_social_proof_location_granularity() );
+
+		$sanitizer = new Feature_Settings_Sanitizer();
+		$this->assertSame( 'state', $sanitizer->sanitize_social_proof_location_granularity( 'street' ) );
+		$this->assertSame( 'city', $sanitizer->sanitize_social_proof_location_granularity( 'city' ) );
+	}
+
 	/** Large social-proof options are non-autoloaded at their canonical write boundary. */
 	public function test_large_options_default_to_non_autoloaded(): void {
 		$this->assertFalse(

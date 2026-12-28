@@ -7,6 +7,9 @@
 # named by AA_E2E_DB_HOST when the caller provides it (the Actions service
 # container); otherwise a disposable native mysqld under .cache/ci/e2e. Every run
 # starts from an empty database. This never addresses WordPress Studio.
+#
+# AA_E2E_SUITE=perf (pnpm ci:perf) builds the same site, fills it with products
+# and runs the Lighthouse speed budgets instead of the browser tests.
 
 set -euo pipefail
 
@@ -74,27 +77,34 @@ fi
 
 AA_TESTS_WP_DIR="${WP_DIR}" AA_TESTS_WP_SKIP_CONTENT=0 bash bin/local/wp-core.sh
 
-# Fluent Forms, pinned beside WooCommerce in the wp-env development config: the
-# theme ships its "Inherit Theme Style" adapter, so the browser suite renders
-# real forms (form-choice-spacing.spec.ts) rather than hand-copied markup.
-FLUENTFORM_URL="$(node -p "JSON.parse(require('fs').readFileSync('bin/ci/.wp-env.json')).env.development.plugins.find(url => url.includes('/fluentform.'))")"
-FLUENTFORM_VERSION="${FLUENTFORM_URL##*fluentform.}"
-FLUENTFORM_VERSION="${FLUENTFORM_VERSION%.zip}"
-fluentform_file="${WP_DIR}/wp-content/plugins/fluentform/fluentform.php"
-installed_fluentform="$(grep -m1 -E '^ \* Version:' "${fluentform_file}" 2>/dev/null | sed -E 's/^ \* Version:[[:space:]]*//' || true)"
-if [[ "${installed_fluentform}" != "${FLUENTFORM_VERSION}" ]]; then
-	echo "e2e: downloading Fluent Forms ${FLUENTFORM_VERSION}"
-	archive=".cache/local/fluentform-${FLUENTFORM_VERSION}.zip"
-	staging=".cache/local/fluentform-${FLUENTFORM_VERSION}.staging"
+# Fluent Forms and Rank Math, pinned beside WooCommerce in the wp-env config.
+# The theme ships an "Inherit Theme Style" adapter for Fluent Forms, so the
+# browser suite renders real forms (form-choice-spacing.spec.ts) rather than
+# hand-copied markup; Rank Math owns the store's search metadata
+# (rank-math-seo.spec.ts).
+install_pinned_plugin() {
+	local slug=$1 main=$2 url version installed archive staging
+	url="$(node -p "JSON.parse(require('fs').readFileSync('bin/ci/.wp-env.json')).env.development.plugins.find(url => url.includes('/${slug}.'))")"
+	version="${url##*"${slug}".}"
+	version="${version%.zip}"
+	installed="$(grep -m1 -E '^ ?\* Version:' "${WP_DIR}/wp-content/plugins/${slug}/${main}" 2>/dev/null | sed -E 's/^ ?\* Version:[[:space:]]*//' || true)"
+	if [[ "${installed}" == "${version}" ]]; then
+		return
+	fi
+	echo "e2e: downloading ${slug} ${version}"
+	archive=".cache/local/${slug}-${version}.zip"
+	staging=".cache/local/${slug}-${version}.staging"
 	mkdir -p ".cache/local" "${WP_DIR}/wp-content/plugins"
-	curl --fail --location --silent --show-error "${FLUENTFORM_URL}" --output "${archive}"
+	curl --fail --location --silent --show-error "${url}" --output "${archive}"
 	rm -rf "${staging}"
 	mkdir -p "${staging}"
 	unzip -q "${archive}" -d "${staging}"
-	rm -rf "${WP_DIR}/wp-content/plugins/fluentform"
-	mv "${staging}/fluentform" "${WP_DIR}/wp-content/plugins/fluentform"
+	rm -rf "${WP_DIR}/wp-content/plugins/${slug}"
+	mv "${staging}/${slug}" "${WP_DIR}/wp-content/plugins/${slug}"
 	rmdir "${staging}"
-fi
+}
+install_pinned_plugin fluentform fluentform.php
+install_pinned_plugin seo-by-rank-math rank-math.php
 
 # Aggressive Blocks, the companion plugin that owns the marketing blocks theme
 # patterns place (aggressive-blocks/*). Without it pattern-validity.spec.ts sees
@@ -167,7 +177,11 @@ done < <(
 # inside this checkout (its path already contains wp-content) as a subdirectory.
 "${WP_CLI}" option update siteurl "${BASE_URL}"
 "${WP_CLI}" option update home "${BASE_URL}"
-"${WP_CLI}" plugin activate woocommerce fluentform aggressive-blocks
+"${WP_CLI}" plugin activate woocommerce fluentform aggressive-blocks seo-by-rank-math
+# Rank Math otherwise sends the first wp-admin visit to its setup wizard.
+"${WP_CLI}" option update rank_math_registration_skip 1
+"${WP_CLI}" option update rank_math_wizard_completed 1
+"${WP_CLI}" transient delete _rank_math_activation_redirect || true
 "${WP_CLI}" theme activate aggressive-apparel
 "${WP_CLI}" rewrite structure '/%postname%/'
 
@@ -179,8 +193,15 @@ ln -sfn "${FIXTURE}" "${WP_DIR}/wp-content/mu-plugins/aa-e2e-product-tabs-style.
 # setup-php enables the tracing JIT for PHP 8, and the built-in server honours
 # opcache.enable (not enable_cli), so the forked workers ran it and segfaulted
 # intermittently on heavy wp-admin pages. Keep opcache, disable the JIT.
-PHP_CLI_SERVER_WORKERS=4 php -d opcache.jit=disable \
-	-S "127.0.0.1:${PORT}" -t "${WP_DIR}" \
+server_options=(-d opcache.jit=disable)
+router=()
+if [[ "${AA_E2E_SUITE:-}" == "perf" ]]; then
+	server_options+=(-d zlib.output_compression=1)
+	router=("${SCRIPT_DIR}/perf-router.php")
+fi
+
+PHP_CLI_SERVER_WORKERS=4 php "${server_options[@]}" \
+	-S "127.0.0.1:${PORT}" -t "${WP_DIR}" "${router[@]}" \
 	> "${E2E_ROOT}/server.log" 2>&1 &
 server_pid=$!
 
@@ -195,6 +216,12 @@ for attempt in {1..30}; do
 done
 
 echo "e2e: PHP $(php -r 'echo PHP_VERSION;') serving ${BASE_URL}"
+
+if [[ "${AA_E2E_SUITE:-}" == "perf" ]]; then
+	"${WP_CLI}" eval-file "${SCRIPT_DIR}/perf-seed.php"
+	LHCI_BASE_URL="${BASE_URL}" LHCI_KEEP_REPORTS=1 node bin/run-performance.mjs budget
+	exit
+fi
 
 CI=1 \
 	WP_BASE_URL="${BASE_URL}" \

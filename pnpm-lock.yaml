@@ -183,8 +183,8 @@ importers:
         specifier: 7.57.0
         version: 7.57.0(@date-fns/tz@1.5.0)(@emotion/is-prop-valid@1.4.0)(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(lightningcss@1.33.0)(postcss@8.5.26)(react-dom@18.3.1(react@19.2.8))(react@19.2.8)(stylelint@17.14.1(supports-color@10.2.2)(typescript@5.9.3))(supports-color@10.2.2)
       '@wordpress/prettier-config':
-        specifier: 5.3.0
-        version: 5.3.0(wp-prettier@3.9.6)
+        specifier: 5.4.1
+        version: 5.4.1(wp-prettier@3.9.6)
       '@wordpress/scripts':
         specifier: ^33.0.1
         version: 33.0.1(@playwright/test@1.62.1)(@types/node@26.2.0)(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(@typescript-eslint/eslint-plugin@8.67.0(@typescript-eslint/parser@8.67.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(@typescript-eslint/parser@8.67.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(@wordpress/env@10.39.0(patch_hash=a446c30afcac801bbc78a0dea7aa4845aef8dfb1e1a3a76ebbeff918152ad187)(@types/node@26.2.0)(supports-color@10.2.2))(babel-plugin-macros@3.1.0)(bare-buffer@3.7.4)(csso@5.0.5)(debug@4.4.3(supports-color@10.2.2))(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@18.3.1(react@19.2.8))(react@19.2.8)(stylelint-scss@6.14.0(stylelint@17.14.1(supports-color@10.2.2)(typescript@5.9.3)))(supports-color@10.2.2)(svgo@3.3.5)(tslib@2.9.1)(type-fest@4.41.0)(typescript@5.9.3)(uglify-js@3.19.3)
@@ -4968,20 +4968,14 @@ packages:
       '@types/react':
         optional: true
 
-  '@wordpress/prettier-config@4.54.0':
-    resolution: {integrity: sha512-uwiRJ3S2d/T/+ZwB2HjehVfu3rw+LYBjSiJcE/CSxbBC7eobtQ3WZsNsUc5p1M7Be6orpowtl2wtAFg/bUDJuA==}
-    engines: {node: '>=18.12.0', npm: '>=8.19.2'}
-    peerDependencies:
-      prettier: '>=3'
-
   '@wordpress/prettier-config@4.57.0':
     resolution: {integrity: sha512-bUL7MI6c6yCKVj2/OBOlFYAJiqozrnBqwQIj+EYMxxjrxnO6ymUvRL8XbqpKHC4xVUBbQ5aw8Sh+zjQ0DaKfaw==}
     engines: {node: '>=18.12.0'}
     peerDependencies:
       prettier: '>=3'
 
-  '@wordpress/prettier-config@5.3.0':
-    resolution: {integrity: sha512-nvc5CbecNYjzuh9fy2eL7phmwBmw3YVsb8tl5yCXw0k2+Uvcz+RKx0RQsGQZOU7OQ/73a/93i6fcKGKUOZFcVw==}
+  '@wordpress/prettier-config@5.4.1':
+    resolution: {integrity: sha512-Mu2mGFA4q7Zdj8a77CbzD7M7rK3uke+tMnOmK26Iyci2+fVsYA5Me3K6HF9E+Gd5B8qJ6QL5Ekf8ef9F10JCyQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
       prettier: '>=3'
@@ -19679,7 +19673,7 @@ snapshots:
       '@eslint-community/eslint-plugin-eslint-comments': 4.7.2(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
       '@eslint/compat': 2.1.0(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
       '@wordpress/babel-preset-default': 8.54.0(supports-color@10.2.2)
-      '@wordpress/prettier-config': 4.54.0(wp-prettier@3.9.6)
+      '@wordpress/prettier-config': 4.57.0(wp-prettier@3.9.6)
       '@wordpress/theme': 2.0.0(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(postcss@8.5.34)(react-dom@18.3.1(react@19.2.8))(react@19.2.8)(stylelint@16.26.1(supports-color@10.2.2)(typescript@5.9.3))
       cosmiconfig: 7.1.0
       eslint: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
@@ -19723,7 +19717,7 @@ snapshots:
       '@eslint-community/eslint-plugin-eslint-comments': 4.7.2(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))
       '@eslint/compat': 2.1.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))
       '@wordpress/babel-preset-default': 8.54.0(supports-color@10.2.2)
-      '@wordpress/prettier-config': 4.54.0(wp-prettier@3.9.6)
+      '@wordpress/prettier-config': 4.57.0(wp-prettier@3.9.6)
       '@wordpress/theme': 2.0.0(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(postcss@8.5.26)(react-dom@18.3.1(react@19.2.8))(react@19.2.8)(stylelint@17.14.1(supports-color@10.2.2)(typescript@5.9.3))
       cosmiconfig: 7.1.0
       eslint: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -20786,15 +20780,11 @@ snapshots:
       - supports-color
       - vite
 
-  '@wordpress/prettier-config@4.54.0(wp-prettier@3.9.6)':
-    dependencies:
-      prettier: wp-prettier@3.9.6
-
   '@wordpress/prettier-config@4.57.0(wp-prettier@3.9.6)':
     dependencies:
       prettier: wp-prettier@3.9.6
 
-  '@wordpress/prettier-config@5.3.0(wp-prettier@3.9.6)':
+  '@wordpress/prettier-config@5.4.1(wp-prettier@3.9.6)':
     dependencies:
       prettier: wp-prettier@3.9.6
 

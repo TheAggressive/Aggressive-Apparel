@@ -14,7 +14,8 @@
 		"development": {
 			"plugins": [
 				"https://downloads.wordpress.org/plugin/woocommerce.11.3.0.zip",
-				"https://downloads.wordpress.org/plugin/fluentform.6.2.16.zip"
+				"https://downloads.wordpress.org/plugin/fluentform.6.2.16.zip",
+				"https://downloads.wordpress.org/plugin/seo-by-rank-math.1.0.285.zip"
 			],
 			"mappings": {
 				"wp-content/themes/aggressive-apparel": "../..",
@@ -24,7 +25,8 @@
 		"tests": {
 			"plugins": [
 				"https://downloads.wordpress.org/plugin/woocommerce.11.3.0.zip",
-				"https://downloads.wordpress.org/plugin/fluentform.6.2.16.zip"
+				"https://downloads.wordpress.org/plugin/fluentform.6.2.16.zip",
+				"https://downloads.wordpress.org/plugin/seo-by-rank-math.1.0.285.zip"
 			],
 			"mappings": {
 				"wp-content/themes/aggressive-apparel": "../.."

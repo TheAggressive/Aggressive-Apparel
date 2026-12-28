@@ -1,0 +1,30 @@
+name: Live Site Check
+
+# Read-only. A release reaches the store when the site updates itself, so this
+# runs daily rather than at publish time; run it by hand right after a release.
+on:
+    schedule:
+        - cron: '17 13 * * *'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    check:
+        name: Menu links, caching and search data
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version-file: .node-version
+
+            - name: Check the live store
+              env:
+                  SITE_URL: ${{ vars.LIVE_SITE_URL || 'https://theaggressive.com' }}
+              run: node bin/live/check-site.mjs

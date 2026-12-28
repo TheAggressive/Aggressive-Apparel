@@ -209,16 +209,16 @@ pnpm test:e2e:ci        # pinned native release parity (no Docker)
   values, `!important` and cascade layers — plus the browser floor (prefixes,
   unlowered `light-dark()`/`@layer`). Never assert on stylesheet source text.
 - **Render regressions are caught in the browser:**
-  - `tests/e2e/layout-invariants.spec.ts` — key pages at phone/desktop, logged
-    in and out: no sideways scroll, WCAG 2.5.8 target sizes (spacing exception
-    included), no sized image collapsing to 0px.
-  - `tests/e2e/component-styles.spec.ts` — computed paint of the theme's
-    components in light and dark mode against a committed JSON snapshot. After
-    an intended change, review the diff and re-record with
-    `pnpm test:e2e tests/e2e/component-styles.spec.ts --update-snapshots`.
-  - `tests/e2e/pattern-validity.spec.ts` — every registered theme pattern
-    parses into valid, registered blocks in the real editor (no "unexpected or
-    invalid content" on insert), naming the validator's first message.
+    - `tests/e2e/layout-invariants.spec.ts` — key pages at phone/desktop, logged
+      in and out: no sideways scroll, WCAG 2.5.8 target sizes (spacing exception
+      included), no sized image collapsing to 0px.
+    - `tests/e2e/component-styles.spec.ts` — computed paint of the theme's
+      components in light and dark mode against a committed JSON snapshot. After
+      an intended change, review the diff and re-record with
+      `pnpm test:e2e tests/e2e/component-styles.spec.ts --update-snapshots`.
+    - `tests/e2e/pattern-validity.spec.ts` — every registered theme pattern
+      parses into valid, registered blocks in the real editor (no "unexpected or
+      invalid content" on insert), naming the validator's first message.
 - **Tokens are tested at the source.** `src/styles/__tests__/token-contracts.test.ts`
   reads `theme.json`: every text role clears WCAG AA on every surface in both
   schemes, every preset slug used by templates, parts, patterns and section
@@ -236,14 +236,27 @@ and saves the session; each spec builds its block
 via `wp.data`, publishes, asserts on the rendered front end, and deletes the page.
 CI must run `pnpm test:e2e:install` before `pnpm ci:e2e`. `ci:e2e`
 ([`bin/ci/e2e.sh`](../bin/ci/e2e.sh)) needs no Docker. It installs the WordPress,
-WooCommerce, and Fluent Forms versions pinned in `bin/ci/.wp-env.json` under
-`.cache/ci/e2e/` (Fluent Forms so the theme's form adapter is tested against
-the plugin's real markup),
+WooCommerce, Fluent Forms and Rank Math versions pinned in `bin/ci/.wp-env.json`
+under `.cache/ci/e2e/` (Fluent Forms so the theme's form adapter is tested
+against the plugin's real markup; Rank Math so the store's search metadata is
+tested as it ships),
 resets the database, and serves the site with `php -S`. The database is the one
 named by `AA_E2E_DB_HOST` (the Actions MySQL service); without it, the lane starts
 a native mysqld through `bin/local/mysql.sh`. (On WSL without sudo,
 the browser deps can't install — run with `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1`
 and an `LD_LIBRARY_PATH` to extracted libnss3/libnspr4/libasound2 debs.)
+
+**Speed budgets.** `pnpm ci:perf` builds the same site as `ci:e2e`, fills it
+with products, compresses static files as the CDN does, and runs the Lighthouse
+budgets in `lighthouserc.cjs`. The Performance Budgets workflow runs it on pull
+requests and weekly; it is not a required check.
+
+**Live store check.** `pnpm check:live <url>`
+([`bin/live/check-site.mjs`](../bin/live/check-site.mjs)) only reads: menu links
+that fail or redirect, pages missing from the cache, and repeated search
+metadata. Tracking parameters that skip the cache are a warning. The Live Site
+Check workflow runs it daily and on demand; set the `LIVE_SITE_URL` repository
+variable to point it elsewhere.
 
 ## WordPress Hooks
 

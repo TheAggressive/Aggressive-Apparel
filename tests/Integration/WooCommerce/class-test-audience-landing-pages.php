@@ -122,6 +122,22 @@ class Test_Audience_Landing_Pages extends WP_UnitTestCase {
 
 		set_query_var( 'product_brand', 'no-such-brand' );
 		$this->assertSame( '', Audience_Landing_Pages::redirect_target() );
+
+		if ( ! taxonomy_exists( 'product_brand' ) ) {
+			register_taxonomy( 'product_brand', array( 'product' ) );
+		}
+		wp_insert_term( 'Mens', 'product_brand', array( 'slug' => 'mens' ) );
+		set_query_var( 'product_brand', 'mens' );
+		$this->assertSame( '', Audience_Landing_Pages::redirect_target(), 'A real brand keeps its address.' );
+	}
+
+	/** Without pretty permalinks there are no landing paths to link to. */
+	public function test_plain_permalinks_keep_the_term_link(): void {
+		$this->product( $this->category( 'aud-tees', 'Tees' ), array( 'mens' ) );
+		$this->set_permalink_structure( '' );
+		$mens = get_term_by( 'slug', 'mens', Audience_Landing_Pages::TAXONOMY );
+
+		$this->assertStringContainsString( '?', (string) get_term_link( $mens ) );
 	}
 
 	/** Heading, titles, canonical and robots describe the landing page. */

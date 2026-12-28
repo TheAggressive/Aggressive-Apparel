@@ -2,42 +2,42 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T19:38:17+00:00\n"
 "Project-Id-Version: Aggressive Apparel 1.207.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aggressive-apparel\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-28T07:49:19+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: aggressive-apparel\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css:2
+#: style.css
 #: includes/Core/class-block-categories.php:38
 #: patterns/homepage-brand-led.php:16
 msgid "Aggressive Apparel"
 msgstr ""
 
 #. Theme URI of the theme
-#: style.css:3
+#: style.css
 msgid "https://github.com/TheAggressive/Aggressive-Apparel"
 msgstr ""
 
 #. Description of the theme
-#: style.css:6
+#: style.css
 msgid "Official WooCommerce Block Theme for Aggressive Apparel"
 msgstr ""
 
 #. Author of the theme
-#: style.css:4
+#: style.css
 msgid "The Aggressive Network, LLC"
 msgstr ""
 
 #. Author URI of the theme
-#: style.css:5
+#: style.css
 msgid "https://theaggressive.com"
 msgstr ""
 
@@ -1009,6 +1009,7 @@ msgstr[1] ""
 msgid "Add an address"
 msgstr ""
 
+#. translators: %s: order date.
 #: includes/WooCommerce/class-account-order-view.php:75
 #, php-format
 msgid "Placed on %s"
@@ -2628,6 +2629,7 @@ msgstr ""
 msgid "Printful has no size chart for that product."
 msgstr ""
 
+#. translators: %d: HTTP status code.
 #: includes/WooCommerce/class-printful-catalog.php:219
 #, php-format
 msgid "Printful didn’t answer (status %d). Try again in a moment."
@@ -2862,6 +2864,7 @@ msgstr ""
 msgid "Product specs"
 msgstr ""
 
+#. translators: %s: size guide name.
 #: includes/WooCommerce/class-product-specs-admin.php:99
 #, php-format
 msgid "Values save as this product’s WooCommerce attributes. An empty value uses the “%s” size guide’s, then the spec’s default."
@@ -2875,11 +2878,13 @@ msgstr ""
 msgid "Manage specs"
 msgstr ""
 
+#. translators: %s: comma-separated spec keys.
 #: includes/WooCommerce/class-product-specs-admin.php:220
 #, php-format
 msgid "Some spec values could not be saved (%s). Check the spec on Products → Size & Specs → Specs."
 msgstr ""
 
+#. translators: %s: comma-separated spec keys.
 #: includes/WooCommerce/class-product-specs-admin.php:222
 #, php-format
 msgid "Some spec values could not be saved (%s). You can pick existing values only; ask a store manager to add new ones."
@@ -4495,12 +4500,12 @@ msgstr ""
 msgid "Saved on this device"
 msgstr ""
 
-#: patterns/about-page.php:3
+#: patterns/about-page.php
 msgctxt "Pattern title"
 msgid "About Page"
 msgstr ""
 
-#: patterns/about-page.php:4
+#: patterns/about-page.php
 msgctxt "Pattern description"
 msgid "Full about page layout with brand intro, mission statement, values grid, and team CTA."
 msgstr ""
@@ -4570,12 +4575,12 @@ msgstr ""
 msgid "Anyone. We don’t check."
 msgstr ""
 
-#: patterns/aftercare-icon-row.php:3
+#: patterns/aftercare-icon-row.php
 msgctxt "Pattern title"
 msgid "Aftercare Icon Row"
 msgstr ""
 
-#: patterns/aftercare-icon-row.php:4
+#: patterns/aftercare-icon-row.php
 msgctxt "Pattern description"
 msgid "Practical three-column care guidance (wash, wear, repair) — trust-building without the numbered “brand values” layout."
 msgstr ""
@@ -4612,12 +4617,12 @@ msgstr ""
 msgid "These pieces are meant to get dirty. Fade and scuff are part of the story, not a defect."
 msgstr ""
 
-#: patterns/animated-category-mosaic.php:3
+#: patterns/animated-category-mosaic.php
 msgctxt "Pattern title"
 msgid "Animated Category Mosaic"
 msgstr ""
 
-#: patterns/animated-category-mosaic.php:4
+#: patterns/animated-category-mosaic.php
 msgctxt "Pattern description"
 msgid "Two-by-two category mosaic with scroll-triggered stagger animation linking to product category archives."
 msgstr ""
@@ -4649,12 +4654,12 @@ msgstr ""
 msgid "Accessories"
 msgstr ""
 
-#: patterns/bento-product-feature.php:3
+#: patterns/bento-product-feature.php
 msgctxt "Pattern title"
 msgid "Bento Grid Product Feature"
 msgstr ""
 
-#: patterns/bento-product-feature.php:4
+#: patterns/bento-product-feature.php
 msgctxt "Pattern description"
 msgid "Asymmetric bento-style tile grid showcasing featured products and collections in a modern 2026 layout."
 msgstr ""
@@ -4732,12 +4737,12 @@ msgstr ""
 msgid "View Collection"
 msgstr ""
 
-#: patterns/best-sellers-row.php:3
+#: patterns/best-sellers-row.php
 msgctxt "Pattern title"
 msgid "Best Sellers Row"
 msgstr ""
 
-#: patterns/best-sellers-row.php:4
+#: patterns/best-sellers-row.php
 msgctxt "Pattern description"
 msgid "Product row section with Best Sellers heading, View All link, and WooCommerce best-sellers collection."
 msgstr ""
@@ -4761,12 +4766,12 @@ msgstr ""
 msgid "View All"
 msgstr ""
 
-#: patterns/blog-post-grid.php:3
+#: patterns/blog-post-grid.php
 msgctxt "Pattern title"
 msgid "Blog Post Grid"
 msgstr ""
 
-#: patterns/blog-post-grid.php:4
+#: patterns/blog-post-grid.php
 msgctxt "Pattern description"
 msgid "Three-column grid of recent blog posts with featured images, dates, and excerpts."
 msgstr ""
@@ -4783,12 +4788,12 @@ msgstr ""
 msgid "View All Posts &rarr;"
 msgstr ""
 
-#: patterns/blog-post-header.php:3
+#: patterns/blog-post-header.php
 msgctxt "Pattern title"
 msgid "Blog Post Header"
 msgstr ""
 
-#: patterns/blog-post-header.php:4
+#: patterns/blog-post-header.php
 msgctxt "Pattern description"
 msgid "Single blog post hero header with title, date, author, reading time, and featured image."
 msgstr ""
@@ -4801,12 +4806,12 @@ msgstr ""
 msgid "5 min read"
 msgstr ""
 
-#: patterns/brand-values.php:3
+#: patterns/brand-values.php
 msgctxt "Pattern title"
 msgid "Brand Values"
 msgstr ""
 
-#: patterns/brand-values.php:4
+#: patterns/brand-values.php
 msgctxt "Pattern description"
 msgid "Three-column section showcasing core brand values with large numbered indicators."
 msgstr ""
@@ -4839,12 +4844,12 @@ msgstr ""
 msgid "Built for personal style, not a dress code."
 msgstr ""
 
-#: patterns/cart-upsell-strip.php:3
+#: patterns/cart-upsell-strip.php
 msgctxt "Pattern title"
 msgid "Cart Upsell Strip"
 msgstr ""
 
-#: patterns/cart-upsell-strip.php:4
+#: patterns/cart-upsell-strip.php
 msgctxt "Pattern description"
 msgid "Compact cart drawer style upsell section with heading and two-column WooCommerce product recommendations."
 msgstr ""
@@ -4853,12 +4858,12 @@ msgstr ""
 msgid "Complete Your Order"
 msgstr ""
 
-#: patterns/category-landing-composition.php:3
+#: patterns/category-landing-composition.php
 msgctxt "Pattern title"
 msgid "Category Landing Composition"
 msgstr ""
 
-#: patterns/category-landing-composition.php:4
+#: patterns/category-landing-composition.php
 msgctxt "Pattern description"
 msgid "Full category/taxonomy landing page with hero, story, filter header, product grid, and lookbook teaser."
 msgstr ""
@@ -4903,12 +4908,12 @@ msgstr ""
 msgid "View Lookbook"
 msgstr ""
 
-#: patterns/collab-capsule-announcement.php:3
+#: patterns/collab-capsule-announcement.php
 msgctxt "Pattern title"
 msgid "Collab Capsule Announcement"
 msgstr ""
 
-#: patterns/collab-capsule-announcement.php:4
+#: patterns/collab-capsule-announcement.php
 msgctxt "Pattern description"
 msgid "Split-screen collab announcement with brand lockup, capsule cover image, limited edition copy, and Shop Capsule CTA."
 msgstr ""
@@ -4933,12 +4938,12 @@ msgstr ""
 msgid "Collab Capsule Image"
 msgstr ""
 
-#: patterns/collection-landing-hero.php:3
+#: patterns/collection-landing-hero.php
 msgctxt "Pattern title"
 msgid "Collection Landing Hero"
 msgstr ""
 
-#: patterns/collection-landing-hero.php:4
+#: patterns/collection-landing-hero.php
 msgctxt "Pattern description"
 msgid "Full-bleed parallax collection hero with collection name, description, and primary Shop plus secondary Lookbook CTAs."
 msgstr ""
@@ -4958,12 +4963,12 @@ msgstr ""
 msgid "Shop Collection"
 msgstr ""
 
-#: patterns/coming-soon.php:3
+#: patterns/coming-soon.php
 msgctxt "Pattern title"
 msgid "Coming Soon"
 msgstr ""
 
-#: patterns/coming-soon.php:4
+#: patterns/coming-soon.php
 msgctxt "Pattern description"
 msgid "Pre-launch landing page with brand name, countdown placeholder, and email signup CTA."
 msgstr ""
@@ -4987,12 +4992,12 @@ msgstr ""
 msgid "Replace this block with your email form."
 msgstr ""
 
-#: patterns/community-spotlight.php:3
+#: patterns/community-spotlight.php
 msgctxt "Pattern title"
 msgid "Community Spotlight"
 msgstr ""
 
-#: patterns/community-spotlight.php:4
+#: patterns/community-spotlight.php
 msgctxt "Pattern description"
 msgid "Feature one real community member with portrait, quote (with permission) and the products they wear. Replace every bracketed line."
 msgstr ""
@@ -5021,12 +5026,12 @@ msgstr ""
 msgid "Shop the fit"
 msgstr ""
 
-#: patterns/contact-page.php:3
+#: patterns/contact-page.php
 msgctxt "Pattern title"
 msgid "Contact Page"
 msgstr ""
 
-#: patterns/contact-page.php:4
+#: patterns/contact-page.php
 msgctxt "Pattern description"
 msgid "Full contact page with email, phone, and HQ cards, a support form slot, and wholesale CTA."
 msgstr ""
@@ -5096,12 +5101,12 @@ msgstr ""
 msgid "Wholesale Program"
 msgstr ""
 
-#: patterns/creators-roster.php:3
+#: patterns/creators-roster.php
 msgctxt "Pattern title"
 msgid "Creators Roster"
 msgstr ""
 
-#: patterns/creators-roster.php:4
+#: patterns/creators-roster.php
 msgctxt "Pattern description"
 msgid "Roster of the real creators you work with: cover portraits, roles and shop-their-picks links. Replace every bracketed name."
 msgstr ""
@@ -5139,12 +5144,12 @@ msgstr ""
 msgid "Shop their picks &rarr;"
 msgstr ""
 
-#: patterns/design-system-preview.php:3
+#: patterns/design-system-preview.php
 msgctxt "Pattern title"
 msgid "Design System Preview"
 msgstr ""
 
-#: patterns/design-system-preview.php:4
+#: patterns/design-system-preview.php
 msgctxt "Pattern description"
 msgid "Living preview of design system primitives, type roles, commerce states, and WooCommerce block styling. Dev/QA only — hidden from the pattern inserter."
 msgstr ""
@@ -5306,12 +5311,12 @@ msgstr ""
 msgid "Editorial Grid preview"
 msgstr ""
 
-#: patterns/drop-calendar-strip.php:3
+#: patterns/drop-calendar-strip.php
 msgctxt "Pattern title"
 msgid "Drop Calendar Strip"
 msgstr ""
 
-#: patterns/drop-calendar-strip.php:4
+#: patterns/drop-calendar-strip.php
 msgctxt "Pattern description"
 msgid "Horizontal timeline strip of three upcoming drops with date, name, and live status badges."
 msgstr ""
@@ -5365,12 +5370,12 @@ msgstr ""
 msgid "Sold Out"
 msgstr ""
 
-#: patterns/drop-process-track.php:3
+#: patterns/drop-process-track.php
 msgctxt "Pattern title"
 msgid "Drop Process Track"
 msgstr ""
 
-#: patterns/drop-process-track.php:4
+#: patterns/drop-process-track.php
 msgctxt "Pattern description"
 msgid "Four-step drop pipeline (design → sample → produce → release) connected by a top rule — sequential storytelling, not a feature grid."
 msgstr ""
@@ -5435,12 +5440,12 @@ msgstr ""
 msgid "Live countdown, waitlist first, then open cart. When it's gone, it's gone."
 msgstr ""
 
-#: patterns/drop-waitlist-countdown.php:3
+#: patterns/drop-waitlist-countdown.php
 msgctxt "Pattern title"
 msgid "Drop Waitlist Countdown"
 msgstr ""
 
-#: patterns/drop-waitlist-countdown.php:4
+#: patterns/drop-waitlist-countdown.php
 msgctxt "Pattern description"
 msgid "Dark full-bleed drop countdown hero with live timer, collection name, and a waitlist form slot."
 msgstr ""
@@ -5453,12 +5458,12 @@ msgstr ""
 msgid "Join the waitlist for early access. First 500 signups get priority checkout."
 msgstr ""
 
-#: patterns/editorial-accessories.php:3
+#: patterns/editorial-accessories.php
 msgctxt "Pattern title"
 msgid "Editorial — Accessories"
 msgstr ""
 
-#: patterns/editorial-accessories.php:4
+#: patterns/editorial-accessories.php
 msgctxt "Pattern description"
 msgid "The accessories actually in stock. With an on-figure accessory photo: the photo beside two products and a tile counting the rest, linked to the category. Without one: a row of up to four, or a rail of up to eight."
 msgstr ""
@@ -5477,12 +5482,12 @@ msgstr ""
 msgid "Accessories row"
 msgstr ""
 
-#: patterns/editorial-artwork-spotlight.php:3
+#: patterns/editorial-artwork-spotlight.php
 msgctxt "Pattern title"
 msgid "Editorial — The Name"
 msgstr ""
 
-#: patterns/editorial-artwork-spotlight.php:4
+#: patterns/editorial-artwork-spotlight.php
 msgctxt "Pattern description"
 msgid "The one place the brand explains itself: the statement about the name and a short paragraph beside up to three of the store's own on-figure photos, each product named in a Shown line. With no photos it stays typographic. Anchor #the-label."
 msgstr ""
@@ -5507,12 +5512,12 @@ msgstr ""
 msgid "Shown: %s"
 msgstr ""
 
-#: patterns/editorial-best-sellers.php:3
+#: patterns/editorial-best-sellers.php
 msgctxt "Pattern title"
 msgid "Editorial — Best Sellers"
 msgstr ""
 
-#: patterns/editorial-best-sellers.php:4
+#: patterns/editorial-best-sellers.php
 msgctxt "Pattern description"
 msgid "Products ranked by real sales. Without sales data it shows the store's Featured products, and with neither it renders nothing — popularity is never invented."
 msgstr ""
@@ -5546,12 +5551,12 @@ msgstr ""
 msgid "Featured grid"
 msgstr ""
 
-#: patterns/editorial-brand-story.php:3
+#: patterns/editorial-brand-story.php
 msgctxt "Pattern title"
 msgid "Editorial — The Aggressive Story"
 msgstr ""
 
-#: patterns/editorial-brand-story.php:4
+#: patterns/editorial-brand-story.php
 msgctxt "Pattern description"
 msgid "One compact closing row: the label's positioning in one statement on the left, a link into the catalog (and the About page when one exists) on the right."
 msgstr ""
@@ -5576,12 +5581,12 @@ msgstr ""
 msgid "Our story"
 msgstr ""
 
-#: patterns/editorial-campaign-hero.php:3
+#: patterns/editorial-campaign-hero.php
 msgctxt "Pattern title"
 msgid "Editorial — Cover"
 msgstr ""
 
-#: patterns/editorial-campaign-hero.php:4
+#: patterns/editorial-campaign-hero.php
 msgctxt "Pattern description"
 msgid "The opening campaign: the photo set in the Site Editor (template part \"Homepage campaign image\": a Cover block with its own focal point, overlay and content position) full width, the slogan and shopping links over its open side; on phones the copy, then the photo. Names the product marked Homepage cover with its live price. Without a campaign photo, that product's own image beside the slogan on a light ground; otherwise the slogan alone. It never picks a product by itself."
 msgstr ""
@@ -5612,12 +5617,12 @@ msgstr ""
 msgid "Explore the collection"
 msgstr ""
 
-#: patterns/editorial-category-showcase.php:3
+#: patterns/editorial-category-showcase.php
 msgctxt "Pattern title"
 msgid "Editorial — Shop by Line"
 msgstr ""
 
-#: patterns/editorial-category-showcase.php:4
+#: patterns/editorial-category-showcase.php
 msgctxt "Pattern description"
 msgid "A typographic index of the store's lines: the categories marked \"Show in Shop by line\", in WooCommerce's category order (drag to reorder in Products → Categories), each with its name at display scale, a live count of in-stock pieces and three of its newest products. Until any are marked, the theme's standard lines in a fixed order. The whole row links to the category."
 msgstr ""
@@ -5638,12 +5643,12 @@ msgid_plural "%d pieces"
 msgstr[0] ""
 msgstr[1] ""
 
-#: patterns/editorial-defiance-division.php:3
+#: patterns/editorial-defiance-division.php
 msgctxt "Pattern title"
 msgid "Editorial — Defiance Division"
 msgstr ""
 
-#: patterns/editorial-defiance-division.php:4
+#: patterns/editorial-defiance-division.php
 msgctxt "Pattern description"
 msgid "The motocross capsule: with a photo set in the Site Editor (template part \"Defiance Division campaign image\"), a black band holding that photo as a wide 21:9 film still, the title, line and CTA beneath it, nothing over the photo. Without one, the band: copy beside a portrait photo of the collection and a two-up grid, or the title above a grid sized to the collection's stock. Renders nothing without stocked Defiance Division products."
 msgstr ""
@@ -5668,12 +5673,12 @@ msgstr ""
 msgid "Defiance Division products"
 msgstr ""
 
-#: patterns/editorial-featured-drop.php:3
+#: patterns/editorial-featured-drop.php
 msgctxt "Pattern title"
 msgid "Editorial — Featured Drop"
 msgstr ""
 
-#: patterns/editorial-featured-drop.php:4
+#: patterns/editorial-featured-drop.php
 msgctxt "Pattern description"
 msgid "The current drop's campaign: with a photo set in the Site Editor (template part \"Featured drop campaign image\"), that photo full width with the drop's name, line and one CTA over it (stacked on phones). Without one, a black band: the copy beside a portrait photo of the drop and a two-up grid, or the title above a grid sized to the drop's stock. Renders nothing without a stocked drop term (slugs filterable)."
 msgstr ""
@@ -5695,12 +5700,12 @@ msgstr ""
 msgid "Drop products"
 msgstr ""
 
-#: patterns/editorial-featured-looks.php:3
+#: patterns/editorial-featured-looks.php
 msgctxt "Pattern title"
 msgid "Editorial — Featured Looks"
 msgstr ""
 
-#: patterns/editorial-featured-looks.php:4
+#: patterns/editorial-featured-looks.php
 msgctxt "Pattern description"
 msgid "The lookbook on a light studio band: three to five approved photos in the Aggressive Blocks horizontal scroll (pinned and scrubbed by scrolling on desktop, a swipe carousel with controls on touch), each linked to and named for its product. Needs three photos, else it is omitted."
 msgstr ""
@@ -5711,22 +5716,22 @@ msgstr ""
 msgid "How it’s worn"
 msgstr ""
 
-#: patterns/editorial-homepage.php:3
+#: patterns/editorial-homepage.php
 msgctxt "Pattern title"
 msgid "Editorial Homepage"
 msgstr ""
 
-#: patterns/editorial-homepage.php:4
+#: patterns/editorial-homepage.php
 msgctxt "Pattern description"
 msgid "Twelve-section editorial storefront: cover, new arrivals, shop by line, the name, best sellers, the drop, women’s, hoodies, Defiance Division, accessories, lookbook and brand story. Each section is its own pattern, so sections can be reordered, removed or inserted alone."
 msgstr ""
 
-#: patterns/editorial-hoodies-feature.php:3
+#: patterns/editorial-hoodies-feature.php
 msgctxt "Pattern title"
 msgid "Editorial — Hoodies Feature"
 msgstr ""
 
-#: patterns/editorial-hoodies-feature.php:4
+#: patterns/editorial-hoodies-feature.php
 msgctxt "Pattern description"
 msgid "The hoodies as a lineup: up to four side by side at garment scale on one studio band, each named with its live price below, then one link to the category. Five or more become a rail."
 msgstr ""
@@ -5747,12 +5752,12 @@ msgstr ""
 msgid "Hoodies lineup"
 msgstr ""
 
-#: patterns/editorial-lookbook-spread.php:3
+#: patterns/editorial-lookbook-spread.php
 msgctxt "Pattern title"
 msgid "Editorial Lookbook Spread"
 msgstr ""
 
-#: patterns/editorial-lookbook-spread.php:4
+#: patterns/editorial-lookbook-spread.php
 msgctxt "Pattern description"
 msgid "Magazine-style editorial spread with full-bleed imagery, overlaid text, and alternating layouts for a high-fashion feel."
 msgstr ""
@@ -5802,12 +5807,12 @@ msgstr ""
 msgid "View All Pieces &rarr;"
 msgstr ""
 
-#: patterns/editorial-new-arrivals.php:3
+#: patterns/editorial-new-arrivals.php
 msgctxt "Pattern title"
 msgid "Editorial — New Arrivals"
 msgstr ""
 
-#: patterns/editorial-new-arrivals.php:4
+#: patterns/editorial-new-arrivals.php
 msgctxt "Pattern description"
 msgid "One scrolling rail of the newest in-stock products, from the live catalog; it starts after the cover's product when the cover shows the newest. Omitted when nothing is left to show."
 msgstr ""
@@ -5826,12 +5831,12 @@ msgstr ""
 msgid "New arrivals rail"
 msgstr ""
 
-#: patterns/editorial-womens-collection.php:3
+#: patterns/editorial-womens-collection.php
 msgctxt "Pattern title"
 msgid "Editorial — Women's Collection"
 msgstr ""
 
-#: patterns/editorial-womens-collection.php:4
+#: patterns/editorial-womens-collection.php
 msgctxt "Pattern description"
 msgid "A light editorial spread: a full-height portrait photo of the collection running off the right edge, beside the collection name and a two-up grid of real women's products. Shows the newest women's product photo until campaign photography replaces it; with one product the photo carries the section alone, without a portrait photo the grid takes its place."
 msgstr ""
@@ -5851,12 +5856,12 @@ msgstr ""
 msgid "Women's products"
 msgstr ""
 
-#: patterns/event-popup-flyer.php:3
+#: patterns/event-popup-flyer.php
 msgctxt "Pattern title"
 msgid "Event Popup Flyer"
 msgstr ""
 
-#: patterns/event-popup-flyer.php:4
+#: patterns/event-popup-flyer.php
 msgctxt "Pattern description"
 msgid "Poster-style centered event flyer on a dark background with tall cover feel, date, location, and RSVP capture."
 msgstr ""
@@ -5885,12 +5890,12 @@ msgstr ""
 msgid "Shop the drop online"
 msgstr ""
 
-#: patterns/fabric-tech-specs.php:3
+#: patterns/fabric-tech-specs.php
 msgctxt "Pattern title"
 msgid "Fabric Tech Specs"
 msgstr ""
 
-#: patterns/fabric-tech-specs.php:4
+#: patterns/fabric-tech-specs.php
 msgctxt "Pattern description"
 msgid "Material story split layout with heavyweight fleece cover image and definition-style technical specifications."
 msgstr ""
@@ -5931,12 +5936,12 @@ msgstr ""
 msgid "Where the fabric is milled, where it is cut and sewn, and any certifications it holds."
 msgstr ""
 
-#: patterns/faq-section.php:3
+#: patterns/faq-section.php
 msgctxt "Pattern title"
 msgid "FAQ Section"
 msgstr ""
 
-#: patterns/faq-section.php:4
+#: patterns/faq-section.php
 msgctxt "Pattern description"
 msgid "Two-column FAQ layout with heading and support CTA on the left, accordion questions on the right."
 msgstr ""
@@ -6005,12 +6010,12 @@ msgstr ""
 msgid "Orders can be modified or cancelled within 1 hour of placement. After that, orders enter our fulfillment process. Contact support immediately if you need changes."
 msgstr ""
 
-#: patterns/flash-sale-split.php:3
+#: patterns/flash-sale-split.php
 msgctxt "Pattern title"
 msgid "Flash Sale Split"
 msgstr ""
 
-#: patterns/flash-sale-split.php:4
+#: patterns/flash-sale-split.php
 msgctxt "Pattern description"
 msgid "Loud two-column flash sale banner with oversized type, countdown copy, and full-height shop CTA."
 msgstr ""
@@ -6035,12 +6040,12 @@ msgstr ""
 msgid "Shop Sale"
 msgstr ""
 
-#: patterns/footer-columns.php:3
+#: patterns/footer-columns.php
 msgctxt "Pattern title"
 msgid "Footer with Columns"
 msgstr ""
 
-#: patterns/footer-columns.php:4
+#: patterns/footer-columns.php
 msgctxt "Pattern description"
 msgid "Multi-column footer with navigation links, contact info, newsletter signup, and social icons."
 msgstr ""
@@ -6107,12 +6112,12 @@ msgstr ""
 msgid "Privacy Policy"
 msgstr ""
 
-#: patterns/founder-story.php:3
+#: patterns/founder-story.php
 msgctxt "Pattern title"
 msgid "Founder Story"
 msgstr ""
 
-#: patterns/founder-story.php:4
+#: patterns/founder-story.php
 msgctxt "Pattern description"
 msgid "Founder section with photo, quote and origin story. Every bracketed line is a prompt: replace it with the founder's real words and history."
 msgstr ""
@@ -6141,12 +6146,12 @@ msgstr ""
 msgid "— [Founder name], [role]"
 msgstr ""
 
-#: patterns/gift-card-promo.php:3
+#: patterns/gift-card-promo.php
 msgctxt "Pattern title"
 msgid "Gift Card Promo"
 msgstr ""
 
-#: patterns/gift-card-promo.php:4
+#: patterns/gift-card-promo.php
 msgctxt "Pattern description"
 msgid "Promotional section for gift cards with bold messaging, price options, and call to action."
 msgstr ""
@@ -6167,12 +6172,12 @@ msgstr ""
 msgid "Shop Gift Cards"
 msgstr ""
 
-#: patterns/gift-guide-grid.php:3
+#: patterns/gift-guide-grid.php
 msgctxt "Pattern title"
 msgid "Gift Guide Grid"
 msgstr ""
 
-#: patterns/gift-guide-grid.php:4
+#: patterns/gift-guide-grid.php
 msgctxt "Pattern description"
 msgid "Three-column gift guide with price-tier cover tiles linking to shop filter concepts."
 msgstr ""
@@ -6221,12 +6226,12 @@ msgstr ""
 msgid "Shop Premium"
 msgstr ""
 
-#: patterns/hero-carousel-product-launch.php:3
+#: patterns/hero-carousel-product-launch.php
 msgctxt "Pattern title"
 msgid "Hero Carousel — Product Launch"
 msgstr ""
 
-#: patterns/hero-carousel-product-launch.php:4
+#: patterns/hero-carousel-product-launch.php
 msgctxt "Pattern description"
 msgid "Autoplaying full-bleed hero carousel with three Cover slides, Ken Burns backgrounds, and staggered content entrances."
 msgstr ""
@@ -6273,12 +6278,12 @@ msgstr ""
 msgid "Join the Club"
 msgstr ""
 
-#: patterns/hero-editorial-asymmetric.php:3
+#: patterns/hero-editorial-asymmetric.php
 msgctxt "Pattern title"
 msgid "Hero Editorial Asymmetric"
 msgstr ""
 
-#: patterns/hero-editorial-asymmetric.php:4
+#: patterns/hero-editorial-asymmetric.php
 msgctxt "Pattern description"
 msgid "Magazine-style asymmetric hero with large cover image left and stacked eyebrow, headline, body, and CTA right."
 msgstr ""
@@ -6295,12 +6300,12 @@ msgstr ""
 msgid "Explore the Collection"
 msgstr ""
 
-#: patterns/hero-product-spotlight.php:3
+#: patterns/hero-product-spotlight.php
 msgctxt "Pattern title"
 msgid "Hero Product Spotlight"
 msgstr ""
 
-#: patterns/hero-product-spotlight.php:4
+#: patterns/hero-product-spotlight.php
 msgctxt "Pattern description"
 msgid "Split hero spotlighting a single product with story copy left, tall product image right, and featured product collection."
 msgstr ""
@@ -6317,12 +6322,12 @@ msgstr ""
 msgid "450gsm French terry. Oversized fit. Reinforced kangaroo pocket. The hoodie that started it all — re-engineered for SS26."
 msgstr ""
 
-#: patterns/hero-video-background.php:3
+#: patterns/hero-video-background.php
 msgctxt "Pattern title"
 msgid "Video Hero Section"
 msgstr ""
 
-#: patterns/hero-video-background.php:4
+#: patterns/hero-video-background.php
 msgctxt "Pattern description"
 msgid "Full-bleed cinematic hero. Insert as image cover, then set Cover → Media type to Video and upload your film in the editor."
 msgstr ""
@@ -6351,12 +6356,12 @@ msgstr ""
 msgid "Watch the Film"
 msgstr ""
 
-#: patterns/home-storefront.php:3
+#: patterns/home-storefront.php
 msgctxt "Pattern title"
 msgid "Home Storefront"
 msgstr ""
 
-#: patterns/home-storefront.php:4
+#: patterns/home-storefront.php
 msgctxt "Pattern description"
 msgid "Storefront home page: hero carousel, new arrivals, men's / women's collection covers and brand statement."
 msgstr ""
@@ -6415,12 +6420,12 @@ msgstr ""
 msgid "Shop Women's"
 msgstr ""
 
-#: patterns/homepage-brand-led.php:3
+#: patterns/homepage-brand-led.php
 msgctxt "Pattern title"
 msgid "Homepage Brand Led"
 msgstr ""
 
-#: patterns/homepage-brand-led.php:4
+#: patterns/homepage-brand-led.php
 msgctxt "Pattern description"
 msgid "Quiet editorial brand homepage with minimal typography hero, founder quote, values, press strip, and single shop CTA."
 msgstr ""
@@ -6479,12 +6484,12 @@ msgstr ""
 msgid "Publication"
 msgstr ""
 
-#: patterns/homepage-drop-composition.php:3
+#: patterns/homepage-drop-composition.php
 msgctxt "Pattern title"
 msgid "Homepage Drop Composition"
 msgstr ""
 
-#: patterns/homepage-drop-composition.php:4
+#: patterns/homepage-drop-composition.php
 msgctxt "Pattern description"
 msgid "Full drop-day homepage with announcement strip, hype hero, marquee, new arrivals, lookbook teaser, waitlist, and UGC gallery."
 msgstr ""
@@ -6562,12 +6567,12 @@ msgstr ""
 msgid "Follow @AggressiveApparel"
 msgstr ""
 
-#: patterns/homepage-seasonal-shop.php:3
+#: patterns/homepage-seasonal-shop.php
 msgctxt "Pattern title"
 msgid "Homepage Seasonal Shop"
 msgstr ""
 
-#: patterns/homepage-seasonal-shop.php:4
+#: patterns/homepage-seasonal-shop.php
 msgctxt "Pattern description"
 msgid "Cleaner seasonal homepage with men/women split, animated category grid, best sellers, editorial quote, and newsletter signup."
 msgstr ""
@@ -6618,12 +6623,12 @@ msgstr ""
 msgid "Seasonal edits, restock alerts, and members-only offers — delivered to your inbox."
 msgstr ""
 
-#: patterns/journal-feature-split.php:3
+#: patterns/journal-feature-split.php
 msgctxt "Pattern title"
 msgid "Journal Feature Split"
 msgstr ""
 
-#: patterns/journal-feature-split.php:4
+#: patterns/journal-feature-split.php
 msgctxt "Pattern description"
 msgid "Editorial blog feature with large cover image, category eyebrow, title, excerpt, and read story CTA in a split layout."
 msgstr ""
@@ -6648,12 +6653,12 @@ msgstr ""
 msgid "Read Story"
 msgstr ""
 
-#: patterns/lookbook-chapter.php:3
+#: patterns/lookbook-chapter.php
 msgctxt "Pattern title"
 msgid "Lookbook Chapter"
 msgstr ""
 
-#: patterns/lookbook-chapter.php:4
+#: patterns/lookbook-chapter.php
 msgctxt "Pattern description"
 msgid "Numbered editorial lookbook chapter with full-bleed cover, caption, and shop collection CTA."
 msgstr ""
@@ -6670,12 +6675,12 @@ msgstr ""
 msgid "Shot after midnight on the 110. Low light, high contrast, and pieces built for the ride home."
 msgstr ""
 
-#: patterns/lookbook-grid.php:3
+#: patterns/lookbook-grid.php
 msgctxt "Pattern title"
 msgid "Lookbook Grid"
 msgstr ""
 
-#: patterns/lookbook-grid.php:4
+#: patterns/lookbook-grid.php
 msgctxt "Pattern description"
 msgid "Asymmetric editorial image grid showcasing collections in a magazine-style layout."
 msgstr ""
@@ -6704,12 +6709,12 @@ msgstr ""
 msgid "Limited Edition"
 msgstr ""
 
-#: patterns/loyalty-program.php:3
+#: patterns/loyalty-program.php
 msgctxt "Pattern title"
 msgid "Loyalty Program"
 msgstr ""
 
-#: patterns/loyalty-program.php:4
+#: patterns/loyalty-program.php
 msgctxt "Pattern description"
 msgid "Split-screen section promoting a membership or loyalty program with benefits list."
 msgstr ""
@@ -6750,12 +6755,12 @@ msgstr ""
 msgid "Special discount delivered to your inbox on your birthday."
 msgstr ""
 
-#: patterns/manifesto-type-wall.php:3
+#: patterns/manifesto-type-wall.php
 msgctxt "Pattern title"
 msgid "Manifesto Type Wall"
 msgstr ""
 
-#: patterns/manifesto-type-wall.php:4
+#: patterns/manifesto-type-wall.php
 msgctxt "Pattern description"
 msgid "Typography-led brand statement with stacked lines and a single quiet CTA — no cover image, no card grid."
 msgstr ""
@@ -6784,12 +6789,12 @@ msgstr ""
 msgid "Read the story →"
 msgstr ""
 
-#: patterns/marquee-banner.php:3
+#: patterns/marquee-banner.php
 msgctxt "Pattern title"
 msgid "Scrolling Marquee Banner"
 msgstr ""
 
-#: patterns/marquee-banner.php:4
+#: patterns/marquee-banner.php
 msgctxt "Pattern description"
 msgid "Animated scrolling text ticker banner for promotions, announcements, and brand messaging."
 msgstr ""
@@ -6798,12 +6803,12 @@ msgstr ""
 msgid "THE AGGRESSIVE &nbsp;&nbsp;★&nbsp;&nbsp; INDEPENDENT · EST. 2010 &nbsp;&nbsp;★&nbsp;&nbsp; REBELLION HAS A UNIFORM &nbsp;&nbsp;★&nbsp;&nbsp; THE AGGRESSIVE &nbsp;&nbsp;★&nbsp;&nbsp; INDEPENDENT · EST. 2010 &nbsp;&nbsp;★&nbsp;&nbsp; REBELLION HAS A UNIFORM &nbsp;&nbsp;★&nbsp;&nbsp;"
 msgstr ""
 
-#: patterns/mega-menu-panel.php:3
+#: patterns/mega-menu-panel.php
 msgctxt "Pattern title"
 msgid "Mega Menu Panel"
 msgstr ""
 
-#: patterns/mega-menu-panel.php:4
+#: patterns/mega-menu-panel.php
 msgctxt "Pattern description"
 msgid "Content panel for nav mega menus — link columns, featured collection cover, and a compact product row."
 msgstr ""
@@ -6832,12 +6837,12 @@ msgstr ""
 msgid "View all →"
 msgstr ""
 
-#: patterns/new-arrivals-row.php:3
+#: patterns/new-arrivals-row.php
 msgctxt "Pattern title"
 msgid "New Arrivals Row"
 msgstr ""
 
-#: patterns/new-arrivals-row.php:4
+#: patterns/new-arrivals-row.php
 msgctxt "Pattern description"
 msgid "Product section with header row and WooCommerce product collection showing latest products."
 msgstr ""
@@ -6846,12 +6851,12 @@ msgstr ""
 msgid "The latest pieces, newest first."
 msgstr ""
 
-#: patterns/newsletter-drop-access.php:3
+#: patterns/newsletter-drop-access.php
 msgctxt "Pattern title"
 msgid "Newsletter Drop Access"
 msgstr ""
 
-#: patterns/newsletter-drop-access.php:4
+#: patterns/newsletter-drop-access.php
 msgctxt "Pattern description"
 msgid "Dark conversion section for first access to drops with a form slot and optional SMS microcopy."
 msgstr ""
@@ -6876,12 +6881,12 @@ msgstr ""
 msgid "No discount codes. No fluff. Just drop links when they go live."
 msgstr ""
 
-#: patterns/no-results-browse.php:3
+#: patterns/no-results-browse.php
 msgctxt "Pattern title"
 msgid "No Results Browse Recovery"
 msgstr ""
 
-#: patterns/no-results-browse.php:4
+#: patterns/no-results-browse.php
 msgctxt "Pattern description"
 msgid "Search and filter no-results recovery with category quick links and a product row to keep shoppers browsing."
 msgstr ""
@@ -6906,12 +6911,12 @@ msgstr ""
 msgid "You Might Like"
 msgstr ""
 
-#: patterns/on-sale-row.php:3
+#: patterns/on-sale-row.php
 msgctxt "Pattern title"
 msgid "On Sale Row"
 msgstr ""
 
-#: patterns/on-sale-row.php:4
+#: patterns/on-sale-row.php
 msgctxt "Pattern description"
 msgid "High-impact sale section with accent header band and WooCommerce on-sale product collection."
 msgstr ""
@@ -6928,12 +6933,12 @@ msgstr ""
 msgid "Shop All Sale"
 msgstr ""
 
-#: patterns/outfit-builder-set.php:3
+#: patterns/outfit-builder-set.php
 msgctxt "Pattern title"
 msgid "Outfit Builder Set"
 msgstr ""
 
-#: patterns/outfit-builder-set.php:4
+#: patterns/outfit-builder-set.php
 msgctxt "Pattern description"
 msgid "Curated three-piece outfit section with product grid, total price placeholder, and add-all CTA for conversion."
 msgstr ""
@@ -6962,12 +6967,12 @@ msgstr ""
 msgid "Add All to Cart"
 msgstr ""
 
-#: patterns/page-404.php:3
+#: patterns/page-404.php
 msgctxt "Pattern title"
 msgid "404 Page"
 msgstr ""
 
-#: patterns/page-404.php:4
+#: patterns/page-404.php
 msgctxt "Pattern description"
 msgid "Branded 404 error page with search, popular products link, and back-to-home CTA."
 msgstr ""
@@ -6993,12 +6998,12 @@ msgstr ""
 msgid "Back to home"
 msgstr ""
 
-#: patterns/pdp-delivery-estimate.php:3
+#: patterns/pdp-delivery-estimate.php
 msgctxt "Pattern title"
 msgid "PDP Delivery Estimate"
 msgstr ""
 
-#: patterns/pdp-delivery-estimate.php:4
+#: patterns/pdp-delivery-estimate.php
 msgctxt "Pattern description"
 msgid "Slim horizontal strip with same-day shipping cutoff, free shipping threshold, and returns messaging for product pages."
 msgstr ""
@@ -7015,12 +7020,12 @@ msgstr ""
 msgid "[Return window. Match your return policy.]"
 msgstr ""
 
-#: patterns/pdp-notify-me-strip.php:3
+#: patterns/pdp-notify-me-strip.php
 msgctxt "Pattern title"
 msgid "PDP Notify Me Strip"
 msgstr ""
 
-#: patterns/pdp-notify-me-strip.php:4
+#: patterns/pdp-notify-me-strip.php
 msgctxt "Pattern description"
 msgid "Sold-out / pre-order companion strip with urgency copy and a form slot for restock or launch alerts."
 msgstr ""
@@ -7037,12 +7042,12 @@ msgstr ""
 msgid "Or change the eyebrow to “Pre-Order” and use this strip for launch alerts."
 msgstr ""
 
-#: patterns/pdp-reviews-strip.php:3
+#: patterns/pdp-reviews-strip.php
 msgctxt "Pattern title"
 msgid "PDP Reviews Strip"
 msgstr ""
 
-#: patterns/pdp-reviews-strip.php:4
+#: patterns/pdp-reviews-strip.php
 msgctxt "Pattern description"
 msgid "Product detail social-proof module with rating summary, three review quotes, and a see-all reviews CTA."
 msgstr ""
@@ -7082,12 +7087,12 @@ msgstr ""
 msgid "See all reviews"
 msgstr ""
 
-#: patterns/press-mentions.php:3
+#: patterns/press-mentions.php
 msgctxt "Pattern title"
 msgid "Press Mentions"
 msgstr ""
 
-#: patterns/press-mentions.php:4
+#: patterns/press-mentions.php
 msgctxt "Pattern description"
 msgid "A slim trust-building section displaying publication names where the brand has been featured."
 msgstr ""
@@ -7096,12 +7101,12 @@ msgstr ""
 msgid "Esquire"
 msgstr ""
 
-#: patterns/press-quote-feature.php:3
+#: patterns/press-quote-feature.php
 msgctxt "Pattern title"
 msgid "Press Quote Feature"
 msgstr ""
 
-#: patterns/press-quote-feature.php:4
+#: patterns/press-quote-feature.php
 msgctxt "Pattern description"
 msgid "Single oversized editorial press quote with publication attribution."
 msgstr ""
@@ -7114,12 +7119,12 @@ msgstr ""
 msgid "Article title"
 msgstr ""
 
-#: patterns/product-collection-card-starter.php:3
+#: patterns/product-collection-card-starter.php
 msgctxt "Pattern title"
 msgid "Product Collection — Card Starter"
 msgstr ""
 
-#: patterns/product-collection-card-starter.php:4
+#: patterns/product-collection-card-starter.php
 msgctxt "Pattern description"
 msgid "Forkable WooCommerce Product Collection with the full Aggressive card template (swatches, wishlist, rating, price, button). Change the query, columns, and card blocks — start here instead of a blank collection."
 msgstr ""
@@ -7128,12 +7133,12 @@ msgstr ""
 msgid "Product Collection"
 msgstr ""
 
-#: patterns/product-duet.php:3
+#: patterns/product-duet.php
 msgctxt "Pattern title"
 msgid "Product Duet"
 msgstr ""
 
-#: patterns/product-duet.php:4
+#: patterns/product-duet.php
 msgctxt "Pattern description"
 msgid "Two equal tall product columns for a head-to-head launch — neither product is a “side card.”"
 msgstr ""
@@ -7154,12 +7159,12 @@ msgstr ""
 msgid "Lane B"
 msgstr ""
 
-#: patterns/product-scroll-rail.php:3
+#: patterns/product-scroll-rail.php
 msgctxt "Pattern title"
 msgid "Product Scroll Rail"
 msgstr ""
 
-#: patterns/product-scroll-rail.php:4
+#: patterns/product-scroll-rail.php
 msgctxt "Pattern description"
 msgid "Pinned horizontal scroll of oversized product covers — browse by scrolling down. Completely different rhythm from a product grid."
 msgstr ""
@@ -7219,12 +7224,12 @@ msgstr ""
 msgid "Add from the rail"
 msgstr ""
 
-#: patterns/quiet-cta-band.php:3
+#: patterns/quiet-cta-band.php
 msgctxt "Pattern title"
 msgid "Quiet CTA Band"
 msgstr ""
 
-#: patterns/quiet-cta-band.php:4
+#: patterns/quiet-cta-band.php
 msgctxt "Pattern description"
 msgid "Thin full-bleed strip with one sentence and one text link — intentional contrast to loud flash-sale sections."
 msgstr ""
@@ -7237,12 +7242,12 @@ msgstr ""
 msgid "Get on the list →"
 msgstr ""
 
-#: patterns/ranked-bestsellers-chart.php:3
+#: patterns/ranked-bestsellers-chart.php
 msgctxt "Pattern title"
 msgid "Ranked Bestsellers Chart"
 msgstr ""
 
-#: patterns/ranked-bestsellers-chart.php:4
+#: patterns/ranked-bestsellers-chart.php
 msgctxt "Pattern description"
 msgid "Editorial numbered chart of top sellers — list rhythm with one product card per row, not a uniform grid."
 msgstr ""
@@ -7279,12 +7284,12 @@ msgstr ""
 msgid "Shop all bestsellers"
 msgstr ""
 
-#: patterns/return-policy.php:3
+#: patterns/return-policy.php
 msgctxt "Pattern title"
 msgid "Return Policy Page"
 msgstr ""
 
-#: patterns/return-policy.php:4
+#: patterns/return-policy.php
 msgctxt "Pattern description"
 msgid "Full return and exchange policy page with step-by-step process and conditions."
 msgstr ""
@@ -7365,22 +7370,22 @@ msgstr ""
 msgid "account dashboard"
 msgstr ""
 
-#: patterns/shop-archive-header.php:3
+#: patterns/shop-archive-header.php
 msgctxt "Pattern title"
 msgid "Shop Archive Header"
 msgstr ""
 
-#: patterns/shop-archive-header.php:4
+#: patterns/shop-archive-header.php
 msgctxt "Pattern description"
 msgid "Shop archive utility header with title, grid/list toggle, filter toggle, and active filter bar."
 msgstr ""
 
-#: patterns/shop-the-look.php:3
+#: patterns/shop-the-look.php
 msgctxt "Pattern title"
 msgid "Shop the Look"
 msgstr ""
 
-#: patterns/shop-the-look.php:4
+#: patterns/shop-the-look.php
 msgctxt "Pattern description"
 msgid "Editorial lookbook section with large cover image, caption, and curated product collection to shop the outfit."
 msgstr ""
@@ -7401,12 +7406,12 @@ msgstr ""
 msgid "Shop This Look"
 msgstr ""
 
-#: patterns/size-fit-finder.php:3
+#: patterns/size-fit-finder.php
 msgctxt "Pattern title"
 msgid "Size Fit Finder"
 msgstr ""
 
-#: patterns/size-fit-finder.php:4
+#: patterns/size-fit-finder.php
 msgctxt "Pattern description"
 msgid "Three tall fit-type cards for Regular, Slim, and Oversized with body copy and size chart links for product pages."
 msgstr ""
@@ -7441,12 +7446,12 @@ msgstr ""
 msgid "Dropped shoulders, extended body, and extra volume. The oversized silhouette — size down one for a less dramatic drape."
 msgstr ""
 
-#: patterns/size-guide-cards.php:3
+#: patterns/size-guide-cards.php
 msgctxt "Pattern title"
 msgid "Size Guide Cards"
 msgstr ""
 
-#: patterns/size-guide-cards.php:4
+#: patterns/size-guide-cards.php
 msgctxt "Pattern description"
 msgid "Three cards explaining fit types (Regular, Slim, Oversized) with sizing tips for shoppers."
 msgstr ""
@@ -7491,12 +7496,12 @@ msgstr ""
 msgid "Tip: Size down one if you prefer a less dramatic drop."
 msgstr ""
 
-#: patterns/size-guide-table.php:3
+#: patterns/size-guide-table.php
 msgctxt "Pattern title"
 msgid "Size Guide — Measurement Table"
 msgstr ""
 
-#: patterns/size-guide-table.php:4
+#: patterns/size-guide-table.php
 msgctxt "Pattern description"
 msgid "A ready-to-fill measurement table with how-to-measure tips. Use this as a starting point for size guides."
 msgstr ""
@@ -7541,12 +7546,12 @@ msgstr ""
 msgid "If you're between sizes, we recommend sizing up for a more relaxed fit."
 msgstr ""
 
-#: patterns/stacked-feature-products.php:3
+#: patterns/stacked-feature-products.php
 msgctxt "Pattern title"
 msgid "Stacked Feature Products"
 msgstr ""
 
-#: patterns/stacked-feature-products.php:4
+#: patterns/stacked-feature-products.php
 msgctxt "Pattern description"
 msgid "Two full-width alternating product features (copy left / product right, then reversed) — magazine pacing instead of a grid."
 msgstr ""
@@ -7588,12 +7593,12 @@ msgstr ""
 msgid "Flip the layout so the second product leads with image. Agencies can hand-pick SKUs per row for drop storytelling."
 msgstr ""
 
-#: patterns/store-locator-split.php:3
+#: patterns/store-locator-split.php
 msgctxt "Pattern title"
 msgid "Store Locator Split"
 msgstr ""
 
-#: patterns/store-locator-split.php:4
+#: patterns/store-locator-split.php
 msgctxt "Pattern description"
 msgid "Flagship store section with address, hours, directions CTA on the left and map cover on the right."
 msgstr ""
@@ -7630,12 +7635,12 @@ msgstr ""
 msgid "Flagship"
 msgstr ""
 
-#: patterns/studio-story-scroll.php:3
+#: patterns/studio-story-scroll.php
 msgctxt "Pattern title"
 msgid "Studio Story Scroll"
 msgstr ""
 
-#: patterns/studio-story-scroll.php:4
+#: patterns/studio-story-scroll.php
 msgctxt "Pattern description"
 msgid "Sticky media column with a long scrolling editorial narrative — uses the Split Story block for scroll-driven storytelling."
 msgstr ""
@@ -7668,12 +7673,12 @@ msgstr ""
 msgid "More from the journal"
 msgstr ""
 
-#: patterns/sustainability-impact.php:3
+#: patterns/sustainability-impact.php
 msgctxt "Pattern title"
 msgid "Sustainability & Impact"
 msgstr ""
 
-#: patterns/sustainability-impact.php:4
+#: patterns/sustainability-impact.php
 msgctxt "Pattern description"
 msgid "Section showcasing brand sustainability commitments and environmental impact with numbered metrics."
 msgstr ""
@@ -7714,12 +7719,12 @@ msgstr ""
 msgid "Describe who makes your products and the standards you hold them to."
 msgstr ""
 
-#: patterns/template-cart-empty.php:3
+#: patterns/template-cart-empty.php
 msgctxt "Pattern title"
 msgid "Empty Cart Message"
 msgstr ""
 
-#: patterns/template-cart-empty.php:4
+#: patterns/template-cart-empty.php
 msgctxt "Pattern description"
 msgid "Empty-cart messaging and browse CTA for the cart template."
 msgstr ""
@@ -7728,22 +7733,22 @@ msgstr ""
 msgid "Your cart is empty."
 msgstr ""
 
-#: patterns/template-cart-heading.php:3
+#: patterns/template-cart-heading.php
 msgctxt "Pattern title"
 msgid "Cart Heading"
 msgstr ""
 
-#: patterns/template-cart-heading.php:4
+#: patterns/template-cart-heading.php
 msgctxt "Pattern description"
 msgid "Page title for the cart template."
 msgstr ""
 
-#: patterns/template-cart-upsell-heading.php:3
+#: patterns/template-cart-upsell-heading.php
 msgctxt "Pattern title"
 msgid "Cart Upsell Heading"
 msgstr ""
 
-#: patterns/template-cart-upsell-heading.php:4
+#: patterns/template-cart-upsell-heading.php
 msgctxt "Pattern description"
 msgid "Cross-sell heading on the filled cart template."
 msgstr ""
@@ -7752,12 +7757,12 @@ msgstr ""
 msgid "Add to your order"
 msgstr ""
 
-#: patterns/template-checkout-heading.php:3
+#: patterns/template-checkout-heading.php
 msgctxt "Pattern title"
 msgid "Checkout Heading"
 msgstr ""
 
-#: patterns/template-checkout-heading.php:4
+#: patterns/template-checkout-heading.php
 msgctxt "Pattern description"
 msgid "Page title for the checkout template."
 msgstr ""
@@ -7766,12 +7771,12 @@ msgstr ""
 msgid "Checkout"
 msgstr ""
 
-#: patterns/template-no-posts.php:3
+#: patterns/template-no-posts.php
 msgctxt "Pattern title"
 msgid "No Posts Found"
 msgstr ""
 
-#: patterns/template-no-posts.php:4
+#: patterns/template-no-posts.php
 msgctxt "Pattern description"
 msgid "Empty-state message for the blog index template."
 msgstr ""
@@ -7780,32 +7785,32 @@ msgstr ""
 msgid "No posts found."
 msgstr ""
 
-#: patterns/template-no-products.php:3
+#: patterns/template-no-products.php
 msgctxt "Pattern title"
 msgid "No Products Found"
 msgstr ""
 
-#: patterns/template-no-products.php:4
+#: patterns/template-no-products.php
 msgctxt "Pattern description"
 msgid "Empty-state message for shop and product category archives."
 msgstr ""
 
-#: patterns/template-no-search-results.php:3
+#: patterns/template-no-search-results.php
 msgctxt "Pattern title"
 msgid "No Search Results"
 msgstr ""
 
-#: patterns/template-no-search-results.php:4
+#: patterns/template-no-search-results.php
 msgctxt "Pattern description"
 msgid "Empty-state message for the search results template."
 msgstr ""
 
-#: patterns/template-related-products-heading.php:3
+#: patterns/template-related-products-heading.php
 msgctxt "Pattern title"
 msgid "Related Products Heading"
 msgstr ""
 
-#: patterns/template-related-products-heading.php:4
+#: patterns/template-related-products-heading.php
 msgctxt "Pattern description"
 msgid "Heading used above related products on the single product template."
 msgstr ""
@@ -7814,12 +7819,12 @@ msgstr ""
 msgid "You might also like"
 msgstr ""
 
-#: patterns/testimonial-large-quote.php:3
+#: patterns/testimonial-large-quote.php
 msgctxt "Pattern title"
 msgid "Testimonial Large Quote"
 msgstr ""
 
-#: patterns/testimonial-large-quote.php:4
+#: patterns/testimonial-large-quote.php
 msgctxt "Pattern description"
 msgid "Single hero-sized customer testimonial with large quote text, star rating, and attribution."
 msgstr ""
@@ -7840,12 +7845,12 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-#: patterns/ugc-shoppable-wall.php:3
+#: patterns/ugc-shoppable-wall.php
 msgctxt "Pattern title"
 msgid "UGC Shoppable Wall"
 msgstr ""
 
-#: patterns/ugc-shoppable-wall.php:4
+#: patterns/ugc-shoppable-wall.php
 msgctxt "Pattern description"
 msgid "Dense six-tile shoppable mosaic with handle overlays and shop-this-fit links on featured cells."
 msgstr ""
@@ -7867,12 +7872,12 @@ msgstr ""
 msgid "#AggressiveApparel"
 msgstr ""
 
-#: patterns/video-lookbook-reel.php:3
+#: patterns/video-lookbook-reel.php
 msgctxt "Pattern title"
 msgid "Video Lookbook Reel"
 msgstr ""
 
-#: patterns/video-lookbook-reel.php:4
+#: patterns/video-lookbook-reel.php
 msgctxt "Pattern description"
 msgid "Campaign video section with heading, video player, shop the edit CTA, and three-product row below."
 msgstr ""
@@ -7890,12 +7895,12 @@ msgstr ""
 msgid "Featured in the Film"
 msgstr ""
 
-#: patterns/video-section.php:3
+#: patterns/video-section.php
 msgctxt "Pattern title"
 msgid "Video Section"
 msgstr ""
 
-#: patterns/video-section.php:4
+#: patterns/video-section.php
 msgctxt "Pattern description"
 msgid "Full-width video embed section with heading, description, CTA, and embedded video player."
 msgstr ""
@@ -7908,12 +7913,12 @@ msgstr ""
 msgid "From concept to collection — see how we build every piece from the ground up."
 msgstr ""
 
-#: patterns/wholesale-trade-landing.php:3
+#: patterns/wholesale-trade-landing.php
 msgctxt "Pattern title"
 msgid "Wholesale Trade Landing"
 msgstr ""
 
-#: patterns/wholesale-trade-landing.php:4
+#: patterns/wholesale-trade-landing.php
 msgctxt "Pattern description"
 msgid "B2B wholesale landing with pitch, benefit columns, account requirements, and an application form slot."
 msgstr ""

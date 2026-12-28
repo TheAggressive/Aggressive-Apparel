@@ -46,11 +46,6 @@ final class Catalog_Image_Loading {
 	private const CARD_SIZES = '(max-width: 600px) 50vw, (max-width: 1024px) 33vw, 320px';
 
 	/**
-	 * The widest a product gallery thumbnail is drawn (15% of the gallery).
-	 */
-	private const THUMBNAIL_SIZES = '100px';
-
-	/**
 	 * Card images rendered so far in this request.
 	 *
 	 * @var int
@@ -76,9 +71,20 @@ final class Catalog_Image_Loading {
 	 * default `sizes` (up to 300px or more), so a phone fetched a file several
 	 * times wider than the thumbnail for every image in the gallery.
 	 *
-	 * @param string $block_content Rendered thumbnails block.
+	 * The thumbnails are lazy, so `auto` lets the browser use the width they
+	 * are drawn at, whatever the layout. Browsers without it (Safari) read the
+	 * fallback: never under 100px, and growing with the block's thumbnail size
+	 * (a share of the gallery, which is never wider than the window), so a
+	 * larger setting in the editor cannot leave them upscaled.
+	 *
+	 * @param string               $block_content Rendered thumbnails block.
+	 * @param array<string, mixed> $block         Parsed block.
 	 */
-	public function size_gallery_thumbnails( string $block_content ): string {
+	public function size_gallery_thumbnails( string $block_content, array $block ): string {
+		// WooCommerce's own default is 25%.
+		$share     = absint( $block['attrs']['thumbnailSize'] ?? 0 );
+		$share     = $share > 0 ? $share : 25;
+		$sizes     = sprintf( 'auto, max(100px, %dvw)', $share );
 		$processor = new \WP_HTML_Tag_Processor( $block_content );
 		while ( $processor->next_tag(
 			array(
@@ -86,7 +92,10 @@ final class Catalog_Image_Loading {
 				'class_name' => 'wc-block-product-gallery-thumbnails__thumbnail__image',
 			)
 		) ) {
-			$processor->set_attribute( 'sizes', self::THUMBNAIL_SIZES );
+			// `auto` is only honoured on a lazy image.
+			if ( 'lazy' === $processor->get_attribute( 'loading' ) ) {
+				$processor->set_attribute( 'sizes', $sizes );
+			}
 		}
 
 		return $processor->get_updated_html();

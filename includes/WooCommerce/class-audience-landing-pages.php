@@ -283,7 +283,10 @@ final class Audience_Landing_Pages {
 		if ( is_404() ) {
 			$brand = get_query_var( 'product_brand' );
 
-			return is_string( $brand ) && isset( $audiences[ $brand ] ) ? self::with_query( self::url( $brand ), $query ) : '';
+			// A real brand of that name keeps its own address, 404 or not.
+			return is_string( $brand ) && isset( $audiences[ $brand ] ) && ! term_exists( $brand, 'product_brand' )
+				? self::with_query( self::url( $brand, null, $page ), $query )
+				: '';
 		}
 
 		if ( is_tax( self::TAXONOMY ) && array() === $picked ) {

@@ -48,6 +48,7 @@ final class Audience_Landing_Pages {
 		// After WooCommerce registers its taxonomies and permalinks.
 		add_action( 'init', array( $this, 'register_rules' ), 20 );
 		add_filter( 'redirect_canonical', array( $this, 'keep_landing_url' ) );
+		add_filter( 'term_link', array( $this, 'term_link' ), 10, 3 );
 		add_action( 'template_redirect', array( $this, 'redirect' ), 5 );
 		add_filter( 'get_the_archive_title', array( $this, 'archive_title' ) );
 		add_filter( 'render_block_core/term-description', array( $this, 'term_description' ) );
@@ -206,6 +207,27 @@ final class Audience_Landing_Pages {
 		return '' !== self::current() ? false : $redirect_url;
 	}
 
+	/**
+	 * Link a Collection term to its landing page.
+	 *
+	 * The attribute's own archive redirects there anyway, and never resolves on
+	 * a store whose brand base is the same word: `/collection/mens/` is then
+	 * read as a brand and is not found.
+	 *
+	 * @param string   $link     Term link.
+	 * @param \WP_Term $term     Term.
+	 * @param string   $taxonomy Taxonomy.
+	 */
+	public function term_link( $link, $term, $taxonomy ): string {
+		$link = (string) $link;
+		// Landing pages are rewrite rules, so they need pretty permalinks.
+		if ( self::TAXONOMY !== $taxonomy || ! $term instanceof \WP_Term || ! get_option( 'permalink_structure' ) ) {
+			return $link;
+		}
+
+		return isset( self::audiences()[ $term->slug ] ) ? self::url( $term->slug ) : $link;
+	}
+
 	/** Send other addresses for a landing page's selection to it. */
 	public function redirect(): void {
 		$target = self::redirect_target();
@@ -222,7 +244,8 @@ final class Audience_Landing_Pages {
 	 *   landing page.
 	 * - A landing page with `?collection=` → the landing page when that only
 	 *   repeats its audience, else the plain archive with every pick.
-	 * - The Collection attribute archive of an audience → its landing page.
+	 * - The Collection attribute archive of an audience → its landing page,
+	 *   also when a brand base of the same word made it a 404.
 	 * - A landing page reached through `?aa_audience=` → its path.
 	 */
 	public static function redirect_target(): string {
@@ -254,6 +277,13 @@ final class Audience_Landing_Pages {
 			$archive = null !== $category ? get_term_link( $category ) : get_post_type_archive_link( 'product' );
 
 			return is_string( $archive ) ? self::with_query( $archive, $query + array( self::PARAM => implode( ',', $picked ) ) ) : '';
+		}
+
+		// Addresses already published under `/collection/` (see term_link()).
+		if ( is_404() ) {
+			$brand = get_query_var( 'product_brand' );
+
+			return is_string( $brand ) && isset( $audiences[ $brand ] ) ? self::with_query( self::url( $brand ), $query ) : '';
 		}
 
 		if ( is_tax( self::TAXONOMY ) && array() === $picked ) {

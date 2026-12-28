@@ -2,8 +2,10 @@
 
 # Canonical required-release browser lane with clean, isolated WordPress state.
 #
-# Runs natively, without Docker: the pinned WordPress and WooCommerce from
-# bin/ci/.wp-env.json, served by PHP's built-in server. The database is the one
+# Runs natively, without Docker: the WordPress, WooCommerce and Aggressive
+# Blocks the store runs (bin/ci/production.json), served by PHP's built-in
+# server. AA_E2E_VERSIONS=bin/ci/floor.json (pnpm ci:e2e:floor) runs the same
+# tests on the oldest versions the theme supports. The database is the one
 # named by AA_E2E_DB_HOST when the caller provides it (the Actions service
 # container); otherwise a disposable native mysqld under .cache/ci/e2e. Every run
 # starts from an empty database. This never addresses WordPress Studio.
@@ -75,7 +77,14 @@ else
 	db_host="127.0.0.1:${AA_E2E_DB_PORT:-13317}"
 fi
 
-AA_TESTS_WP_DIR="${WP_DIR}" AA_TESTS_WP_SKIP_CONTENT=0 bash bin/local/wp-core.sh
+VERSIONS="${AA_E2E_VERSIONS:-bin/ci/production.json}"
+pinned() {
+	node -p "require('./${VERSIONS}').$1"
+}
+AA_TESTS_WP_DIR="${WP_DIR}" AA_TESTS_WP_SKIP_CONTENT=0 \
+	AA_WP_URL="https://wordpress.org/wordpress-$(pinned wordpress).zip" \
+	AA_WOO_URL="https://downloads.wordpress.org/plugin/woocommerce.$(pinned woocommerce).zip" \
+	bash bin/local/wp-core.sh
 
 # Fluent Forms and Rank Math, pinned beside WooCommerce in the wp-env config.
 # The theme ships an "Inherit Theme Style" adapter for Fluent Forms, so the
@@ -109,9 +118,10 @@ install_pinned_plugin seo-by-rank-math rank-math.php
 # Aggressive Blocks, the companion plugin that owns the marketing blocks theme
 # patterns place (aggressive-blocks/*). Without it pattern-validity.spec.ts sees
 # those blocks as core/missing. Not on wordpress.org, so the GitHub release
-# archive is pinned by version and SHA-256.
-AGGRESSIVE_BLOCKS_VERSION="2.2.1"
-AGGRESSIVE_BLOCKS_SHA256="ddabca61010b903a694cd552322e5e9b43793c87b25860d260447684130d3dbf"
+# archive is pinned by version and SHA-256. 3.x needs PHP 8.3, so the browser
+# jobs run PHP 8.3.
+AGGRESSIVE_BLOCKS_VERSION="$(pinned aggressiveBlocks.version)"
+AGGRESSIVE_BLOCKS_SHA256="$(pinned aggressiveBlocks.sha256)"
 AGGRESSIVE_BLOCKS_URL="https://github.com/TheAggressive/Aggressive-Blocks/releases/download/v${AGGRESSIVE_BLOCKS_VERSION}/aggressive-blocks-${AGGRESSIVE_BLOCKS_VERSION}.zip"
 blocks_file="${WP_DIR}/wp-content/plugins/aggressive-blocks/aggressive-blocks.php"
 installed_blocks="$(grep -m1 -E '^ \* Version:' "${blocks_file}" 2>/dev/null | sed -E 's/^ \* Version:[[:space:]]*//' || true)"
@@ -220,6 +230,8 @@ echo "e2e: PHP $(php -r 'echo PHP_VERSION;') serving ${BASE_URL}"
 if [[ "${AA_E2E_SUITE:-}" == "perf" ]]; then
 	# Required, not eval-file: on PHP 8.2 eval-file rejects strict_types.
 	"${WP_CLI}" eval "require '${SCRIPT_DIR}/perf-seed.php';"
+	# Phones first, so a failed desktop budget cannot hide their figures.
+	LHCI_BASE_URL="${BASE_URL}" LHCI_KEEP_REPORTS=1 LHCI_FORM_FACTOR=mobile node bin/run-performance.mjs budget
 	LHCI_BASE_URL="${BASE_URL}" LHCI_KEEP_REPORTS=1 node bin/run-performance.mjs budget
 	exit
 fi

@@ -1,8 +1,9 @@
 <?php
 /**
- * Fill the speed-budget store: enough products with photo-sized images that
- * the home, shop and product pages weigh what a real catalog weighs. Runs
- * through `wp eval` against the disposable CI database only.
+ * Fill the speed-budget store the way the real catalog is filled: variable
+ * products with several photo-sized images each, so the home, shop and product
+ * pages weigh what a real store's pages weigh. Runs through `wp eval` against
+ * the disposable CI database only.
  *
  * @package Aggressive_Apparel
  */
@@ -15,37 +16,60 @@ require_once ABSPATH . 'wp-admin/includes/image.php';
 // phpcs:disable WordPress.WP.AlternativeFunctions.rand_seeding_mt_srand, WordPress.WP.AlternativeFunctions.rand_mt_rand
 mt_srand( 1 );
 
-for ( $aa_index = 1; $aa_index <= 12; $aa_index++ ) {
-	// Random blocks, so the JPEG compresses about as much as a photograph.
-	$aa_image = imagecreatetruecolor( 1200, 1500 );
-	for ( $aa_x = 0; $aa_x < 1200; $aa_x += 12 ) {
-		for ( $aa_y = 0; $aa_y < 1500; $aa_y += 12 ) {
-			$aa_shade = mt_rand( 40, 200 );
-			imagefilledrectangle( $aa_image, $aa_x, $aa_y, $aa_x + 11, $aa_y + 11, imagecolorallocate( $aa_image, $aa_shade, $aa_shade, $aa_shade ) );
+// Random blocks, so the JPEG compresses about as much as a photograph.
+$aa_photo = static function ( string $name ): int {
+	$image = imagecreatetruecolor( 1200, 1500 );
+	for ( $x = 0; $x < 1200; $x += 12 ) {
+		for ( $y = 0; $y < 1500; $y += 12 ) {
+			$shade = mt_rand( 40, 200 );
+			imagefilledrectangle( $image, $x, $y, $x + 11, $y + 11, imagecolorallocate( $image, $shade, $shade, $shade ) );
 		}
 	}
 	ob_start();
-	imagejpeg( $aa_image, null, 75 );
-	$aa_upload = wp_upload_bits( "perf-product-{$aa_index}.jpg", null, (string) ob_get_clean() );
-	if ( ! empty( $aa_upload['error'] ) ) {
-		throw new RuntimeException( (string) $aa_upload['error'] );
+	imagejpeg( $image, null, 75 );
+	$upload = wp_upload_bits( "{$name}.jpg", null, (string) ob_get_clean() );
+	if ( ! empty( $upload['error'] ) ) {
+		throw new RuntimeException( (string) $upload['error'] );
 	}
-	$aa_attachment = wp_insert_attachment(
+	$attachment = wp_insert_attachment(
 		array(
 			'post_mime_type' => 'image/jpeg',
-			'post_title'     => "Perf product {$aa_index}",
+			'post_title'     => $name,
 			'post_status'    => 'inherit',
 		),
-		$aa_upload['file']
+		$upload['file']
 	);
-	wp_update_attachment_metadata( $aa_attachment, wp_generate_attachment_metadata( $aa_attachment, $aa_upload['file'] ) );
+	wp_update_attachment_metadata( $attachment, wp_generate_attachment_metadata( $attachment, $upload['file'] ) );
 
-	$aa_product = new WC_Product_Simple();
+	return (int) $attachment;
+};
+
+// Shared by every gallery: one product page loads them all either way.
+$aa_gallery = array( $aa_photo( 'perf-back' ), $aa_photo( 'perf-detail' ), $aa_photo( 'perf-worn' ) );
+
+for ( $aa_index = 1; $aa_index <= 12; $aa_index++ ) {
+	$aa_size = new WC_Product_Attribute();
+	$aa_size->set_name( 'Size' );
+	$aa_size->set_options( array( 'S', 'M', 'L', 'XL' ) );
+	$aa_size->set_visible( true );
+	$aa_size->set_variation( true );
+
+	$aa_product = new WC_Product_Variable();
 	$aa_product->set_name( "Perf Tee {$aa_index}" );
-	$aa_product->set_regular_price( '29.99' );
 	$aa_product->set_description( str_repeat( 'A heavyweight tee with a printed graphic. ', 12 ) );
-	$aa_product->set_image_id( $aa_attachment );
+	$aa_product->set_image_id( $aa_photo( "perf-product-{$aa_index}" ) );
+	$aa_product->set_gallery_image_ids( $aa_gallery );
+	$aa_product->set_attributes( array( $aa_size ) );
 	$aa_product->save();
+
+	foreach ( array( 'S', 'M', 'L', 'XL' ) as $aa_option ) {
+		$aa_variation = new WC_Product_Variation();
+		$aa_variation->set_parent_id( $aa_product->get_id() );
+		$aa_variation->set_attributes( array( 'size' => $aa_option ) );
+		$aa_variation->set_regular_price( '29.99' );
+		$aa_variation->save();
+	}
+	WC_Product_Variable::sync( $aa_product->get_id() );
 }
 
 // The enhancements a trading store runs with, so their weight is measured.
@@ -55,4 +79,4 @@ update_option(
 );
 update_option( 'woocommerce_coming_soon', 'no' );
 
-echo "perf: seeded 12 products\n";
+echo "perf: seeded 12 variable products\n";

@@ -7,8 +7,9 @@ cd "$(dirname "$0")/../.."
 
 WP_DIR="${AA_TESTS_WP_DIR:-.cache/local/wordpress}"
 WP_CONFIG="bin/ci/.wp-env.json"
-WP_URL="$(node -p "JSON.parse(require('fs').readFileSync('${WP_CONFIG}')).core")"
-WOO_URL="$(node -p "JSON.parse(require('fs').readFileSync('${WP_CONFIG}')).env.tests.plugins[0]")"
+# The browser lanes pass the store's own versions (bin/ci/production.json).
+WP_URL="${AA_WP_URL:-$(node -p "JSON.parse(require('fs').readFileSync('${WP_CONFIG}')).core")}"
+WOO_URL="${AA_WOO_URL:-$(node -p "JSON.parse(require('fs').readFileSync('${WP_CONFIG}')).env.tests.plugins[0]")}"
 WP_VERSION="${WP_URL##*wordpress-}"
 WP_VERSION="${WP_VERSION%.zip}"
 WOO_VERSION="${WOO_URL##*woocommerce.}"

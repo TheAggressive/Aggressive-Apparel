@@ -1,0 +1,8 @@
+{
+	"wordpress": "7.2",
+	"woocommerce": "11.4.1",
+	"aggressiveBlocks": {
+		"version": "3.0.1",
+		"sha256": "f301f4d052c6e646279fdd5ff57c827e8c9676416f071504f530f52736927eb0"
+	}
+}

@@ -7,6 +7,7 @@ import {
 	check,
 	e2eLane,
 	packageJson,
+	readJson,
 	wpEnv,
 } from '../lib/contract-inputs.mjs';
 
@@ -37,6 +38,13 @@ check(
 check(
 	JSON.stringify( developmentPlugins ) === JSON.stringify( testPlugins ),
 	'CI development and test environments must install identical plugins.'
+);
+const floor = readJson( 'bin/ci/floor.json' );
+check(
+	wpEnv.core.endsWith( `/wordpress-${ floor.wordpress }.zip` ) &&
+		testPlugins[ 0 ].endsWith( `/woocommerce.${ floor.woocommerce }.zip` ),
+	'bin/ci/floor.json must name the WordPress and WooCommerce versions in ' +
+		'bin/ci/.wp-env.json, so the browser and PHP lanes share one minimum.'
 );
 check(
 	wpEnv.port === 9930 && wpEnv.testsPort === 9931,

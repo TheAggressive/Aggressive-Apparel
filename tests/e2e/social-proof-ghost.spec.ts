@@ -223,3 +223,69 @@ test.describe( 'social-proof toast hit-testing', () => {
 		}
 	} );
 } );
+
+test.describe( 'social-proof toast layout stability', () => {
+	test( 'text arriving in the faded toast shifts nothing, and the visible card sits above its offset', async ( {
+		page,
+	} ) => {
+		await page.emulateMedia( { reducedMotion: 'reduce' } );
+		const { id, url } = await publishBlankPage( page );
+
+		try {
+			await page.goto( url );
+			await buildToastOverTarget( page );
+
+			const shifted = await page.evaluate( async () => {
+				const shifts: string[] = [];
+				const observer = new PerformanceObserver( ( list ) => {
+					for ( const entry of list.getEntries() ) {
+						const { sources = [] } = entry as PerformanceEntry & {
+							sources?: Array< { node: Node | null } >;
+						};
+						for ( const { node } of sources ) {
+							const name = ( node as Element | null )?.className;
+							if ( String( name ).includes( 'social-proof' ) ) {
+								shifts.push( String( name ) );
+							}
+						}
+					}
+				} );
+				const nextPaint = () =>
+					new Promise< void >( ( resolve ) =>
+						requestAnimationFrame( () =>
+							requestAnimationFrame( () => resolve() )
+						)
+					);
+
+				await nextPaint();
+				observer.observe( { type: 'layout-shift' } );
+				const message = document.querySelector(
+					'.aggressive-apparel-social-proof__message'
+				)!;
+				message.textContent = 'A much longer notification. '.repeat(
+					8
+				);
+				await nextPaint();
+				message.textContent = 'Short';
+				await nextPaint();
+				observer.disconnect();
+				return shifts;
+			} );
+
+			expect( shifted ).toEqual( [] );
+
+			await setVisible( page, true );
+			const gap = await page.evaluate( () => {
+				const toast = document.getElementById( 'aa-e2e-toast' )!;
+				const anchor = toast.parentElement!;
+				return (
+					anchor.getBoundingClientRect().bottom -
+					toast.getBoundingClientRect().bottom
+				);
+			} );
+			expect( Math.abs( gap ) ).toBeLessThan( 1 );
+		} finally {
+			await deletePage( page, id );
+		}
+	} );
+} );

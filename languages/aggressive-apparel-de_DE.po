@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Aggressive Apparel 1.164.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aggressive-"
 "apparel\n"
-"POT-Creation-Date: 2026-12-28T01:03:10+00:00\n"
+"POT-Creation-Date: 2026-12-28T07:49:19+00:00\n"
 "PO-Revision-Date: 2026-07-18T08:28:48+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -3912,7 +3912,7 @@ msgstr "Galerie"
 msgid "Attributes"
 msgstr "Attribute"
 
-#: includes/WooCommerce/class-product-filter-data.php:224
+#: includes/WooCommerce/class-product-filter-data.php:235
 #: includes/WooCommerce/class-product-filter-renderer.php:242
 #: includes/WooCommerce/class-product-filters.php:305
 #: includes/WooCommerce/class-quick-view-renderer.php:119
@@ -3921,13 +3921,13 @@ msgid "In stock"
 msgstr "Auf Lager"
 
 #. Auto-translated (aa-mt) via deepl — review before release.
-#: includes/WooCommerce/class-product-filter-data.php:228
+#: includes/WooCommerce/class-product-filter-data.php:239
 #: includes/WooCommerce/class-quick-view-renderer.php:118
 #, aa-mt
 msgid "Out of stock"
 msgstr "Nicht vorrätig"
 
-#: includes/WooCommerce/class-product-filter-data.php:232
+#: includes/WooCommerce/class-product-filter-data.php:243
 #, aa-mt
 msgid "On Backorder"
 msgstr "Nicht vorrätig"

@@ -352,18 +352,14 @@ final class Audience_Landing_Pages {
 	}
 
 	/**
-	 * Rank Math description: the page's heading ahead of the archive's own.
+	 * Rank Math description: the archive's own, or the heading when it has none.
 	 *
 	 * @param string $description Description.
 	 */
 	public function seo_description( $description ): string {
-		$heading     = self::heading();
 		$description = trim( (string) $description );
-		if ( '' === $heading ) {
-			return $description;
-		}
 
-		return '' !== $description ? $heading . ' — ' . $description : $heading;
+		return '' !== $description ? $description : self::heading();
 	}
 
 	/**

@@ -207,4 +207,50 @@ class Adaptive_Colors_Test extends WP_UnitTestCase {
 			$resolved['text']
 		);
 	}
+
+	/**
+	 * A preset block saved with Styles is replaced; the rest of the CSS stays after it.
+	 */
+	public function test_saved_preset_block_is_refreshed_from_the_theme(): void {
+		$this->call_private( 'load_pairs' );
+		$marker = '/*aa-adaptive-presets*/';
+		$stale  = $marker . ':root{--wp--preset--color--foreground-muted:light-dark(red,blue)}' . $marker;
+
+		$css = $this->refreshed_css( "body{margin:0}\n" . $stale );
+
+		$this->assertStringNotContainsString( 'light-dark(red,blue)', $css );
+		$this->assertStringContainsString( '--wp--preset--color--accent-on-raised:light-dark(', $css );
+		$this->assertSame( 1, substr_count( $css, '--wp--preset--color--foreground-muted:' ) );
+		$this->assertStringEndsWith( 'body{margin:0}', $css );
+	}
+
+	/**
+	 * Saved CSS without a preset block would otherwise drop the theme's palette.
+	 */
+	public function test_saved_css_without_a_block_gains_one_ahead_of_it(): void {
+		$this->call_private( 'load_pairs' );
+
+		$css = $this->refreshed_css( 'body{margin:0}' );
+
+		$this->assertStringStartsWith( '/*aa-adaptive-presets*/:root{', $css );
+		$this->assertStringEndsWith( 'body{margin:0}', $css );
+		$this->assertSame( '', $this->refreshed_css( '' ) );
+	}
+
+	/**
+	 * Run saved Global Styles CSS through the filter.
+	 *
+	 * @param string $css Saved CSS.
+	 */
+	private function refreshed_css( string $css ): string {
+		$saved = new \WP_Theme_JSON_Data(
+			array(
+				'version' => 3,
+				'styles'  => array( 'css' => $css ),
+			),
+			'custom'
+		);
+
+		return (string) ( $this->adaptive->refresh_saved_palette( $saved )->get_data()['styles']['css'] ?? '' );
+	}
 }

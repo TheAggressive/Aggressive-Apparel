@@ -130,6 +130,24 @@ test.describe( 'accessibility — WCAG 2.2 AA', () => {
 		} );
 	}
 
+	// A best-practice rule, so the WCAG-tag scans above never run it. Skipped
+	// levels muddle both screen-reader navigation and search outlines.
+	test( 'headings never skip a level', async ( { page } ) => {
+		for ( const url of [ '/shop/', categoryUrl, fixture.permalink ] ) {
+			await page.goto( url );
+			const { violations } = await new AxeBuilder( { page } )
+				.withRules( [ 'heading-order' ] )
+				.analyze();
+
+			expect(
+				violations.flatMap( ( violation ) =>
+					violation.nodes.map( ( node ) => node.target.join( ' ' ) )
+				),
+				url
+			).toEqual( [] );
+		}
+	} );
+
 	test( 'cart page (empty)', async ( { page } ) => {
 		await page.goto( cartUrl );
 		await expectAccessible( page );

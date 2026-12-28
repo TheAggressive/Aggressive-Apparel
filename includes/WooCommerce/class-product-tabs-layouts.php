@@ -122,7 +122,7 @@ class Product_Tabs_Layouts {
 		}
 
 		if ( ! empty( $item['title'] ) ) {
-			echo '<h4 class="aa-product-tab-layout__title">' . esc_html( (string) $item['title'] ) . '</h4>';
+			echo '<h3 class="aa-product-tab-layout__title">' . esc_html( (string) $item['title'] ) . '</h3>';
 		}
 
 		if ( ! empty( $item['text'] ) ) {

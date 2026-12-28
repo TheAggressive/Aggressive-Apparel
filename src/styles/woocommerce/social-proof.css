@@ -10,6 +10,13 @@
 	bottom: 1.5rem;
 	left: 1.5rem;
 	z-index: var(--aa-z-toast);
+
+	/* A zero-height anchor the card grows up from. The wrapper stays on screen
+	   while its text changes, so any height of its own counts as layout shift. */
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	height: 0;
 	pointer-events: none;
 	transition: bottom var(--aa-duration-normal) var(--aa-ease-default);
 }

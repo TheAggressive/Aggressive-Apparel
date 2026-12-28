@@ -2,7 +2,7 @@
 /**
  * Fill the speed-budget store: enough products with photo-sized images that
  * the home, shop and product pages weigh what a real catalog weighs. Runs
- * with `wp eval-file` against the disposable CI database only.
+ * through `wp eval` against the disposable CI database only.
  *
  * @package Aggressive_Apparel
  */

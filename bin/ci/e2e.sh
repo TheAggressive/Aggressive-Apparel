@@ -218,7 +218,8 @@ done
 echo "e2e: PHP $(php -r 'echo PHP_VERSION;') serving ${BASE_URL}"
 
 if [[ "${AA_E2E_SUITE:-}" == "perf" ]]; then
-	"${WP_CLI}" eval-file "${SCRIPT_DIR}/perf-seed.php"
+	# Required, not eval-file: on PHP 8.2 eval-file rejects strict_types.
+	"${WP_CLI}" eval "require '${SCRIPT_DIR}/perf-seed.php';"
 	LHCI_BASE_URL="${BASE_URL}" LHCI_KEEP_REPORTS=1 node bin/run-performance.mjs budget
 	exit
 fi

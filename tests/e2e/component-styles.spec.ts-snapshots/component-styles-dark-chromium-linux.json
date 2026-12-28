@@ -78,7 +78,7 @@
     "font-weight": "400",
     "letter-spacing": "normal",
     "text-transform": "none",
-    "text-decoration-line": "none",
+    "text-decoration-line": "underline",
     "min-height": "0px",
     "box-shadow": "none",
     "appearance": "none"

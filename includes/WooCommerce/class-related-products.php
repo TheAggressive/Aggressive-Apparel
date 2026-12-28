@@ -45,7 +45,7 @@ class Related_Products {
 		 *
 		 * @param string[] $slugs Category slugs.
 		 */
-		$slugs = (array) apply_filters( 'aggressive_apparel_related_ignored_categories', array( 'sales' ) );
+		$slugs = (array) apply_filters( 'aggressive_apparel_related_ignored_categories', array( Sale_Category::TERM_SLUG ) );
 
 		// An empty slug list would make get_terms() return every category.
 		if ( array() === $term_ids || array() === $slugs ) {

@@ -162,7 +162,13 @@ class Price_Display {
 			return null;
 		}
 
-		return self::with_prefix( wc_price( $prices['price'] ) );
+		// On sale, strike through the same variation's regular price, as a
+		// single-price product and the sticky bar do.
+		$amount = $prices['regular'] > $prices['price']
+			? wc_format_sale_price( (string) $prices['regular'], (string) $prices['price'] )
+			: wc_price( $prices['price'] );
+
+		return self::with_prefix( $amount );
 	}
 
 	/**

@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Aggressive Apparel 1.207.1\n"
+"Project-Id-Version: Aggressive Apparel 1.207.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aggressive-apparel\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T19:57:14+00:00\n"
+"POT-Creation-Date: 2026-12-28T01:03:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: aggressive-apparel\n"
@@ -1920,7 +1920,7 @@ msgstr ""
 #: includes/WooCommerce/class-feature-catalog.php:145
 #: includes/WooCommerce/class-mobile-bottom-nav.php:178
 #: includes/WooCommerce/class-mobile-bottom-nav.php:180
-#: includes/WooCommerce/class-wishlist.php:196
+#: includes/WooCommerce/class-wishlist.php:197
 msgid "Wishlist"
 msgstr ""
 
@@ -3788,7 +3788,7 @@ msgstr ""
 #. translators: 1: Quick View label, 2: product name.
 #. translators: 1: Wishlist action label, 2: product name.
 #: includes/WooCommerce/class-quick-view-card-actions.php:75
-#: includes/WooCommerce/class-wishlist.php:467
+#: includes/WooCommerce/class-wishlist.php:468
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -4481,22 +4481,22 @@ msgstr ""
 msgid "Applies to product cards, Quick View and the WooCommerce product-page button. Individual Wishlist Button blocks can override these icons."
 msgstr ""
 
-#: includes/WooCommerce/class-wishlist.php:303
+#: includes/WooCommerce/class-wishlist.php:304
 #: src/blocks-interactivity/wishlist-item-actions/render.php:33
 msgid "Remove from wishlist"
 msgstr ""
 
 #. translators: %s: Product name.
-#: includes/WooCommerce/class-wishlist.php:305
+#: includes/WooCommerce/class-wishlist.php:306
 #, php-format
 msgid "Remove %s from wishlist"
 msgstr ""
 
-#: includes/WooCommerce/class-wishlist.php:306
+#: includes/WooCommerce/class-wishlist.php:307
 msgid "Your wishlist could not be updated. Please try again."
 msgstr ""
 
-#: includes/WooCommerce/class-wishlist.php:310
+#: includes/WooCommerce/class-wishlist.php:311
 msgid "Saved on this device"
 msgstr ""
 

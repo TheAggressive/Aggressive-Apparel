@@ -112,7 +112,8 @@ class Test_Audience_Landing_Pages extends WP_UnitTestCase {
 		$this->assertSame( "Men's Tees", $this->pages->archive_title( 'Tees' ) );
 		$this->assertSame( "Men's Tees", $this->pages->document_title( array( 'title' => 'Tees' ) )['title'] );
 		$this->assertSame( "Men's Graphic Tees | Site", $this->pages->seo_title( 'Graphic Tees | Site' ) );
-		$this->assertSame( "Men's Tees — Shop tees.", $this->pages->seo_description( 'Shop tees.' ) );
+		$this->assertSame( 'Shop tees.', $this->pages->seo_description( 'Shop tees.' ) );
+		$this->assertSame( "Men's Tees", $this->pages->seo_description( '' ) );
 		$this->assertSame( $url, $this->pages->canonical( (string) get_term_link( $tees ) ) );
 		$this->assertSame( 'index', $this->pages->robots( array( 'index' => 'index' ) )['index'] );
 		$this->assertSame( array( 'max-image-preview' => 'large' ), $this->pages->core_robots( array( 'max-image-preview' => 'large' ) ) );

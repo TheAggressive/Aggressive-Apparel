@@ -28,62 +28,80 @@ import { fileURLToPath } from 'node:url';
  * @param {unknown} condition Truthy when the contract holds.
  * @param {string} message What broke, and where to fix it.
  */
-export function check(condition, message) {
-  if (!condition) {
-    throw new Error(message);
-  }
+export function check( condition, message ) {
+	if ( ! condition ) {
+		throw new Error( message );
+	}
 }
 
-const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-export const repositoryRoot = path.resolve(scriptDirectory, '../../..');
+const scriptDirectory = path.dirname( fileURLToPath( import.meta.url ) );
+export const repositoryRoot = path.resolve( scriptDirectory, '../../..' );
 /** @param {string} relativePath @return {any} */
-export const readJson = relativePath =>
-  JSON.parse(readFileSync(path.join(repositoryRoot, relativePath), 'utf8'));
+export const readJson = ( relativePath ) =>
+	JSON.parse(
+		readFileSync( path.join( repositoryRoot, relativePath ), 'utf8' )
+	);
 /** @param {string} relativePath @return {string} */
-export const readText = relativePath =>
-  readFileSync(path.join(repositoryRoot, relativePath), 'utf8');
+export const readText = ( relativePath ) =>
+	readFileSync( path.join( repositoryRoot, relativePath ), 'utf8' );
 
-export const packageJson = readJson('package.json');
-export const composerJson = readJson('composer.json');
-export const wpEnv = readJson('bin/ci/.wp-env.json');
-export const artifactWpEnv = readJson('bin/ci/artifact/.wp-env.json');
-export const releaseWorkflow = readText('.github/workflows/release.yml');
-export const releaseSummaryScript = readText('bin/ci/release-summary.mjs');
+export const packageJson = readJson( 'package.json' );
+
+/**
+ * Whether `test:tools` runs a test file: named outright, or matched by a glob.
+ *
+ * @param {string} file Repository-relative path.
+ * @return {boolean} True when the script runs it.
+ */
+export function testToolsRuns( file ) {
+	const script = packageJson.scripts[ 'test:tools' ] ?? '';
+	return (
+		script.includes( file ) ||
+		[ ...script.matchAll( /'([^']*\*[^']*)'/g ) ].some( ( [ , pattern ] ) =>
+			path.matchesGlob( file, pattern )
+		)
+	);
+}
+export const composerJson = readJson( 'composer.json' );
+export const wpEnv = readJson( 'bin/ci/.wp-env.json' );
+export const artifactWpEnv = readJson( 'bin/ci/artifact/.wp-env.json' );
+export const releaseWorkflow = readText( '.github/workflows/release.yml' );
+export const releaseSummaryScript = readText( 'bin/ci/release-summary.mjs' );
 export const betaWorkflow = readText(
-  '.github/workflows/wordpress-beta-compatibility.yml'
+	'.github/workflows/wordpress-beta-compatibility.yml'
 );
 export const phpForwardWorkflow = readText(
-  '.github/workflows/php-forward-compatibility.yml'
+	'.github/workflows/php-forward-compatibility.yml'
 );
-export const phpForwardLane = readText('bin/ci/php-forward.sh');
-export const prPolicyWorkflow = readText('.github/workflows/pr-policy.yml');
+export const phpForwardLane = readText( 'bin/ci/php-forward.sh' );
+export const prPolicyWorkflow = readText( '.github/workflows/pr-policy.yml' );
 export const rulesetDriftWorkflow = readText(
-  '.github/workflows/ruleset-drift.yml'
+	'.github/workflows/ruleset-drift.yml'
 );
-export const rulesetDriftScript = readText('bin/ci/ruleset-drift.mjs');
-export const prPolicyScript = readText('bin/ci/pr-policy.mjs');
-export const prPolicyGithubScript = readText('bin/ci/pr-policy-github.mjs');
-export const dependabotConfiguration = readText('.github/dependabot.yml');
+export const rulesetDriftScript = readText( 'bin/ci/ruleset-drift.mjs' );
+export const prPolicyScript = readText( 'bin/ci/pr-policy.mjs' );
+export const prPolicyGithubScript = readText( 'bin/ci/pr-policy-github.mjs' );
+export const dependabotConfiguration = readText( '.github/dependabot.yml' );
 export const rulesetConfiguration = readJson(
-  '.github/rulesets/release-branches.json'
+	'.github/rulesets/release-branches.json'
 );
-export const nodeVersion = readText('.node-version').trim();
-export const nodeBootstrap = readText('bin/ci/node.sh');
-export const phpLane = readText('bin/ci/php.sh');
-export const packageLane = readText('bin/ci/package.sh');
-export const e2eLane = readText('bin/ci/e2e.sh');
-export const composerBootstrap = readText('bin/ci/install-composer.sh');
-export const verifyScript = readText('bin/ci/verify.sh');
-export const verifyFastScript = readText('bin/local/verify-fast.sh');
-export const prePushHook = readText('.husky/pre-push');
-export const releaseLib = readText('bin/release/lib.sh');
-export const styleCss = readText('style.css');
-export const phpstanConfiguration = readText('phpstan.neon');
-export const jestConfiguration = readText('jest.config.js');
-export const playwrightConfiguration = readText('playwright.config.ts');
-export const phpunitConfiguration = readText('phpunit.xml.dist');
-export const phpcsConfiguration = readText('phpcs.xml.dist');
-export const i18nLibrary = readText('bin/i18n/lib.sh');
-export const betaUpdater = readText('bin/wp-env/update-beta-channel.sh');
-export const designSystemCheck = readText('bin/check-design-system-css.sh');
-export const pnpmWorkspace = readText('pnpm-workspace.yaml');
+export const nodeVersion = readText( '.node-version' ).trim();
+export const nodeBootstrap = readText( 'bin/ci/node.sh' );
+export const phpLane = readText( 'bin/ci/php.sh' );
+export const packageLane = readText( 'bin/ci/package.sh' );
+export const e2eLane = readText( 'bin/ci/e2e.sh' );
+export const composerBootstrap = readText( 'bin/ci/install-composer.sh' );
+export const verifyScript = readText( 'bin/ci/verify.sh' );
+export const verifyFastScript = readText( 'bin/local/verify-fast.sh' );
+export const prePushHook = readText( '.husky/pre-push' );
+export const releaseLib = readText( 'bin/release/lib.sh' );
+export const styleCss = readText( 'style.css' );
+export const phpstanConfiguration = readText( 'phpstan.neon' );
+export const jestConfiguration = readText( 'jest.config.js' );
+export const playwrightConfiguration = readText( 'playwright.config.ts' );
+export const phpunitConfiguration = readText( 'phpunit.xml.dist' );
+export const phpcsConfiguration = readText( 'phpcs.xml.dist' );
+export const i18nLibrary = readText( 'bin/i18n/lib.sh' );
+export const betaUpdater = readText( 'bin/wp-env/update-beta-channel.sh' );
+export const designSystemCheck = readText( 'bin/check-design-system-css.sh' );
+export const pnpmWorkspace = readText( 'pnpm-workspace.yaml' );

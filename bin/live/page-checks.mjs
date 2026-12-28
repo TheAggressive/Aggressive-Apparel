@@ -67,20 +67,17 @@ export function searchDataProblems( html ) {
 }
 
 /**
- * Same-site pages linked from the header, navigation and footer.
+ * Same-site pages linked from the given stretches of markup.
  *
- * @param {string} html
+ * @param {Iterable<string>} regions
  * @param {string} base
  * @returns {string[]} Absolute URLs without fragments.
  */
-export function menuLinks( html, base ) {
+function linksIn( regions, base ) {
 	const origin = new URL( base ).origin;
-	const regions = withoutScripts( html ).matchAll(
-		/<(header|nav|footer)\b[\s\S]*?<\/\1>/giu
-	);
 	const links = new Set();
 
-	for ( const [ region ] of regions ) {
+	for ( const region of regions ) {
 		for ( const [ , href ] of region.matchAll(
 			/<a\b[^>]*?\shref="([^"]*)"/giu
 		) ) {
@@ -92,7 +89,9 @@ export function menuLinks( html, base ) {
 			// Signed-out visitors are meant to be redirected from these.
 			if (
 				url.origin !== origin ||
-				/^\/(wp-admin|wp-login\.php|checkout)/u.test( url.pathname ) ||
+				/^\/(wp-admin|wp-login\.php|checkout|cdn-cgi)/u.test(
+					url.pathname
+				) ||
 				/add-to-cart|customer-logout|_wpnonce/u.test( url.href )
 			) {
 				continue;
@@ -102,6 +101,133 @@ export function menuLinks( html, base ) {
 	}
 
 	return [ ...links ];
+}
+
+/**
+ * Same-site pages linked from the header, navigation and footer.
+ *
+ * @param {string} html
+ * @param {string} base
+ * @returns {string[]}
+ */
+export function menuLinks( html, base ) {
+	const regions = withoutScripts( html ).matchAll(
+		/<(header|nav|footer)\b[\s\S]*?<\/\1>/giu
+	);
+	return linksIn(
+		[ ...regions ].map( ( [ region ] ) => region ),
+		base
+	);
+}
+
+/**
+ * Every same-site page a page links to.
+ *
+ * @param {string} html
+ * @param {string} base
+ * @returns {string[]}
+ */
+export function pageLinks( html, base ) {
+	return linksIn( [ withoutScripts( html ) ], base );
+}
+
+/**
+ * A canonical that names a different address from the page's own.
+ *
+ * @param {string} html
+ * @param {string} url
+ * @returns {string | null}
+ */
+export function canonicalProblem( html, url ) {
+	const [ tag ] =
+		withoutScripts( html ).match(
+			/<link\b[^>]*\brel=["']canonical["'][^>]*>/iu
+		) ?? [];
+	const href = tag?.match( /\bhref=["']([^"']*)["']/iu )?.[ 1 ];
+	return href && new URL( href.replaceAll( '&amp;', '&' ) ).href !== url
+		? `canonical pointing to ${ href }`
+		: null;
+}
+
+/**
+ * Prices the server leaves empty for JavaScript to fill (WooPayments
+ * Multi-currency in its cache-optimized mode).
+ *
+ * @param {string} html
+ */
+export function hasPlaceholderPrices( html ) {
+	return /class="[^"]*\bwcpay-price-skeleton\b/u.test(
+		withoutScripts( html )
+	);
+}
+
+/**
+ * Product gallery thumbnails that ask for a file far wider than they are
+ * drawn (at most 100px).
+ *
+ * @param {string} html
+ * @returns {number}
+ */
+export function oversizedThumbnails( html ) {
+	const images = withoutScripts( html ).matchAll( /<img\b[^>]*>/giu );
+	return [ ...images ].filter( ( [ image ] ) => {
+		if (
+			! image.includes(
+				'wc-block-product-gallery-thumbnails__thumbnail__image'
+			)
+		) {
+			return false;
+		}
+		const sizes = image.match( /\bsizes="([^"]*)"/u )?.[ 1 ] ?? '100vw';
+		// `auto` uses the drawn width; only older browsers read the rest.
+		if ( sizes.startsWith( 'auto,' ) ) {
+			return false;
+		}
+		const last = sizes.split( ',' ).at( -1 ).trim();
+		return ! /^\d+px$/u.test( last ) || Number.parseInt( last, 10 ) > 150;
+	} ).length;
+}
+
+/**
+ * The entries of a sitemap or sitemap index.
+ *
+ * @param {string} xml
+ * @returns {{ url: string, hasImage: boolean }[]}
+ */
+export function sitemapEntries( xml ) {
+	const entries = xml.matchAll( /<(url|sitemap)>([\s\S]*?)<\/\1>/gu );
+	return [ ...entries ].map( ( [ , , entry ] ) => ( {
+		url: ( entry.match( /<loc>([^<]*)<\/loc>/u )?.[ 1 ] ?? '' )
+			.trim()
+			.replaceAll( '&amp;', '&' ),
+		hasImage: entry.includes( '<image:image>' ),
+	} ) );
+}
+
+/**
+ * The WordPress version a page's own stylesheets name, or ''.
+ *
+ * @param {string} html
+ */
+export function wordpressVersion( html ) {
+	return (
+		html.match(
+			/wp-includes\/(?:css|blocks)\/[^"']*[?&]ver=(\d+\.\d+(?:\.\d+)?)(?=["'&])/u
+		)?.[ 1 ] ?? ''
+	);
+}
+
+/**
+ * The WooCommerce version a page's assets name, or ''.
+ *
+ * @param {string} html
+ */
+export function woocommerceVersion( html ) {
+	return (
+		html.match(
+			/plugins\/woocommerce\/assets\/[^"']*[?&]ver=(?:wc-)?(\d+\.\d+\.\d+)(?=["'&])/u
+		)?.[ 1 ] ?? ''
+	);
 }
 
 /**

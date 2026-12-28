@@ -20,7 +20,7 @@ jobs:
     budgets:
         name: Speed Budgets
         runs-on: ubuntu-24.04
-        timeout-minutes: 20
+        timeout-minutes: 30
 
         services:
             mysql:
@@ -55,7 +55,7 @@ jobs:
 
             - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
               with:
-                  php-version: '8.2.32'
+                  php-version: '8.3'
                   coverage: none
 
             - name: Install dependencies

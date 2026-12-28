@@ -7,8 +7,11 @@ const productUrl = process.env.LHCI_PRODUCT_URL || '';
 const chromeProfile = process.env.LHCI_CHROME_PROFILE || '';
 const isBudget = mode === 'budget';
 const isReport = mode === 'report';
+// Phones are what most visitors use. Their budgets only warn: a throttled lab
+// run is too noisy to block on, and they are the figures to drive down.
+const isMobile = process.env.LHCI_FORM_FACTOR === 'mobile';
 const aggregationMethod = isBudget ? 'median' : 'optimistic';
-const enforcedLevel = isBudget ? 'error' : 'warn';
+const enforcedLevel = isBudget && ! isMobile ? 'error' : 'warn';
 
 const urls =
   mode === 'quick'
@@ -21,7 +24,7 @@ const assertions = isReport
       'categories:performance': ['warn', { minScore: 0.8, aggregationMethod }],
       'largest-contentful-paint': [
         enforcedLevel,
-        { maxNumericValue: 4000, aggregationMethod },
+        { maxNumericValue: isMobile ? 2500 : 4000, aggregationMethod },
       ],
       'cumulative-layout-shift': [
         enforcedLevel,
@@ -69,7 +72,8 @@ module.exports = {
           .join(' '),
         maxWaitForLoad: 45000,
         onlyCategories: ['performance'],
-        preset: 'desktop',
+        // Without a preset Lighthouse emulates a throttled phone.
+        ...(isMobile ? {} : { preset: 'desktop' }),
       },
     },
     assert: {
@@ -78,7 +82,7 @@ module.exports = {
     },
     upload: {
       target: 'filesystem',
-      outputDir: `./.lighthouseci/reports/${mode}`,
+      outputDir: `./.lighthouseci/reports/${mode}${isMobile ? '-mobile' : ''}`,
       reportFilenamePattern:
         '%%HOSTNAME%%-%%PATHNAME%%-%%DATETIME%%.report.%%EXTENSION%%',
     },

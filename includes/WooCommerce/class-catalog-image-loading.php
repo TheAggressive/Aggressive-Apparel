@@ -15,8 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Loads catalog card images at the size and priority the grid needs, and the
- * homepage campaign photo as the page's leading image.
+ * Loads catalog card images at the size and priority the grid needs, the
+ * homepage campaign photo as the page's leading image, and gallery thumbnails
+ * at their own width.
  *
  * Card images arrive lazy-loaded, with `sizes` describing the full upload, so
  * the largest image on a catalog page (a first-row card) waited for the lazy
@@ -62,6 +63,42 @@ final class Catalog_Image_Loading {
 		Block_Filter_Hooks::add( 'woocommerce/product-image', array( $this, 'optimize_card_image' ), 20 );
 		Block_Filter_Hooks::add( 'core/cover', array( $this, 'optimize_campaign_image' ), 20 );
 		add_filter( 'wp_content_img_tag', array( $this, 'keep_campaign_sizes' ) );
+		Block_Filter_Hooks::add( 'woocommerce/product-gallery-thumbnails', array( $this, 'size_gallery_thumbnails' ) );
+	}
+
+	/**
+	 * Give gallery thumbnails their own width. WooCommerce sends the file's
+	 * default `sizes` (up to 300px or more), so a phone fetched a file several
+	 * times wider than the thumbnail for every image in the gallery.
+	 *
+	 * The thumbnails are lazy, so `auto` lets the browser use the width they
+	 * are drawn at, whatever the layout. Browsers without it (Safari) read the
+	 * fallback: never under 100px, and growing with the block's thumbnail size
+	 * (a share of the gallery, which is never wider than the window), so a
+	 * larger setting in the editor cannot leave them upscaled.
+	 *
+	 * @param string               $block_content Rendered thumbnails block.
+	 * @param array<string, mixed> $block         Parsed block.
+	 */
+	public function size_gallery_thumbnails( string $block_content, array $block ): string {
+		// WooCommerce's own default is 25%.
+		$share     = absint( $block['attrs']['thumbnailSize'] ?? 0 );
+		$share     = $share > 0 ? $share : 25;
+		$sizes     = sprintf( 'auto, max(100px, %dvw)', $share );
+		$processor = new \WP_HTML_Tag_Processor( $block_content );
+		while ( $processor->next_tag(
+			array(
+				'tag_name'   => 'IMG',
+				'class_name' => 'wc-block-product-gallery-thumbnails__thumbnail__image',
+			)
+		) ) {
+			// `auto` is only honoured on a lazy image.
+			if ( 'lazy' === $processor->get_attribute( 'loading' ) ) {
+				$processor->set_attribute( 'sizes', $sizes );
+			}
+		}
+
+		return $processor->get_updated_html();
 	}
 
 	/**

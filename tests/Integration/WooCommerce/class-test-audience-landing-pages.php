@@ -101,6 +101,45 @@ class Test_Audience_Landing_Pages extends WP_UnitTestCase {
 		$this->assertSame( '2', $GLOBALS['wp']->query_vars['paged'] ?? '', 'Later pages route too.' );
 	}
 
+	/** A Collection term links to its landing page, not its own archive. */
+	public function test_collection_terms_link_to_their_landing_pages(): void {
+		$this->product( $this->category( 'aud-tees', 'Tees' ), array( 'mens' ) );
+		$mens   = get_term_by( 'slug', 'mens', Audience_Landing_Pages::TAXONOMY );
+		$womens = get_term_by( 'slug', 'womens', Audience_Landing_Pages::TAXONOMY );
+
+		$this->assertSame( Audience_Landing_Pages::url( 'mens' ), get_term_link( $mens ) );
+		$this->assertNotSame( Audience_Landing_Pages::url( 'womens' ), get_term_link( $womens ), 'No products, no landing page.' );
+	}
+
+	/** A published `/collection/mens/`, read as a missing brand, moves to the landing page. */
+	public function test_missing_brand_named_for_an_audience_redirects(): void {
+		$this->product( $this->category( 'aud-tees', 'Tees' ), array( 'mens' ) );
+		$this->go_to( home_url( '/' ) );
+		$GLOBALS['wp_query']->set_404();
+
+		set_query_var( 'product_brand', 'mens' );
+		$this->assertSame( Audience_Landing_Pages::url( 'mens' ), Audience_Landing_Pages::redirect_target() );
+
+		set_query_var( 'product_brand', 'no-such-brand' );
+		$this->assertSame( '', Audience_Landing_Pages::redirect_target() );
+
+		if ( ! taxonomy_exists( 'product_brand' ) ) {
+			register_taxonomy( 'product_brand', array( 'product' ) );
+		}
+		wp_insert_term( 'Mens', 'product_brand', array( 'slug' => 'mens' ) );
+		set_query_var( 'product_brand', 'mens' );
+		$this->assertSame( '', Audience_Landing_Pages::redirect_target(), 'A real brand keeps its address.' );
+	}
+
+	/** Without pretty permalinks there are no landing paths to link to. */
+	public function test_plain_permalinks_keep_the_term_link(): void {
+		$this->product( $this->category( 'aud-tees', 'Tees' ), array( 'mens' ) );
+		$this->set_permalink_structure( '' );
+		$mens = get_term_by( 'slug', 'mens', Audience_Landing_Pages::TAXONOMY );
+
+		$this->assertStringContainsString( '?', (string) get_term_link( $mens ) );
+	}
+
 	/** Heading, titles, canonical and robots describe the landing page. */
 	public function test_seo_output(): void {
 		$tees = $this->category( 'aud-tees', 'Tees' );

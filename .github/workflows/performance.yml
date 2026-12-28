@@ -1,0 +1,80 @@
+name: Performance Budgets
+
+# Lighthouse budgets against a freshly seeded store. Not a required check: a
+# slow shared runner must not block a release, but a real regression shows red.
+on:
+    pull_request:
+        branches: [master]
+    schedule:
+        - cron: '23 7 * * 3'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: performance-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    budgets:
+        name: Speed Budgets
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+
+        services:
+            mysql:
+                image: mysql:8.4@sha256:b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb
+                env:
+                    MYSQL_DATABASE: aa_e2e
+                    MYSQL_USER: wordpress
+                    MYSQL_PASSWORD: wordpress
+                    MYSQL_ROOT_PASSWORD: root
+                ports:
+                    - 127.0.0.1:3306:3306
+                options: >-
+                    --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+                    --health-interval=5s
+                    --health-timeout=5s
+                    --health-retries=20
+
+        env:
+            AA_E2E_DB_HOST: 127.0.0.1:3306
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version-file: .node-version
+                  cache: pnpm
+
+            - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+              with:
+                  php-version: '8.3'
+                  coverage: none
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Build
+              run: pnpm ci:build
+
+            - name: Install Playwright browser
+              run: pnpm test:e2e:install
+
+            - name: Run the speed budgets
+              run: pnpm ci:perf
+
+            - name: Upload Lighthouse reports
+              if: ${{ always() }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: lighthouse-reports
+                  path: .lighthouseci/reports/
+                  include-hidden-files: true
+                  retention-days: 14

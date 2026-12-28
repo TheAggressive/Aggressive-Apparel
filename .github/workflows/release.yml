@@ -30,6 +30,9 @@ concurrency:
 env:
     NODE_VERSION: '24.18.0'
     PHP_VERSION: '8.2.32'
+    # The browser tests run what the store runs: Aggressive Blocks needs 8.3.
+    # PHPUnit and packaging stay on PHP_VERSION, the theme's minimum.
+    E2E_PHP_VERSION: '8.3'
 
 jobs:
     # ============================================================================
@@ -291,11 +294,11 @@ jobs:
     test:
         name: 🧪 PHP Quality & Tests
         runs-on: ubuntu-24.04
-        # build cascade-skips on the translations-only path, so this 15-min wp-env
+        # build cascade-skips on the translations-only path, so this wp-env
         # suite skips with it — no explicit gate needed. Browser tests run in a
         # sibling job so they do not extend this job's critical path.
         needs: [build]
-        timeout-minutes: 15
+        timeout-minutes: 25
 
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -373,7 +376,7 @@ jobs:
 
             - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
               with:
-                  php-version: ${{ env.PHP_VERSION }}
+                  php-version: ${{ env.E2E_PHP_VERSION }}
                   coverage: none
 
             - name: Cache Playwright browser

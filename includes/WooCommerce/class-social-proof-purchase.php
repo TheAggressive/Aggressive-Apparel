@@ -174,8 +174,7 @@ trait Social_Proof_Purchase {
 
 			$out[] = array(
 				'message'    => sanitize_text_field( $message ),
-				/* translators: %s: human-readable time difference, e.g. "5 minutes". */
-				'time'       => sanitize_text_field( sprintf( __( '%s ago', 'aggressive-apparel' ), human_time_diff( $date->getTimestamp(), time() ) ) ),
+				'time'       => $this->purchase_time_label( $date->getTimestamp() ),
 				'url'        => esc_url_raw( $permalink ),
 				'thumbnail'  => esc_url_raw( $thumbnail ),
 				'decor_html' => '',
@@ -185,6 +184,25 @@ trait Social_Proof_Purchase {
 		}
 
 		return $out;
+	}
+
+	/**
+	 * How long ago a purchase was made, for purchases up to a week old.
+	 *
+	 * An older date makes the store look quiet, so it is left off; the popup
+	 * hides an empty time line.
+	 *
+	 * @param int $timestamp When the order was placed.
+	 * @return string The label, or '' for an older purchase.
+	 */
+	private function purchase_time_label( int $timestamp ): string {
+		// Under eight days, so "1 week ago" is the oldest label shown.
+		if ( time() - $timestamp >= WEEK_IN_SECONDS + DAY_IN_SECONDS ) {
+			return '';
+		}
+
+		/* translators: %s: human-readable time difference, e.g. "5 minutes". */
+		return sanitize_text_field( sprintf( __( '%s ago', 'aggressive-apparel' ), human_time_diff( $timestamp, time() ) ) );
 	}
 
 	// -- Source: Catalog engagement (sales totals) --

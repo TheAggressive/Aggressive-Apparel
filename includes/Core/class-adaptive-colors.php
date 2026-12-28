@@ -82,6 +82,7 @@ class Adaptive_Colors {
 
 		// Inject adaptive palette entries into theme.json.
 		add_filter( 'wp_theme_json_data_theme', array( $this, 'inject_adaptive_palette' ) );
+		add_filter( 'wp_theme_json_data_user', array( $this, 'refresh_saved_palette' ) );
 
 		// Inject light-dark() inline styles for per-block overrides.
 		add_filter( 'render_block', array( $this, 'inject_adaptive_styles' ), 10, 2 );
@@ -226,6 +227,57 @@ class Adaptive_Colors {
 	}
 
 	/**
+	 * Replace a saved copy of the preset block with the current one.
+	 *
+	 * Saving Styles can store `styles.css`, generated block included, in the
+	 * database, where it replaces the theme's. Without this the palette stays
+	 * frozen at the values of the day it was saved. The rest of the saved CSS
+	 * follows the block, so hand-written overrides still win.
+	 *
+	 * @param \WP_Theme_JSON_Data $theme_json Saved Global Styles data.
+	 * @return \WP_Theme_JSON_Data Data with a current preset block.
+	 */
+	public function refresh_saved_palette( $theme_json ) {
+		$data = $theme_json->get_data();
+		$css  = $data['styles']['css'] ?? null;
+
+		if ( ! is_string( $css ) || '' === trim( $css ) ) {
+			return $theme_json;
+		}
+
+		// Theme pairs, with any the saved data declares itself taking over by slug.
+		$pairs = array_column( $this->pairs, null, 'slug' );
+		foreach ( $this->extract_pairs( $data['settings']['custom']['adaptiveColors'] ?? array() ) as $pair ) {
+			$pairs[ $pair['slug'] ] = $pair;
+		}
+
+		$block = $this->build_adaptive_preset_css( array_values( $pairs ) );
+		if ( '' === $block ) {
+			return $theme_json;
+		}
+
+		$saved = trim( (string) preg_replace( $this->preset_css_pattern(), '', $css ) );
+
+		return $theme_json->update_with(
+			array(
+				'version' => 3,
+				'styles'  => array(
+					'css' => self::PRESET_CSS_MARKER . $block . self::PRESET_CSS_MARKER . "\n" . $saved,
+				),
+			)
+		);
+	}
+
+	/**
+	 * Matches a marked preset block.
+	 */
+	private function preset_css_pattern(): string {
+		$marker = preg_quote( self::PRESET_CSS_MARKER, '/' );
+
+		return '/' . $marker . '.*?' . $marker . '/s';
+	}
+
+	/**
 	 * Build / replace the light-dark() preset custom-property block.
 	 *
 	 * @param string                                                                     $existing_css Existing styles.css.
@@ -239,7 +291,7 @@ class Adaptive_Colors {
 		}
 
 		$wrapped = self::PRESET_CSS_MARKER . $block . self::PRESET_CSS_MARKER;
-		$pattern = '/' . preg_quote( self::PRESET_CSS_MARKER, '/' ) . '.*?' . preg_quote( self::PRESET_CSS_MARKER, '/' ) . '/s';
+		$pattern = $this->preset_css_pattern();
 
 		if ( preg_match( $pattern, $existing_css ) ) {
 			return (string) preg_replace( $pattern, $wrapped, $existing_css, 1 );

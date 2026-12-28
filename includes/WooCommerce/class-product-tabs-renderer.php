@@ -149,7 +149,7 @@ class Product_Tabs_Renderer {
 		$html = '<div class="woocommerce aa-product-info aa-product-info--inline"' . $this->root_style_attr() . '>';
 
 		foreach ( $tabs as $tab ) {
-			$heading = $hide_titles ? '' : sprintf( '<h3 class="aa-product-info__heading">%s</h3>', esc_html( $tab['title'] ) );
+			$heading = $hide_titles ? '' : sprintf( '<h2 class="aa-product-info__heading">%s</h2>', esc_html( $tab['title'] ) );
 			$html   .= sprintf(
 				'<section class="aa-product-info__section" id="pi-%s">%s<div class="aa-product-info__content is-layout-flow">%s</div></section>',
 				esc_attr( $tab['id'] ),
@@ -260,7 +260,7 @@ class Product_Tabs_Renderer {
 		$html .= '<div class="aa-product-info__main">';
 
 		foreach ( $tabs as $tab ) {
-			$heading = $hide_titles ? '' : sprintf( '<h3 class="aa-product-info__heading">%s</h3>', esc_html( $tab['title'] ) );
+			$heading = $hide_titles ? '' : sprintf( '<h2 class="aa-product-info__heading">%s</h2>', esc_html( $tab['title'] ) );
 			$html   .= sprintf(
 				'<section id="pi-%s" class="aa-product-info__section">%s<div class="aa-product-info__content is-layout-flow">%s</div></section>',
 				esc_attr( $tab['id'] ),

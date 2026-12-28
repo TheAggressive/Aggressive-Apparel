@@ -7,15 +7,21 @@ import { searchDataProblems } from './page-checks.mjs';
 
 const BASE = 'https://store.example/';
 
-const page = ( { head = '', ld = [], menu = '' } = {} ) =>
-	`<html><head><title>Store</title><link rel="canonical" href="${ BASE }">${ head }` +
+const page = ( {
+	head = '',
+	ld = [],
+	menu = '',
+	main = '',
+	canonical = '',
+} = {} ) =>
+	`<html><head><title>Store</title><link rel="canonical" href="${ BASE }${ canonical }">${ head }` +
 	ld
 		.map(
 			( data ) =>
 				`<script type="application/ld+json">${ JSON.stringify( data ) }</script>`
 		)
 		.join( '' ) +
-	`</head><body><header><nav>${ menu }</nav></header>` +
+	`</head><body><header><nav>${ menu }</nav></header><div>${ main }</div>` +
 	'<svg><title>icon</title></svg></body></html>';
 
 /**
@@ -44,6 +50,11 @@ const products = JSON.stringify( [
 	},
 ] );
 
+const SITEMAPS = `<sitemapindex><sitemap><loc>${ BASE }s.xml</loc></sitemap></sitemapindex>`;
+const entry = ( path, extra = '' ) =>
+	`<url><loc>${ BASE }${ path }</loc>${ extra }</url>`;
+const image = '<image:image></image:image>';
+
 const healthy = {
 	'/': {
 		body: page( {
@@ -52,10 +63,14 @@ const healthy = {
 				'<a href="https://elsewhere.example/">Away</a>',
 		} ),
 	},
-	'/shop/': { body: page() },
-	'/product/tee/': { body: page() },
-	'/shop/tees/': { body: page() },
-	'/wp-json/wc/store/v1/products?per_page=1': { body: products },
+	'/shop/': { body: page( { canonical: 'shop/' } ) },
+	'/product/tee/': { body: page( { canonical: 'product/tee/' } ) },
+	'/shop/tees/': { body: page( { canonical: 'shop/tees/' } ) },
+	'/wp-json/wc/store/v1/products?per_page=100': { body: products },
+	'/sitemap_index.xml': { body: SITEMAPS },
+	'/s.xml': {
+		body: `<urlset>${ entry( 'shop/' ) }${ entry( 'product/tee/', image ) }</urlset>`,
+	},
 };
 
 test( 'a healthy store has nothing to report', async () => {
@@ -101,7 +116,10 @@ test( 'an uncached page fails, an uncached tracking parameter warns', async () =
 		BASE,
 		store( {
 			...healthy,
-			'/shop/': { body: page(), headers: bypass },
+			'/shop/': {
+				body: page( { canonical: 'shop/' } ),
+				headers: bypass,
+			},
 		} )
 	);
 	assert.deepEqual( uncached.failures, [
@@ -131,4 +149,102 @@ test( 'repeated search data is named', () => {
 		),
 		[]
 	);
+} );
+
+test( 'a wrong canonical, a dead link and empty prices are failures', async () => {
+	const result = await checkSite(
+		BASE,
+		store( {
+			...healthy,
+			'/product/tee/': {
+				body: page( {
+					main:
+						'<a href="/collection/mens/">Mens</a>' +
+						'<bdi class="wcpay-price-skeleton"></bdi>' +
+						'<img class="wc-block-product-gallery-thumbnails__thumbnail__image" sizes="(max-width: 300px) 100vw, 300px">',
+				} ),
+			},
+		} )
+	);
+	assert.deepEqual( result.failures, [
+		`/product/tee/ has canonical pointing to ${ BASE }`,
+		'/product/tee/ has prices that only JavaScript fills in',
+		'/product/tee/ has 1 × oversized gallery thumbnail files',
+		'/product/tee/ links to /collection/mens/, which returned 404',
+	] );
+} );
+
+test( 'a product without a sitemap image fails, a stray entry warns', async () => {
+	const result = await checkSite(
+		BASE,
+		store( {
+			...healthy,
+			'/s.xml': {
+				body: `<urlset>${ entry( 'product/tee/' ) }${ entry( 'cart/' ) }</urlset>`,
+			},
+			'/cart/': {
+				body: page( {
+					head: '<meta name="robots" content="noindex, follow">',
+				} ),
+			},
+		} )
+	);
+	assert.deepEqual( result.failures, [
+		'1 of 1 products have no image in the sitemap',
+	] );
+	assert.deepEqual( result.warnings, [
+		'The sitemap lists /cart/, which is noindex',
+	] );
+} );
+
+test( 'versions the tests do not run are warnings', async () => {
+	const result = await checkSite(
+		BASE,
+		store( {
+			...healthy,
+			'/': {
+				body: page( {
+					menu: '<a href="/shop/">Shop</a>',
+					main:
+						'<link href="/wp-includes/css/a.css?ver=7.2">' +
+						'<script src="/wp-content/plugins/woocommerce/assets/a.js?ver=11.4.1"></script>',
+				} ),
+			},
+		} ),
+		{ wordpress: '7.1', woocommerce: '11.3.0' }
+	);
+	assert.deepEqual( result.warnings, [
+		'The store runs WordPress 7.2; the tests run 7.1',
+		'The store runs WooCommerce 11.4.1; the tests run 11.3.0',
+	] );
+} );
+
+test( 'a passing fault is retried, a lasting one is reported', async () => {
+	const seen = new Map();
+	const flaky = async ( url ) => {
+		const { pathname } = new URL( url );
+		const calls = ( seen.get( pathname ) ?? 0 ) + 1;
+		seen.set( pathname, calls );
+		if ( pathname === '/shop/tees/' && calls === 1 ) {
+			throw new TypeError( 'connection reset' );
+		}
+		if ( pathname === '/product/tee/' ) {
+			throw new TypeError( 'connection reset' );
+		}
+		return store( healthy )( url );
+	};
+	const result = await checkSite( BASE, flaky );
+	assert.deepEqual( result.failures, [ '/product/tee/ returned 0' ] );
+} );
+
+test( 'one cache miss is not a failure', async () => {
+	let shop = 0;
+	const result = await checkSite( BASE, async ( url ) => {
+		const response = await store( healthy )( url );
+		if ( new URL( url ).pathname === '/shop/' && ++shop === 2 ) {
+			response.headers.set( 'cf-cache-status', 'MISS' );
+		}
+		return response;
+	} );
+	assert.deepEqual( result.failures, [] );
 } );

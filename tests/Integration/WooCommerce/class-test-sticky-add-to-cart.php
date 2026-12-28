@@ -75,4 +75,51 @@ final class Test_Sticky_Add_To_Cart extends WP_UnitTestCase {
 			'Both simple-product Sticky Cart CTAs should use the shared Small button recipe.'
 		);
 	}
+
+	/**
+	 * A shared attribute's options are slugs; the drawer shows their names.
+	 */
+	public function test_drawer_options_show_term_names(): void {
+		// An earlier test may have left the taxonomy registered without an attribute.
+		unregister_taxonomy( 'pa_size' );
+		$attribute_id = wc_create_attribute(
+			array(
+				'name' => 'Size',
+				'slug' => 'size',
+			)
+		);
+		$this->assertIsInt( $attribute_id );
+		register_taxonomy( 'pa_size', 'product' );
+		$term = self::factory()->term->create_and_get(
+			array(
+				'taxonomy' => 'pa_size',
+				'name'     => '12″',
+			)
+		);
+
+		$attribute = new \WC_Product_Attribute();
+		$attribute->set_id( $attribute_id );
+		$attribute->set_name( 'pa_size' );
+		$attribute->set_options( array( $term->term_id ) );
+		$attribute->set_variation( true );
+		$product = new \WC_Product_Variable();
+		$product->set_name( 'Sized Sticky Product' );
+		$product->set_attributes( array( $attribute ) );
+		$product_id = $product->save();
+
+		$variation = new \WC_Product_Variation();
+		$variation->set_parent_id( $product_id );
+		$variation->set_attributes( array( 'pa_size' => $term->slug ) );
+		$variation->set_regular_price( '20' );
+		$variation->save();
+		\WC_Product_Variable::sync( $product_id );
+
+		$this->go_to( get_permalink( $product_id ) );
+		ob_start();
+		( new Sticky_Add_To_Cart() )->render_sticky_bar();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString( '<span class="aa-sticky-cart__drawer-option-name">12″</span>', $html );
+		$this->assertStringContainsString( 'data-value="' . esc_attr( $term->slug ) . '"', $html );
+	}
 }

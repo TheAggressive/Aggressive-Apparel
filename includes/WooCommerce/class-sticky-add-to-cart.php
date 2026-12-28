@@ -364,7 +364,7 @@ class Sticky_Add_To_Cart {
 															<polyline points="2.5 6.5 5 9 9.5 3.5" />
 														</svg>
 													</span>
-													<span class="aa-sticky-cart__drawer-option-name"><?php echo esc_html( $option ); ?></span>
+													<span class="aa-sticky-cart__drawer-option-name"><?php echo esc_html( $attr['labels'][ $option ] ?? $option ); ?></span>
 												</button>
 											<?php endif; ?>
 										<?php endforeach; ?>
@@ -560,7 +560,7 @@ class Sticky_Add_To_Cart {
 				usort(
 					$options,
 					static fn( string $a, string $b ): int =>
-						Size_Option_Sorter::size_rank( $a ) <=> Size_Option_Sorter::size_rank( $b )
+						Size_Option_Sorter::compare( (string) $a, (string) $b )
 				);
 			}
 
@@ -573,10 +573,16 @@ class Sticky_Add_To_Cart {
 				}
 			}
 
+			// Taxonomy options are slugs ("12%e2%80%b3"); shoppers read the term's name.
+			$labels = taxonomy_exists( $taxonomy )
+				? wp_list_pluck( wc_get_product_terms( $product->get_id(), $taxonomy, array( 'fields' => 'all' ) ), 'name', 'slug' )
+				: array();
+
 			$data['attributes'][] = array(
 				'name'        => $attribute_name,
 				'label'       => $label,
 				'options'     => array_values( $options ),
+				'labels'      => $labels,
 				'is_color'    => $is_color,
 				'swatch_data' => $swatch_data,
 			);

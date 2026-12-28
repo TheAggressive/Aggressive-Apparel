@@ -83,6 +83,7 @@ class Adaptive_Colors {
 		// Inject adaptive palette entries into theme.json.
 		add_filter( 'wp_theme_json_data_theme', array( $this, 'inject_adaptive_palette' ) );
 		add_filter( 'wp_theme_json_data_user', array( $this, 'refresh_saved_palette' ) );
+		add_filter( 'rest_request_after_callbacks', array( $this, 'refresh_editor_palette' ), 10, 3 );
 
 		// Inject light-dark() inline styles for per-block overrides.
 		add_filter( 'render_block', array( $this, 'inject_adaptive_styles' ), 10, 2 );
@@ -245,27 +246,70 @@ class Adaptive_Colors {
 			return $theme_json;
 		}
 
-		// Theme pairs, with any the saved data declares itself taking over by slug.
+		$current = $this->with_current_preset_block( $css, $data['settings'] ?? array() );
+		if ( $current === $css ) {
+			return $theme_json;
+		}
+
+		return $theme_json->update_with(
+			array(
+				'version' => 3,
+				'styles'  => array( 'css' => $current ),
+			)
+		);
+	}
+
+	/**
+	 * Refresh a saved copy of the preset block in what the Site Editor loads.
+	 *
+	 * The editor builds its preview from the saved record itself, which the
+	 * filter above never touches. A record without a saved block is left alone.
+	 *
+	 * @param mixed $response REST response.
+	 * @param mixed $handler  Route handler.
+	 * @param mixed $request  REST request.
+	 * @return mixed
+	 */
+	public function refresh_editor_palette( $response, $handler, $request ) {
+		if ( ! $response instanceof \WP_REST_Response || ! $request instanceof \WP_REST_Request
+			|| ! preg_match( '#^/wp/v2/global-styles/\d+$#', $request->get_route() ) ) {
+			return $response;
+		}
+
+		$data = $response->get_data();
+		// An empty `styles` or `settings` is an object, not an array.
+		$css = is_array( $data['styles'] ?? null ) ? ( $data['styles']['css'] ?? null ) : null;
+		if ( ! is_string( $css ) || ! preg_match( $this->preset_css_pattern(), $css ) ) {
+			return $response;
+		}
+
+		$settings              = $data['settings'] ?? array();
+		$data['styles']['css'] = $this->with_current_preset_block( $css, is_array( $settings ) ? $settings : array() );
+		$response->set_data( $data );
+
+		return $response;
+	}
+
+	/**
+	 * Saved CSS with today's preset block in front of the hand-written rest.
+	 *
+	 * @param string $css      Saved `styles.css`.
+	 * @param mixed  $settings Saved settings, which may override pairs by slug.
+	 */
+	private function with_current_preset_block( string $css, $settings ): string {
 		$pairs = array_column( $this->pairs, null, 'slug' );
-		foreach ( $this->extract_pairs( $data['settings']['custom']['adaptiveColors'] ?? array() ) as $pair ) {
+		foreach ( $this->extract_pairs( $settings['custom']['adaptiveColors'] ?? array() ) as $pair ) {
 			$pairs[ $pair['slug'] ] = $pair;
 		}
 
 		$block = $this->build_adaptive_preset_css( array_values( $pairs ) );
 		if ( '' === $block ) {
-			return $theme_json;
+			return $css;
 		}
 
 		$saved = trim( (string) preg_replace( $this->preset_css_pattern(), '', $css ) );
 
-		return $theme_json->update_with(
-			array(
-				'version' => 3,
-				'styles'  => array(
-					'css' => self::PRESET_CSS_MARKER . $block . self::PRESET_CSS_MARKER . "\n" . $saved,
-				),
-			)
-		);
+		return self::PRESET_CSS_MARKER . $block . self::PRESET_CSS_MARKER . "\n" . $saved;
 	}
 
 	/**

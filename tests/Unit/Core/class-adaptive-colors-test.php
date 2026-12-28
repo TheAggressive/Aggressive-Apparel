@@ -238,6 +238,54 @@ class Adaptive_Colors_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The Site Editor previews the saved record, so its copy is refreshed too.
+	 */
+	public function test_editor_loads_a_current_preset_block(): void {
+		$this->call_private( 'load_pairs' );
+		$this->adaptive->init();
+		$marker = '/*aa-adaptive-presets*/';
+		$stale  = $marker . ':root{--wp--preset--color--foreground-muted:light-dark(red,blue)}' . $marker;
+
+		$css = $this->editor_css( $stale . "\nbody{margin:0}" );
+		$this->assertStringNotContainsString( 'light-dark(red,blue)', $css );
+		$this->assertStringContainsString( '--wp--preset--color--foreground-muted:light-dark(', $css );
+		$this->assertStringEndsWith( 'body{margin:0}', $css );
+
+		// Hand-written CSS alone is shown as the admin wrote it.
+		$this->assertSame( 'body{margin:0}', $this->editor_css( 'body{margin:0}' ) );
+	}
+
+	/**
+	 * The CSS the editor receives for saved Global Styles.
+	 *
+	 * @param string $css Saved CSS.
+	 */
+	private function editor_css( string $css ): string {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$id = self::factory()->post->create(
+			array(
+				'post_type'    => 'wp_global_styles',
+				'post_status'  => 'publish',
+				'post_content' => wp_slash(
+					(string) wp_json_encode(
+						array(
+							'version'                     => 3,
+							'isGlobalStylesUserThemeJSON' => true,
+							'styles'                      => array( 'css' => $css ),
+						)
+					)
+				),
+			)
+		);
+
+		$request = new \WP_REST_Request( 'GET', '/wp/v2/global-styles/' . $id );
+		$request->set_param( 'context', 'edit' );
+		$data = rest_get_server()->dispatch( $request )->get_data();
+
+		return (string) ( $data['styles']['css'] ?? '' );
+	}
+
+	/**
 	 * Run saved Global Styles CSS through the filter.
 	 *
 	 * @param string $css Saved CSS.

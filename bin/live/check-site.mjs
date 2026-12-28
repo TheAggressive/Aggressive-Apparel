@@ -28,6 +28,9 @@ const USER_AGENT = 'aggressive-apparel-site-check';
 /** How many products' own pages are read. */
 const SAMPLE_PRODUCTS = 3;
 
+/** The most products the Store API returns at once. */
+const PRODUCTS_PER_PAGE = 100;
+
 /** The versions the browser tests run, which should be the store's. */
 function testedVersions() {
 	return JSON.parse(
@@ -71,8 +74,42 @@ function retrying( request ) {
 }
 
 /**
- * Every product has an image in the sitemap, and the other entries are pages
- * search engines may index.
+ * Every product the store lists, a page of the Store API at a time.
+ *
+ * @param {object} site
+ * @param {string} site.base
+ * @param {( url: string ) => Promise<Response>} site.get
+ * @param {string[]} site.failures
+ * @returns {Promise<{ permalink: string, categories?: { link: string }[] }[]>}
+ */
+async function catalog( { base, get, failures } ) {
+	const products = [];
+	// Capped, so an API that ignores `page` cannot loop for ever.
+	for ( let page = 1; page <= 100; page++ ) {
+		const response = await get(
+			new URL(
+				`/wp-json/wc/store/v1/products?per_page=${ PRODUCTS_PER_PAGE }&page=${ page }`,
+				base
+			).href
+		);
+		const batch = response.status === 200 ? await response.json() : null;
+		if ( ! Array.isArray( batch ) ) {
+			failures.push(
+				`Page ${ page } of the Store API products returned ${ response.status }`
+			);
+			break;
+		}
+		products.push( ...batch );
+		if ( batch.length < PRODUCTS_PER_PAGE ) {
+			break;
+		}
+	}
+	return products;
+}
+
+/**
+ * Every product is in the sitemap with an image, and the other entries are
+ * pages search engines may index.
  *
  * @param {object} site
  * @param {string} site.base
@@ -96,7 +133,7 @@ async function checkSitemap( {
 		return;
 	}
 	const productPages = new Set( products.map( ( item ) => item.permalink ) );
-	let listed = 0;
+	const listed = new Set();
 	let withoutImage = 0;
 
 	for ( const { url: sitemap } of sitemapEntries( await index.text() ) ) {
@@ -109,7 +146,7 @@ async function checkSitemap( {
 		}
 		for ( const entry of sitemapEntries( await response.text() ) ) {
 			if ( productPages.has( entry.url ) ) {
-				listed += 1;
+				listed.add( entry.url );
 				withoutImage += entry.hasImage ? 0 : 1;
 				continue;
 			}
@@ -124,9 +161,15 @@ async function checkSitemap( {
 			}
 		}
 	}
+	const missing = productPages.size - listed.size;
+	if ( missing > 0 ) {
+		failures.push(
+			`${ missing } of ${ productPages.size } products are not in the sitemap`
+		);
+	}
 	if ( withoutImage > 0 ) {
 		failures.push(
-			`${ withoutImage } of ${ listed } products have no image in the sitemap`
+			`${ withoutImage } of ${ listed.size } products have no image in the sitemap`
 		);
 	}
 }
@@ -212,11 +255,7 @@ export async function checkSite(
 	}
 
 	// The home page, the shop, a few products and their categories.
-	const store = await get(
-		new URL( '/wp-json/wc/store/v1/products?per_page=100', base ).href
-	);
-	const listed = store.status === 200 ? await store.json() : [];
-	const products = Array.isArray( listed ) ? listed : [];
+	const products = await catalog( { base, get, failures } );
 	if ( products.length === 0 ) {
 		failures.push( 'The Store API returned no product to check' );
 	}

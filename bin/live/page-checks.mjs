@@ -6,6 +6,15 @@
 /** JSON-LD types a page may describe only once. */
 const SINGLE_TYPES = [ 'Organization', 'WebSite', 'BreadcrumbList', 'Product' ];
 
+/**
+ * A URL as written in markup, where WordPress spells `&` as `&#038;`.
+ *
+ * @param {string} text
+ */
+function decodeUrl( text ) {
+	return text.replace( /&(?:amp|#0?38|#x26);/giu, '&' );
+}
+
 /** @param {string} html */
 function withoutScripts( html ) {
 	return html.replace( /<(script|style|template)\b[\s\S]*?<\/\1>/giu, '' );
@@ -84,7 +93,7 @@ function linksIn( regions, base ) {
 			if ( href === '' || href.startsWith( '#' ) ) {
 				continue;
 			}
-			const url = new URL( href.replaceAll( '&amp;', '&' ), base );
+			const url = new URL( decodeUrl( href ), base );
 			url.hash = '';
 			// Signed-out visitors are meant to be redirected from these.
 			if (
@@ -144,7 +153,7 @@ export function canonicalProblem( html, url ) {
 			/<link\b[^>]*\brel=["']canonical["'][^>]*>/iu
 		) ?? [];
 	const href = tag?.match( /\bhref=["']([^"']*)["']/iu )?.[ 1 ];
-	return href && new URL( href.replaceAll( '&amp;', '&' ) ).href !== url
+	return href && new URL( decodeUrl( href ) ).href !== url
 		? `canonical pointing to ${ href }`
 		: null;
 }
@@ -197,9 +206,9 @@ export function oversizedThumbnails( html ) {
 export function sitemapEntries( xml ) {
 	const entries = xml.matchAll( /<(url|sitemap)>([\s\S]*?)<\/\1>/gu );
 	return [ ...entries ].map( ( [ , , entry ] ) => ( {
-		url: ( entry.match( /<loc>([^<]*)<\/loc>/u )?.[ 1 ] ?? '' )
-			.trim()
-			.replaceAll( '&amp;', '&' ),
+		url: decodeUrl(
+			( entry.match( /<loc>([^<]*)<\/loc>/u )?.[ 1 ] ?? '' ).trim()
+		),
 		hasImage: entry.includes( '<image:image>' ),
 	} ) );
 }

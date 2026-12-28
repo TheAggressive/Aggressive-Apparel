@@ -129,11 +129,19 @@ export function formatSaleText(
 
 /**
  * Return a numeric rank for an apparel size string.
- * Handles: XS, S, M, L, XL, and multiplied variants like 2XS, 3XL, 7XL.
+ * Handles: XS, S, M, L, XL, and multiplied variants like 2XS, XXL, 3XL, 7XL.
  * Unknown sizes get Infinity so they sort to the end.
+ * Mirrors Size_Option_Sorter::size_rank(); size-order.json tests both.
  */
 export function sizeRank( size: string ): number {
-	const s = size.trim().toUpperCase();
+	// XXS, XXL, XXXL … are 2XS, 2XL, 3XL spelled out.
+	const s = size
+		.trim()
+		.toUpperCase()
+		.replace(
+			/^(X{2,})([SL])$/,
+			( _, xs: string, end: string ) => `${ xs.length }X${ end }`
+		);
 
 	// Multiplied small: 2XS, 3XS, etc. — smaller means lower rank.
 	// 3XS < 2XS < XS, so we invert: rank = -(multiplier).

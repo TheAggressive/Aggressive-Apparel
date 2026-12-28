@@ -39,6 +39,9 @@ final class Audience_Landing_Pages {
 	/** URL parameter for the Collection filter (Catalog_Url_Filters). */
 	private const PARAM = 'collection';
 
+	/** Characters of a meta description search engines show. */
+	private const DESCRIPTION_LENGTH = 160;
+
 	/** Option holding a hash of the registered rules, to flush when they change. */
 	private const RULES_OPTION = 'aggressive_apparel_audience_rules';
 
@@ -398,14 +401,32 @@ final class Audience_Landing_Pages {
 	}
 
 	/**
-	 * Rank Math description: the archive's own, or the heading when it has none.
+	 * Rank Math description. A landing page shares its archive's description, so
+	 * the heading leads to tell them apart, cut to the length search results show.
 	 *
 	 * @param string $description Description.
 	 */
 	public function seo_description( $description ): string {
 		$description = trim( (string) $description );
+		$heading     = self::heading();
 
-		return '' !== $description ? $description : self::heading();
+		if ( '' === $heading ) {
+			return $description;
+		}
+
+		if ( '' === $description ) {
+			return $heading;
+		}
+
+		$full = $heading . ': ' . $description;
+		if ( mb_strlen( $full ) <= self::DESCRIPTION_LENGTH ) {
+			return $full;
+		}
+
+		// One past the limit, so a word ending exactly on it is kept.
+		$cut = mb_substr( $full, 0, self::DESCRIPTION_LENGTH );
+
+		return rtrim( (string) preg_replace( '/\s+\S*$/u', '', $cut ), ' ,;:.' ) . '…';
 	}
 
 	/**

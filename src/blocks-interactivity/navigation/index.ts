@@ -62,7 +62,7 @@ const simpleNavTemplate: InnerBlockTemplate[] = [
 	[ 'aggressive-apparel/nav-link', { label: 'Home', url: '/' } ],
 	[ 'aggressive-apparel/nav-link', { label: 'About', url: '/about' } ],
 	[ 'aggressive-apparel/nav-link', { label: 'Services', url: '/services' } ],
-	[ 'aggressive-apparel/nav-link', { label: 'Contact', url: '/contact' } ],
+	[ 'aggressive-apparel/nav-link', { label: 'Contact', url: '/contact/' } ],
 	[ 'aggressive-apparel/navigation-trigger', {} ],
 ];
 
@@ -112,7 +112,7 @@ const dropdownNavTemplate: InnerBlockTemplate[] = [
 			],
 		],
 	],
-	[ 'aggressive-apparel/nav-link', { label: 'Contact', url: '/contact' } ],
+	[ 'aggressive-apparel/nav-link', { label: 'Contact', url: '/contact/' } ],
 	[ 'aggressive-apparel/navigation-trigger', {} ],
 ];
 
@@ -251,7 +251,7 @@ const ecommerceNavTemplate: InnerBlockTemplate[] = [
 			],
 		],
 	],
-	[ 'aggressive-apparel/nav-link', { label: 'Contact', url: '/contact' } ],
+	[ 'aggressive-apparel/nav-link', { label: 'Contact', url: '/contact/' } ],
 	[ 'aggressive-apparel/navigation-trigger', {} ],
 ];
 

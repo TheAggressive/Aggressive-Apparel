@@ -186,6 +186,7 @@ class Bootstrap {
 			$this->container->register( 'storefront_rest_requests', fn() => new WooCommerce\Storefront_Rest_Requests() );
 			$this->container->register( 'catalog_archive_filters', fn() => new WooCommerce\Catalog_Archive_Filters() );
 			$this->container->register( 'audience_landing_pages', fn() => new WooCommerce\Audience_Landing_Pages() );
+			$this->container->register( 'related_products', fn() => new WooCommerce\Related_Products() );
 			$this->container->register( 'wcpay_appearance', fn() => new WooCommerce\Wcpay_Appearance() );
 			$this->container->register( 'mini_cart_a11y', fn() => new WooCommerce\Mini_Cart_A11y() );
 			$this->container->register( 'cart_order_meta', fn() => new WooCommerce\Cart_Order_Meta() );
@@ -284,6 +285,7 @@ class Bootstrap {
 		$this->container->get( 'storefront_rest_requests' )->init();
 		$this->container->get( 'catalog_archive_filters' )->init();
 		$this->container->get( 'audience_landing_pages' )->init();
+		$this->container->get( 'related_products' )->init();
 		$this->container->get( 'wcpay_appearance' )->init();
 		$this->container->get( 'mini_cart_a11y' )->init();
 		$this->container->get( 'cart_order_meta' )->init();

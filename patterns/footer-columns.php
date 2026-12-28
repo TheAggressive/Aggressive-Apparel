@@ -43,7 +43,7 @@
 
 			<!-- wp:list {"style":{"spacing":{"margin":{"top":"var:preset|spacing|6"}},"typography":{"lineHeight":"2.2"}},"fontSize":"small"} -->
 			<ul class="has-small-font-size" style="margin-top:var(--wp--preset--spacing--6);line-height:2.2">
-				<li><a href="/shop"><?php echo esc_html__( 'All Products', 'aggressive-apparel' ); ?></a></li>
+				<li><a href="/shop/"><?php echo esc_html__( 'All Products', 'aggressive-apparel' ); ?></a></li>
 				<li><a href="#"><?php echo esc_html__( 'New Arrivals', 'aggressive-apparel' ); ?></a></li>
 				<li><a href="#"><?php echo esc_html__( 'Best Sellers', 'aggressive-apparel' ); ?></a></li>
 				<li><a href="#"><?php echo esc_html__( 'Sale', 'aggressive-apparel' ); ?></a></li>
@@ -65,7 +65,7 @@
 				<li><a href="#"><?php echo esc_html__( 'Sustainability', 'aggressive-apparel' ); ?></a></li>
 				<li><a href="#"><?php echo esc_html__( 'Careers', 'aggressive-apparel' ); ?></a></li>
 				<li><a href="#"><?php echo esc_html__( 'Press', 'aggressive-apparel' ); ?></a></li>
-				<li><a href="/contact"><?php echo esc_html__( 'Contact', 'aggressive-apparel' ); ?></a></li>
+				<li><a href="/contact/"><?php echo esc_html__( 'Contact', 'aggressive-apparel' ); ?></a></li>
 			</ul>
 			<!-- /wp:list -->
 		</div>

@@ -1495,3 +1495,23 @@ describe( 'motion', () => {
 		expect( [ ...new Set( offenders ) ] ).toEqual( [] );
 	} );
 } );
+
+describe( 'links in running text', () => {
+	it( 'are underlined, layered and at type specificity so editor link styles win', async () => {
+		const content = await CompiledCss.load(
+			'src/styles/base/content-elements.css'
+		);
+		const selector =
+			':where(.wp-block-post-content,.aa-product-info__content,.wp-block-term-description) :where(p,li,dd,td) a:where(:not([class]))';
+
+		expect(
+			await content.declarations( selector, 'text-decoration-line' )
+		).toEqual( [
+			expect.objectContaining( {
+				value: 'underline',
+				important: false,
+				layer: 'aa-base',
+			} ),
+		] );
+	} );
+} );

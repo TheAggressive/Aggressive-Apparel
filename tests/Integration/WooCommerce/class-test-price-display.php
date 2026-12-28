@@ -158,6 +158,28 @@ class Test_Price_Display extends WP_UnitTestCase {
 	}
 
 	/**
+	 * On sale, the collapsed price keeps the cheapest variation's old price
+	 * struck through; off sale there is nothing to strike.
+	 *
+	 * @return void
+	 */
+	public function test_collapsed_sale_price_shows_the_old_price(): void {
+		$on_sale = $this->create_variable_product_with_sales(
+			array(
+				array( '45.00', '30.00' ),
+				array( '50.00', '' ),
+			)
+		);
+		$full    = $this->create_variable_product( array( '34.99', '42.99' ) );
+
+		$sale_html = (string) Price_Display::from_price_html( $on_sale );
+
+		$this->assertMatchesRegularExpression( '#<del[^>]*>.*45\.00.*</del>.*<ins[^>]*>.*30\.00.*</ins>#s', $sale_html );
+		$this->assertStringContainsString( 'Original price was', $sale_html, 'Screen readers must hear which price is old' );
+		$this->assertStringNotContainsString( '<del', (string) Price_Display::from_price_html( $full ) );
+	}
+
+	/**
 	 * A deliberately blank prefix collapses to the bare amount — no prefix word
 	 * and no prefix wrapper markup.
 	 *

@@ -143,9 +143,20 @@ final class Product_Filter_Data {
 		return $result;
 	}
 
-	/** Size attribute terms. */
+	/**
+	 * Size attribute terms, smallest first: the order the product page and the
+	 * sticky bar use. Terms nobody dragged into place would otherwise list
+	 * alphabetically (2XL before S). Unrecognised sizes keep their term order.
+	 */
 	private function sizes(): array {
-		return $this->simple_terms( 'pa_size', 'menu_order' );
+		$sizes = $this->simple_terms( 'pa_size', 'menu_order' );
+
+		usort(
+			$sizes,
+			static fn( array $a, array $b ): int => Size_Option_Sorter::size_rank( $a['name'] ) <=> Size_Option_Sorter::size_rank( $b['name'] )
+		);
+
+		return $sizes;
 	}
 
 	/** Collection (audience) attribute terms, in the admin's term order. */

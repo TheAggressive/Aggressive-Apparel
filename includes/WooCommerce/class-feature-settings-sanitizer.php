@@ -420,7 +420,7 @@ class Feature_Settings_Sanitizer {
 	 */
 	public function sanitize_social_proof_location_granularity( $input ): string {
 		$valid = array( 'city', 'state', 'country', 'hidden' );
-		return in_array( $input, $valid, true ) ? $input : 'city';
+		return in_array( $input, $valid, true ) ? $input : 'state';
 	}
 
 	/**

@@ -531,7 +531,7 @@ class Feature_Settings {
 			),
 			self::SOCIAL_PROOF_LOCATION_GRANULARITY_OPTION => array(
 				'type'     => 'string',
-				'default'  => 'city',
+				'default'  => 'state',
 				'sanitize' => 'sanitize_social_proof_location_granularity',
 			),
 			// NOTE: the registration default ('') differs from the read

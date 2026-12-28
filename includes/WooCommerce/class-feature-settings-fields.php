@@ -558,7 +558,7 @@ class Feature_Settings_Fields {
 	 * @return void
 	 */
 	public function render_social_proof_location_granularity_field(): void {
-		$value   = (string) get_option( Feature_Settings::SOCIAL_PROOF_LOCATION_GRANULARITY_OPTION, 'city' );
+		$value   = (string) get_option( Feature_Settings::SOCIAL_PROOF_LOCATION_GRANULARITY_OPTION, 'state' );
 		$options = array(
 			'city'    => __( 'City — "Portland"', 'aggressive-apparel' ),
 			'state'   => __( 'State / Region — "Oregon"', 'aggressive-apparel' ),

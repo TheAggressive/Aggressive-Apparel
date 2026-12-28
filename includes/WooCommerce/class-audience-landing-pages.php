@@ -50,6 +50,7 @@ final class Audience_Landing_Pages {
 		add_filter( 'redirect_canonical', array( $this, 'keep_landing_url' ) );
 		add_action( 'template_redirect', array( $this, 'redirect' ), 5 );
 		add_filter( 'get_the_archive_title', array( $this, 'archive_title' ) );
+		add_filter( 'render_block_core/term-description', array( $this, 'term_description' ) );
 		add_filter( 'document_title_parts', array( $this, 'document_title' ) );
 		add_filter( 'woocommerce_get_breadcrumb', array( $this, 'breadcrumbs' ), 20 );
 		add_filter( 'rank_math/frontend/breadcrumb/items', array( $this, 'breadcrumbs' ) );
@@ -278,6 +279,18 @@ final class Audience_Landing_Pages {
 		$heading = self::heading();
 
 		return '' !== $heading ? $heading : (string) $title;
+	}
+
+	/**
+	 * Leave the category's description to the category page itself.
+	 *
+	 * Men's and women's pages use the same template, and repeating the text on
+	 * each would give search engines three pages saying the same thing.
+	 *
+	 * @param string $content Rendered term description block.
+	 */
+	public function term_description( $content ): string {
+		return '' !== self::current() ? '' : (string) $content;
 	}
 
 	/**

@@ -118,6 +118,20 @@ class Test_Audience_Landing_Pages extends WP_UnitTestCase {
 		$this->assertSame( array( 'max-image-preview' => 'large' ), $this->pages->core_robots( array( 'max-image-preview' => 'large' ) ) );
 	}
 
+	/** The category description stays on the category page only. */
+	public function test_category_description_is_left_off_landing_pages(): void {
+		$tees = $this->category( 'aud-tees', 'Tees' );
+		$this->product( $tees, array( 'mens' ) );
+		wp_update_term( $tees, 'product_cat', array( 'description' => 'Tees intro.' ) );
+		$block = '<!-- wp:term-description /-->';
+
+		$this->go_to( (string) get_term_link( $tees, 'product_cat' ) );
+		$this->assertStringContainsString( 'Tees intro.', do_blocks( $block ) );
+
+		$this->go_to( Audience_Landing_Pages::url( 'mens', get_term( $tees ) ) );
+		$this->assertStringNotContainsString( 'Tees intro.', do_blocks( $block ) );
+	}
+
 	/** A combination without products is noindex. */
 	public function test_empty_combination_is_noindex(): void {
 		$tees = $this->category( 'aud-tees', 'Tees' );

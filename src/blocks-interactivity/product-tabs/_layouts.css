@@ -173,6 +173,7 @@
 
 .aa-product-info--inline .aa-product-info__heading {
 	font-size: var(--aa-pi-heading-size-inline);
+	line-height: 1.05;
 	font-weight: 600;
 	letter-spacing: 0.02em;
 	text-transform: uppercase;
@@ -348,6 +349,7 @@
 
 .aa-product-info--scrollspy .aa-product-info__heading {
 	font-size: var(--aa-pi-heading-size);
+	line-height: 1.05;
 	font-weight: 600;
 	letter-spacing: 0.02em;
 	text-transform: uppercase;

@@ -24,8 +24,8 @@ so it's clear they shift with the color scheme.
 | White                               | `white`                | `#ffffff`                                                                                             |
 | Black                               | `black`                | `#000000`                                                                                             |
 | Transparent                         | `transparent`          | `transparent` (explicit "no fill")                                                                    |
-| Light Gray                          | `light-gray`           | 70% white mixed into black (footer copy on the dark footer)                                           |
-| Bright Red                          | `bright-red`           | `oklch(57.7% 0.245 27.325)` (absolute brand red)                                                      |
+| Light Gray                          | `light-gray`           | `rgb(158 158 158)` (footer copy on the dark footer)                                           |
+| Bright Red                          | `bright-red`           | `rgb(231 0 11)` (absolute brand red)                                                      |
 | Surface (Adaptive)                  | `surface`              | Adaptive page/section background                                                                      |
 | Surface Elevated (Adaptive)         | `surface-elevated`     | Adaptive higher-contrast surface                                                                      |
 | Surface Muted (Adaptive)            | `surface-muted`        | Soft panel between elevated and surface                                                               |
@@ -39,11 +39,11 @@ so it's clear they shift with the color scheme.
 | Accent on Raised Surface (Adaptive) | `accent-on-raised`     | Accent text on raised dark surfaces where `accent` fails AA                                           |
 | Border (Adaptive)                   | `border`               | Adaptive borders/dividers                                                                             |
 | Border Muted (Adaptive)             | `border-muted`         | Quieter hairlines than `border`                                                                       |
-| Success                             | `success`              | `oklch(52.7% 0.137 150.1)` (status)                                                                   |
-| Warning                             | `warning`              | `oklch(55.3% 0.174 38.4)` (status)                                                                    |
-| Error                               | `error`                | `oklch(57.7% 0.215 27.3)` (status)                                                                    |
-| Info                                | `info`                 | `oklch(48.8% 0.217 264.4)` (status)                                                                   |
-| Neutral                             | `neutral`              | `oklch(55.1% 0.023 264.4)` (status)                                                                   |
+| Success                             | `success`              | `rgb(21 128 61)` (status)                                                                   |
+| Warning                             | `warning`              | `rgb(194 65 11)` (status)                                                                    |
+| Error                               | `error`                | `rgb(220 38 38)` (status)                                                                    |
+| Info                                | `info`                 | `rgb(29 78 216)` (status)                                                                   |
+| Neutral                             | `neutral`              | `rgb(107 114 128)` (status)                                                                   |
 
 Adaptive colors are injected as `light-dark()` palette entries by
 `Core/Adaptive_Colors` from `settings.custom.adaptiveColors` (edit their `light`/
@@ -93,7 +93,7 @@ above the control.
   of the adaptive foreground into the static status swatches, which alone sit
   near 3.3–3.7:1. Use them for validation messages and thin indicators (≥ 4.5:1
   on every surface, both schemes); keep the swatches for fills and badges.
-  Exception: dark-mode error text is a fixed `oklch(65% 0.236 29)` — mixing in
+  Exception: dark-mode error text is a fixed `rgb(255 54 42)` — mixing in
   white turns the red salmon-pink. It matches the dark `accent` (one red for
   dark-mode text) but is not an alias, so re-theming the accent never recolours
   errors or sale prices (`--aa-commerce-sale-text`).

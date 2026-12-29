@@ -344,74 +344,74 @@
 				{
 					"slug": "surface",
 					"name": "Surface (Adaptive)",
-					"light": "oklch(95% 0 0)",
-					"dark": "oklch(20.5% 0 0)"
+					"light": "rgb(238 238 238)",
+					"dark": "rgb(23 23 23)"
 				},
 				{
 					"slug": "surface-elevated",
 					"name": "Surface Elevated (Adaptive)",
-					"light": "oklch(1 0 0)",
-					"dark": "oklch(0 0 0)"
+					"light": "rgb(255 255 255)",
+					"dark": "rgb(0 0 0)"
 				},
 				{
 					"slug": "surface-muted",
 					"name": "Surface Muted (Adaptive)",
-					"light": "oklch(97.5% 0 0)",
-					"dark": "oklch(24% 0 0)"
+					"light": "rgb(247 247 247)",
+					"dark": "rgb(31 31 31)"
 				},
 				{
 					"slug": "surface-sunken",
 					"name": "Surface Sunken (Adaptive)",
-					"light": "oklch(90% 0 0)",
-					"dark": "oklch(12% 0 0)"
+					"light": "rgb(222 222 222)",
+					"dark": "rgb(6 6 6)"
 				},
 				{
 					"slug": "foreground",
 					"name": "Foreground (Adaptive)",
-					"light": "oklch(0 0 0)",
-					"dark": "oklch(1 0 0)"
+					"light": "rgb(0 0 0)",
+					"dark": "rgb(255 255 255)"
 				},
 				{
 					"slug": "foreground-muted",
 					"name": "Foreground Muted (Adaptive)",
-					"light": "oklch(46% 0 0)",
-					"dark": "oklch(87% 0 0)"
+					"light": "rgb(88 88 88)",
+					"dark": "rgb(212 212 212)"
 				},
 				{
 					"slug": "accent",
 					"name": "Accent (Adaptive)",
-					"light": "oklch(44.4% 0.177 26.899)",
-					"dark": "oklch(65% 0.236 29)"
+					"light": "rgb(159 7 18)",
+					"dark": "rgb(255 54 42)"
 				},
 				{
 					"slug": "accent-fill",
 					"name": "Accent Fill (Adaptive)",
-					"light": "oklch(44.4% 0.177 26.899)",
-					"dark": "oklch(57.7% 0.245 27.325)"
+					"light": "rgb(159 7 18)",
+					"dark": "rgb(231 0 11)"
 				},
 				{
 					"slug": "accent-on-foreground",
 					"name": "Accent on Foreground (Adaptive)",
-					"light": "oklch(68% 0.22 27.325)",
-					"dark": "oklch(44.4% 0.177 26.899)"
+					"light": "rgb(255 77 69)",
+					"dark": "rgb(159 7 18)"
 				},
 				{
 					"slug": "accent-on-raised",
 					"name": "Accent on Raised Surface (Adaptive)",
-					"light": "oklch(44.4% 0.177 26.899)",
-					"dark": "oklch(67.5% 0.213 29)"
+					"light": "rgb(159 7 18)",
+					"dark": "rgb(255 81 65)"
 				},
 				{
 					"slug": "border",
 					"name": "Border (Adaptive)",
-					"light": "oklch(70.8% 0 0)",
-					"dark": "oklch(43.9% 0 0)"
+					"light": "rgb(161 161 161)",
+					"dark": "rgb(82 82 82)"
 				},
 				{
 					"slug": "border-muted",
 					"name": "Border Muted (Adaptive)",
-					"light": "oklch(84% 0 0)",
-					"dark": "oklch(30% 0 0)"
+					"light": "rgb(202 202 202)",
+					"dark": "rgb(46 46 46)"
 				}
 			],
 			"motion": {
@@ -643,17 +643,17 @@
 				{
 					"name": "White",
 					"slug": "white",
-					"color": "oklch(1 0 0)"
+					"color": "rgb(255 255 255)"
 				},
 				{
 					"name": "Black",
 					"slug": "black",
-					"color": "oklch(0 0 0)"
+					"color": "rgb(0 0 0)"
 				},
 				{
 					"name": "Product Media",
 					"slug": "product-media",
-					"color": "oklch(97.5% 0 0)"
+					"color": "rgb(247 247 247)"
 				},
 				{
 					"name": "Transparent",
@@ -663,7 +663,7 @@
 				{
 					"name": "Light Gray",
 					"slug": "light-gray",
-					"color": "color-mix(in oklch, var(--wp--preset--color--white) 70%, var(--wp--preset--color--black))"
+					"color": "rgb(158 158 158)"
 				},
 				{
 					"name": "Red",
@@ -673,32 +673,32 @@
 				{
 					"name": "Bright Red",
 					"slug": "bright-red",
-					"color": "oklch(57.7% 0.245 27.325)"
+					"color": "rgb(231 0 11)"
 				},
 				{
 					"name": "Success",
 					"slug": "success",
-					"color": "oklch(52.7% 0.137 150.1)"
+					"color": "rgb(21 128 61)"
 				},
 				{
 					"name": "Warning",
 					"slug": "warning",
-					"color": "oklch(55.3% 0.174 38.4)"
+					"color": "rgb(194 65 11)"
 				},
 				{
 					"name": "Error",
 					"slug": "error",
-					"color": "oklch(57.7% 0.215 27.3)"
+					"color": "rgb(220 38 38)"
 				},
 				{
 					"name": "Info",
 					"slug": "info",
-					"color": "oklch(48.8% 0.217 264.4)"
+					"color": "rgb(29 78 216)"
 				},
 				{
 					"name": "Neutral",
 					"slug": "neutral",
-					"color": "oklch(55.1% 0.023 264.4)"
+					"color": "rgb(107 114 128)"
 				}
 			],
 			"gradients": [
@@ -710,27 +710,27 @@
 				{
 					"name": "Brand Sweep",
 					"slug": "brand-sweep",
-					"gradient": "linear-gradient(160deg, oklch(57.7% 0.245 27.325) 0%, oklch(30% 0.12 27) 60%, oklch(10% 0 0) 100%)"
+					"gradient": "linear-gradient(160deg, rgb(231 0 11) 0%, rgb(92 2 6) 60%, rgb(3 3 3) 100%)"
 				},
 				{
 					"name": "Brand Horizon",
 					"slug": "brand-horizon",
-					"gradient": "linear-gradient(90deg, oklch(57.7% 0.245 27.325) 0%, oklch(30% 0.12 27) 45%, oklch(10% 0 0) 100%)"
+					"gradient": "linear-gradient(90deg, rgb(231 0 11) 0%, rgb(92 2 6) 45%, rgb(3 3 3) 100%)"
 				},
 				{
 					"name": "Horizon Reverse",
 					"slug": "horizon-reverse",
-					"gradient": "linear-gradient(90deg, oklch(10% 0 0) 0%, oklch(30% 0.12 27) 55%, oklch(57.7% 0.245 27.325) 100%)"
+					"gradient": "linear-gradient(90deg, rgb(3 3 3) 0%, rgb(92 2 6) 55%, rgb(231 0 11) 100%)"
 				},
 				{
 					"name": "Brand Radial",
 					"slug": "brand-radial",
-					"gradient": "radial-gradient(ellipse at 60% 50%, oklch(57.7% 0.245 27.325 / 0.9) 0%, oklch(10% 0 0) 70%)"
+					"gradient": "radial-gradient(ellipse at 60% 50%, rgb(231 0 11 / 0.9) 0%, rgb(3 3 3) 70%)"
 				},
 				{
 					"name": "Brand Flare",
 					"slug": "brand-flare",
-					"gradient": "radial-gradient(ellipse at 0% 0%, oklch(57.7% 0.245 27.325) 0%, oklch(30% 0.12 27) 35%, oklch(10% 0 0) 70%)"
+					"gradient": "radial-gradient(ellipse at 0% 0%, rgb(231 0 11) 0%, rgb(92 2 6) 35%, rgb(3 3 3) 70%)"
 				},
 				{
 					"name": "Brand Wash",
@@ -740,22 +740,22 @@
 				{
 					"name": "Brand Edge",
 					"slug": "brand-edge",
-					"gradient": "linear-gradient(90deg, oklch(57.7% 0.245 27.325) 0%, oklch(57.7% 0.245 27.325) 4%, transparent 18%)"
+					"gradient": "linear-gradient(90deg, rgb(231 0 11) 0%, rgb(231 0 11) 4%, transparent 18%)"
 				},
 				{
 					"name": "Accent Heat",
 					"slug": "accent-heat",
-					"gradient": "linear-gradient(180deg, oklch(57.7% 0.245 27.325 / 0.75) 0%, transparent 100%)"
+					"gradient": "linear-gradient(180deg, rgb(231 0 11 / 0.75) 0%, transparent 100%)"
 				},
 				{
 					"name": "Bottom Heat",
 					"slug": "bottom-heat",
-					"gradient": "linear-gradient(0deg, oklch(57.7% 0.245 27.325 / 0.8) 0%, transparent 55%)"
+					"gradient": "linear-gradient(0deg, rgb(231 0 11 / 0.8) 0%, transparent 55%)"
 				},
 				{
 					"name": "Hard Split",
 					"slug": "hard-split",
-					"gradient": "linear-gradient(90deg, oklch(57.7% 0.245 27.325) 0%, oklch(57.7% 0.245 27.325) 50%, oklch(10% 0 0) 50%, oklch(10% 0 0) 100%)"
+					"gradient": "linear-gradient(90deg, rgb(231 0 11) 0%, rgb(231 0 11) 50%, rgb(3 3 3) 50%, rgb(3 3 3) 100%)"
 				},
 				{
 					"name": "Surface Fade",
@@ -770,67 +770,67 @@
 				{
 					"name": "Smoke",
 					"slug": "smoke",
-					"gradient": "radial-gradient(ellipse at center, transparent 25%, oklch(0 0 0 / 55%) 100%)"
+					"gradient": "radial-gradient(ellipse at center, transparent 25%, rgb(0 0 0 / 55%) 100%)"
 				},
 				{
 					"name": "Spotlight",
 					"slug": "spotlight",
-					"gradient": "radial-gradient(ellipse at center, oklch(1 0 0 / 18%) 0%, transparent 45%, oklch(0 0 0 / 65%) 100%)"
+					"gradient": "radial-gradient(ellipse at center, rgb(255 255 255 / 18%) 0%, transparent 45%, rgb(0 0 0 / 65%) 100%)"
 				},
 				{
 					"name": "Dark Overlay",
 					"slug": "dark-overlay",
-					"gradient": "linear-gradient(180deg, transparent 0%, oklch(0 0 0 / 60%) 100%)"
+					"gradient": "linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 60%) 100%)"
 				},
 				{
 					"name": "Dark Overlay Strong",
 					"slug": "dark-overlay-strong",
-					"gradient": "linear-gradient(180deg, oklch(0 0 0 / 20%) 0%, oklch(0 0 0 / 80%) 100%)"
+					"gradient": "linear-gradient(180deg, rgb(0 0 0 / 20%) 0%, rgb(0 0 0 / 80%) 100%)"
 				},
 				{
 					"name": "Cover Soft",
 					"slug": "cover-soft",
-					"gradient": "linear-gradient(180deg, oklch(0 0 0 / 45%) 0%, oklch(0 0 0 / 45%) 100%)"
+					"gradient": "linear-gradient(180deg, rgb(0 0 0 / 45%) 0%, rgb(0 0 0 / 45%) 100%)"
 				},
 				{
 					"name": "Top Overlay",
 					"slug": "top-overlay",
-					"gradient": "linear-gradient(180deg, oklch(0 0 0 / 70%) 0%, transparent 55%)"
+					"gradient": "linear-gradient(180deg, rgb(0 0 0 / 70%) 0%, transparent 55%)"
 				},
 				{
 					"name": "Side Scrim",
 					"slug": "side-scrim",
-					"gradient": "linear-gradient(90deg, oklch(0 0 0 / 75%) 0%, oklch(0 0 0 / 35%) 40%, transparent 75%)"
+					"gradient": "linear-gradient(90deg, rgb(0 0 0 / 75%) 0%, rgb(0 0 0 / 35%) 40%, transparent 75%)"
 				},
 				{
 					"name": "Side Scrim Right",
 					"slug": "side-scrim-right",
-					"gradient": "linear-gradient(270deg, oklch(0 0 0 / 75%) 0%, oklch(0 0 0 / 35%) 40%, transparent 75%)"
+					"gradient": "linear-gradient(270deg, rgb(0 0 0 / 75%) 0%, rgb(0 0 0 / 35%) 40%, transparent 75%)"
 				},
 				{
 					"name": "Diagonal Scrim",
 					"slug": "diagonal-scrim",
-					"gradient": "linear-gradient(135deg, oklch(0 0 0 / 75%) 0%, oklch(0 0 0 / 30%) 40%, transparent 70%)"
+					"gradient": "linear-gradient(135deg, rgb(0 0 0 / 75%) 0%, rgb(0 0 0 / 30%) 40%, transparent 70%)"
 				},
 				{
 					"name": "Light Overlay",
 					"slug": "light-overlay",
-					"gradient": "linear-gradient(180deg, transparent 0%, oklch(1 0 0 / 60%) 100%)"
+					"gradient": "linear-gradient(180deg, transparent 0%, rgb(255 255 255 / 60%) 100%)"
 				},
 				{
 					"name": "Editorial Dark",
 					"slug": "editorial-dark",
-					"gradient": "linear-gradient(135deg, oklch(12% 0 0) 0%, oklch(20% 0.02 27) 100%)"
+					"gradient": "linear-gradient(135deg, rgb(6 6 6) 0%, rgb(30 19 17) 100%)"
 				},
 				{
 					"name": "Editorial Ember",
 					"slug": "editorial-ember",
-					"gradient": "linear-gradient(160deg, oklch(10% 0 0) 0%, oklch(18% 0.04 27) 55%, oklch(28% 0.08 27) 100%)"
+					"gradient": "linear-gradient(160deg, rgb(3 3 3) 0%, rgb(32 10 8) 55%, rgb(73 21 18) 100%)"
 				},
 				{
 					"name": "Charcoal Lift",
 					"slug": "charcoal-lift",
-					"gradient": "linear-gradient(180deg, oklch(8% 0 0) 0%, oklch(22% 0.01 27) 100%)"
+					"gradient": "linear-gradient(180deg, rgb(2 2 2) 0%, rgb(31 25 24) 100%)"
 				}
 			],
 			"duotone": [

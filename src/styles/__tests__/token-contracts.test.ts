@@ -15,7 +15,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { contrastRatio, relativeLuminance } from '../testing/oklch-contrast';
+import { contrastRatio, relativeLuminance } from '../testing/color-contrast';
 
 interface AdaptiveColor {
 	slug: string;
@@ -89,6 +89,30 @@ describe( 'adaptive color contrast', () => {
 		].map( ( slug ) => relativeLuminance( adaptive[ slug ].light ) );
 
 		expect( [ ...order ].sort( ( a, b ) => a - b ) ).toEqual( order );
+	} );
+} );
+
+describe( 'editor-readable colors', () => {
+	// The editor's color picker and payment widgets read rgb() and hex but not
+	// oklch() or color-mix(), so theme colors are written as plain values.
+	it( 'writes every palette and adaptive color as a plain value', () => {
+		const values: string[] = [
+			...theme.settings.color.palette.map(
+				( color: { color: string } ) => color.color
+			),
+			...SCHEMES.flatMap( ( scheme ) =>
+				Object.values( adaptive ).map( ( color ) => color[ scheme ] )
+			),
+		];
+
+		expect(
+			values.filter(
+				( value ) =>
+					! /^(rgb\([^()]*\)|var\(--[a-z0-9-]+\)|transparent)$/.test(
+						value
+					)
+			)
+		).toEqual( [] );
 	} );
 } );
 

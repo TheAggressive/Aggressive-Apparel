@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Aggressive Apparel 1.164.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aggressive-"
 "apparel\n"
-"POT-Creation-Date: 2026-12-29T06:52:39+00:00\n"
+"POT-Creation-Date: 2026-12-29T23:23:51+00:00\n"
 "PO-Revision-Date: 2026-07-18T08:28:48+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -13619,12 +13619,6 @@ msgstr "Negro"
 #: theme.json
 #, aa-mt
 msgctxt "Color name"
-msgid "Product Media"
-msgstr "Página del producto"
-
-#: theme.json
-#, aa-mt
-msgctxt "Color name"
 msgid "Transparent"
 msgstr "Transparente"
 
@@ -14123,3 +14117,7 @@ msgstr "Sección: Editorial Dark"
 msgctxt "Style variation name"
 msgid "Section: Surface"
 msgstr "Sección: Superficie"
+
+#~ msgctxt "Color name"
+#~ msgid "Product Media"
+#~ msgstr "Página del producto"

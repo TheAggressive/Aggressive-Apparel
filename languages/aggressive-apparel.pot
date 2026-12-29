@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T04:43:52+00:00\n"
+"POT-Creation-Date: 2026-12-29T05:28:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: aggressive-apparel\n"
@@ -4113,44 +4113,44 @@ msgid "Measurements in inches"
 msgstr ""
 
 #. translators: %s: human-readable time difference, e.g. "5 minutes".
-#: includes/WooCommerce/class-social-proof-purchase.php:178
+#: includes/WooCommerce/class-social-proof-purchase.php:205
 #, php-format
 msgid "%s ago"
 msgstr ""
 
 #. translators: %s: product title.
-#: includes/WooCommerce/class-social-proof-purchase.php:244
+#: includes/WooCommerce/class-social-proof-purchase.php:262
 #, php-format
 msgid "Selling well — %s"
 msgstr ""
 
-#: includes/WooCommerce/class-social-proof-purchase.php:350
+#: includes/WooCommerce/class-social-proof-purchase.php:368
 msgid "Someone"
 msgstr ""
 
 #. translators: 1: subject, 2: location, 3: product.
-#: includes/WooCommerce/class-social-proof-purchase.php:360
+#: includes/WooCommerce/class-social-proof-purchase.php:378
 #, php-format
 msgid "%1$s in %2$s purchased %3$s"
 msgstr ""
 
 #. translators: 1: subject, 2: location, 3: product.
-#: includes/WooCommerce/class-social-proof-purchase.php:363
+#: includes/WooCommerce/class-social-proof-purchase.php:381
 #, php-format
 msgid "%1$s from %2$s purchased %3$s"
 msgstr ""
 
 #. translators: 1: subject, 2: product.
-#: includes/WooCommerce/class-social-proof-purchase.php:367
+#: includes/WooCommerce/class-social-proof-purchase.php:385
 #, php-format
 msgid "%1$s purchased %2$s"
 msgstr ""
 
-#: includes/WooCommerce/class-social-proof-purchase.php:446
+#: includes/WooCommerce/class-social-proof-purchase.php:464
 msgid "preview"
 msgstr ""
 
-#: includes/WooCommerce/class-social-proof-purchase.php:453
+#: includes/WooCommerce/class-social-proof-purchase.php:471
 msgid "just now"
 msgstr ""
 

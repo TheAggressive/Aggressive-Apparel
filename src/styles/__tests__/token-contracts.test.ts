@@ -95,6 +95,10 @@ describe( 'adaptive color contrast', () => {
 describe( 'editor-readable colors', () => {
 	// The editor's color picker and payment widgets read rgb() and hex but not
 	// oklch() or color-mix(), so theme colors are written as plain values.
+	it( 'uses no oklch() or oklab() anywhere in theme.json', () => {
+		expect( JSON.stringify( theme ).match( /okl(ch|ab)/g ) ).toBeNull();
+	} );
+
 	it( 'writes every palette and adaptive color as a plain value', () => {
 		const values: string[] = [
 			...theme.settings.color.palette.map(

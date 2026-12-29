@@ -477,80 +477,80 @@
 	   border-subtle stays a transparent mix for chrome hairlines;
 	   solid picker token is adaptive border-muted. */
 	--aa-color-border-subtle: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 8%,
 		transparent
 	);
 	--aa-color-border-default: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 12%,
 		transparent
 	);
 	--aa-color-border-strong: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 15%,
 		transparent
 	);
 	--aa-color-border-input: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 20%,
 		transparent
 	);
 	--aa-color-hover-subtle: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 6%,
 		transparent
 	);
 	--aa-color-hover-default: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 8%,
 		transparent
 	);
 	--aa-color-muted-40: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 40%,
 		transparent
 	);
 	--aa-color-muted-50: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 50%,
 		transparent
 	);
 	--aa-color-muted-55: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 55%,
 		transparent
 	);
 	--aa-color-shadow: var(
 		--wp--custom--shadow--color,
-		color-mix(in oklch, var(--aa-color-foreground) 15%, transparent)
+		color-mix(in srgb, var(--aa-color-foreground) 15%, transparent)
 	);
 	--aa-color-shadow-strong: var(
 		--wp--custom--shadow--color-strong,
-		color-mix(in oklch, var(--aa-color-foreground) 30%, transparent)
+		color-mix(in srgb, var(--aa-color-foreground) 30%, transparent)
 	);
 	--aa-color-surface-80: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-surface) 80%,
 		transparent
 	);
 	--aa-color-surface-90: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-surface) 90%,
 		transparent
 	);
 	--aa-color-skeleton-from: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 6%,
 		var(--aa-color-surface)
 	);
 	--aa-color-skeleton-mid: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 11%,
 		var(--aa-color-surface)
 	);
 	--aa-color-skeleton-image: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 8%,
 		var(--aa-color-surface)
 	);
@@ -559,17 +559,17 @@
 	   --aa-field-bg-solid is the same fill flattened onto the page surface, for
 	   the autofill inset shadow, which must be opaque. */
 	--aa-field-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) var(--wp--custom--field--fill, 8%),
 		transparent
 	);
 	--aa-field-bg-hover: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) var(--wp--custom--field--fill-hover, 11%),
 		transparent
 	);
 	--aa-field-bg-solid: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) var(--wp--custom--field--fill, 8%),
 		var(--aa-color-surface)
 	);
@@ -578,7 +578,7 @@
 	/* Placeholder: muted text nudged toward foreground — foreground-muted alone
 	   is ~4.05:1 on the light fill; this is ~4.9:1. */
 	--aa-field-placeholder: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground-muted) 90%,
 		var(--aa-color-foreground)
 	);
@@ -587,7 +587,7 @@
 	   foreground-muted is ~4.0:1; the same nudge as the placeholder clears
 	   4.5:1 on the fill and the page. */
 	--aa-field-label-color: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground-muted) 90%,
 		var(--aa-color-foreground)
 	);
@@ -605,47 +605,47 @@
 		rgb(107 114 128)
 	);
 	--aa-color-success-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-success) 12%,
 		transparent
 	);
 	--aa-color-success-border: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-success) 30%,
 		transparent
 	);
 	--aa-color-warning-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-warning) 12%,
 		transparent
 	);
 	--aa-color-warning-border: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-warning) 30%,
 		transparent
 	);
 	--aa-color-error-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-error) 12%,
 		transparent
 	);
 	--aa-color-error-border: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-error) 30%,
 		transparent
 	);
 	--aa-color-info-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-info) 12%,
 		transparent
 	);
 	--aa-color-info-border: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-info) 30%,
 		transparent
 	);
 	--aa-color-neutral-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 6%,
 		var(--aa-color-surface)
 	);
@@ -664,14 +664,14 @@
 	   errors and sale text must stay red when the accent is re-themed. */
 	--aa-color-error-text: light-dark(
 		color-mix(
-			in oklch,
+			in srgb,
 			var(--aa-color-error) 70%,
 			var(--aa-color-foreground)
 		),
 		rgb(255 54 42)
 	);
 	--aa-color-success-text: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-success) 70%,
 		var(--aa-color-foreground)
 	);
@@ -686,12 +686,12 @@
 	--aa-commerce-new-border: var(--aa-color-info-border);
 	--aa-commerce-featured: var(--aa-color-accent);
 	--aa-commerce-featured-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-accent) 12%,
 		transparent
 	);
 	--aa-commerce-featured-border: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-accent) 30%,
 		transparent
 	);
@@ -702,38 +702,38 @@
 	--aa-commerce-out-of-stock-bg: var(--aa-color-neutral-bg);
 	--aa-commerce-out-of-stock-border: var(--aa-color-border-default);
 	--aa-color-scrim: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 80%,
 		transparent
 	);
 	--aa-color-on-scrim: var(--aa-color-white);
 	--aa-color-on-scrim-90: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-white) 90%,
 		transparent
 	);
 	--aa-color-on-scrim-70: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-white) 70%,
 		transparent
 	);
 	--aa-color-on-scrim-60: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-white) 60%,
 		transparent
 	);
 	--aa-color-scrim-border: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-white) 10%,
 		transparent
 	);
 	--aa-color-scrim-hover: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-white) 10%,
 		transparent
 	);
 	--aa-color-scrim-hover-subtle: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-white) 5%,
 		transparent
 	);

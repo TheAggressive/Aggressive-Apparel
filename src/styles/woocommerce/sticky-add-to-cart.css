@@ -164,7 +164,7 @@ body.aa-bottom-nav-hidden .aa-sticky-cart {
 	align-items: center;
 	gap: 0;
 	flex-shrink: 0;
-	border: 2px solid color-mix(in oklch, currentcolor 20%, transparent);
+	border: 2px solid color-mix(in srgb, currentcolor 20%, transparent);
 	border-radius: 100rem;
 	overflow: hidden;
 }
@@ -194,7 +194,7 @@ body.aa-bottom-nav-hidden .aa-sticky-cart {
 
 .aa-sticky-cart__qty-input:focus {
 	outline: 2px solid transparent;
-	background-color: color-mix(in oklch, currentcolor 5%, transparent);
+	background-color: color-mix(in srgb, currentcolor 5%, transparent);
 	box-shadow: inset 0 0 0 2px var(--aa-color-accent);
 }
 
@@ -320,7 +320,7 @@ body.aa-bottom-nav-hidden .aa-sticky-cart {
 	gap: 0.75rem;
 	padding: 0.75rem 1.25rem;
 	padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
-	border-top: 1px solid color-mix(in oklch, currentcolor 8%, transparent);
+	border-top: 1px solid color-mix(in srgb, currentcolor 8%, transparent);
 	background-color: var(--aa-color-surface);
 	flex-shrink: 0;
 }
@@ -379,7 +379,7 @@ body.aa-bottom-nav-hidden .aa-sticky-cart {
 	align-items: center;
 	justify-content: center;
 	background-color: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-success) 12%,
 		transparent
 	);

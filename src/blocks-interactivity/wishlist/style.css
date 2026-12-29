@@ -19,7 +19,7 @@
 }
 
 .aa-wishlist-page__eyebrow {
-	color: color-mix(in oklch, currentcolor 70%, transparent);
+	color: color-mix(in srgb, currentcolor 70%, transparent);
 	font-size: var(--wp--preset--font-size--x-small);
 	font-weight: 600;
 	letter-spacing: 0.12em;
@@ -35,7 +35,7 @@
 }
 
 .aa-wishlist-page__description {
-	color: color-mix(in oklch, currentcolor 70%, transparent);
+	color: color-mix(in srgb, currentcolor 70%, transparent);
 	font-size: var(--wp--preset--font-size--small);
 	line-height: 1.5;
 }
@@ -167,12 +167,12 @@
 }
 
 .aa-wl-item-price__text {
-	color: color-mix(in oklch, currentcolor 75%, transparent);
+	color: color-mix(in srgb, currentcolor 75%, transparent);
 }
 
 .aa-wl-item-price__regular {
 	margin-inline-end: 0.35em;
-	color: color-mix(in oklch, currentcolor 55%, transparent);
+	color: color-mix(in srgb, currentcolor 55%, transparent);
 }
 
 .aa-wl-item-price__save {
@@ -182,7 +182,7 @@
 .aa-wl-item-price__storage {
 	display: block;
 	margin-top: var(--wp--preset--spacing--2);
-	color: color-mix(in oklch, currentcolor 70%, transparent);
+	color: color-mix(in srgb, currentcolor 70%, transparent);
 	font-size: var(--wp--preset--font-size--x-small);
 	font-weight: 400;
 	line-height: 1.5;
@@ -308,7 +308,7 @@
 
 .aa-wishlist-page__loading {
 	padding-block: var(--wp--preset--spacing--8);
-	color: color-mix(in oklch, currentcolor 70%, transparent);
+	color: color-mix(in srgb, currentcolor 70%, transparent);
 }
 
 .wp-block-aggressive-apparel-wishlist [hidden] {

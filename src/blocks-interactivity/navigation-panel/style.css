@@ -70,9 +70,9 @@
 	--_text-muted: var(--aa-color-muted-50);
 	--_text-subtle: var(--aa-color-muted-40);
 	--_border: var(--aa-color-border-subtle);
-	--_item-hover: color-mix(in oklch, var(--_text) 7%, transparent);
-	--_item-current: color-mix(in oklch, var(--_text) 10%, transparent);
-	--_accent-muted: color-mix(in oklch, var(--_panel-accent) 70%, transparent);
+	--_item-hover: color-mix(in srgb, var(--_text) 7%, transparent);
+	--_item-current: color-mix(in srgb, var(--_text) 10%, transparent);
+	--_accent-muted: color-mix(in srgb, var(--_panel-accent) 70%, transparent);
 	--_drilldown-bg: var(--aa-color-hover-subtle);
 	--_drilldown-text: var(--aa-color-foreground-muted);
 
@@ -265,7 +265,7 @@ body.has-search-modal-open .aa-nav__panel.is-open {
 	}
 
 	&:not(.has-background) {
-		background: color-mix(in oklch, var(--_text) 2%, transparent);
+		background: color-mix(in srgb, var(--_text) 2%, transparent);
 	}
 }
 
@@ -364,7 +364,7 @@ body.has-search-modal-open .aa-nav__panel.is-open {
 	}
 
 	&:not(.has-background) {
-		background: color-mix(in oklch, var(--_text) 2%, transparent);
+		background: color-mix(in srgb, var(--_text) 2%, transparent);
 	}
 }
 

@@ -74,7 +74,7 @@ select:is([multiple], [size]:not([size="1"])) option:checked {
 	outline: 2px solid transparent;
 	border-color: var(--aa-color-accent);
 	box-shadow: 0 0 0 3px
-		color-mix(in oklch, var(--aa-color-accent) 18%, transparent);
+		color-mix(in srgb, var(--aa-color-accent) 18%, transparent);
 }
 
 .wp-block-search :where(input, textarea):user-invalid {

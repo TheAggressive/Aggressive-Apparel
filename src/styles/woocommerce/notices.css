@@ -32,7 +32,7 @@
 ) {
 	--aa-wc-notice-color: var(--aa-color-info);
 	--aa-wc-notice-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-surface) 80%,
 		var(--aa-color-surface-elevated)
 	);

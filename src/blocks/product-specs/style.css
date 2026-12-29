@@ -10,16 +10,8 @@
 
 .aa-product-specs {
 	--aa-product-specs-fill: var(--aa-color-accent, currentcolor);
-	--aa-product-specs-track: color-mix(
-		in oklch,
-		currentcolor 14%,
-		transparent
-	);
-	--aa-product-specs-muted: color-mix(
-		in oklch,
-		currentcolor 62%,
-		transparent
-	);
+	--aa-product-specs-track: color-mix(in srgb, currentcolor 14%, transparent);
+	--aa-product-specs-muted: color-mix(in srgb, currentcolor 62%, transparent);
 	--aa-product-specs-bar: 0.5rem;
 
 	display: flex;
@@ -282,7 +274,7 @@
 }
 
 .aa-product-specs__detail:nth-child(odd) {
-	background: color-mix(in oklch, currentcolor 6%, transparent);
+	background: color-mix(in srgb, currentcolor 6%, transparent);
 }
 
 .aa-product-specs__detail dt {

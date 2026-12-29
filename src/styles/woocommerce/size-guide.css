@@ -287,7 +287,7 @@
 
 	tbody tr:nth-child(even) td {
 		background-color: color-mix(
-			in oklch,
+			in srgb,
 			var(--aa-color-foreground) 4%,
 			transparent
 		);
@@ -300,7 +300,7 @@
 
 	tbody tr:hover td {
 		background-color: color-mix(
-			in oklch,
+			in srgb,
 			var(--aa-color-foreground) 7%,
 			transparent
 		);
@@ -451,7 +451,7 @@
 	tr:nth-child(even)
 	th {
 	background: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 4%,
 		var(--aa-color-surface)
 	);
@@ -468,7 +468,7 @@
 	tr.is-selected
 	td {
 	background: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-accent) 14%,
 		var(--aa-color-surface)
 	);
@@ -517,7 +517,7 @@
 	padding: 0;
 	border: 0;
 	background: none;
-	color: color-mix(in oklch, currentcolor 70%, transparent);
+	color: color-mix(in srgb, currentcolor 70%, transparent);
 	font: inherit;
 	font-size: 0.875em;
 	cursor: pointer;

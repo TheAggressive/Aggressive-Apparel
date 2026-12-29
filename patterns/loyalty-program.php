@@ -36,8 +36,8 @@
 			</div>
 			<!-- /wp:buttons -->
 
-			<!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|10"},"padding":{"top":"var:preset|spacing|6","bottom":"var:preset|spacing|6","left":"var:preset|spacing|6","right":"var:preset|spacing|6"}},"border":{"width":"1px","style":"dashed","color":"color-mix(in oklch, var(--wp--preset--color--white) 40%, transparent)"}},"layout":{"type":"constrained"}} -->
-			<div class="wp-block-group has-border-color" style="border-color:color-mix(in oklch, var(--wp--preset--color--white) 40%, transparent);border-style:dashed;border-width:1px;margin-top:var(--wp--preset--spacing--10);padding-top:var(--wp--preset--spacing--6);padding-right:var(--wp--preset--spacing--6);padding-bottom:var(--wp--preset--spacing--6);padding-left:var(--wp--preset--spacing--6)">
+			<!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|10"},"padding":{"top":"var:preset|spacing|6","bottom":"var:preset|spacing|6","left":"var:preset|spacing|6","right":"var:preset|spacing|6"}},"border":{"width":"1px","style":"dashed","color":"color-mix(in srgb, var(--wp--preset--color--white) 40%, transparent)"}},"layout":{"type":"constrained"}} -->
+			<div class="wp-block-group has-border-color" style="border-color:color-mix(in srgb, var(--wp--preset--color--white) 40%, transparent);border-style:dashed;border-width:1px;margin-top:var(--wp--preset--spacing--10);padding-top:var(--wp--preset--spacing--6);padding-right:var(--wp--preset--spacing--6);padding-bottom:var(--wp--preset--spacing--6);padding-left:var(--wp--preset--spacing--6)">
 				<!-- wp:paragraph {"align":"center","textColor":"white","fontSize":"small"} -->
 				<p class="has-text-align-center has-white-color has-text-color has-small-font-size"><?php echo esc_html__( 'Replace this block with your email form.', 'aggressive-apparel' ); ?></p>
 				<!-- /wp:paragraph -->

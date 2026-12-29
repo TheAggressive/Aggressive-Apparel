@@ -64,7 +64,7 @@
 .aa-rating__track {
 	color: var(
 		--aa-color-border-strong,
-		color-mix(in oklch, currentColor 25%, transparent)
+		color-mix(in srgb, currentColor 25%, transparent)
 	);
 }
 

@@ -415,7 +415,7 @@ button.aa-product-filters__color-swatch {
 			0 0 0 4px var(--pf-bg),
 			0 0 0 7px
 				color-mix(
-					in oklch,
+					in srgb,
 					var(--swatch-color, var(--pf-muted)) 100%,
 					var(--aa-color-foreground)
 				);

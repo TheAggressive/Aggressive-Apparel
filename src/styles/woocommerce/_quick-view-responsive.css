@@ -11,7 +11,7 @@
 /* Large drawer image — hidden on mobile, left column on desktop. */
 .aggressive-apparel-quick-view__drawer-image {
 	display: none;
-	background-color: color-mix(in oklch, currentcolor 4%, transparent);
+	background-color: color-mix(in srgb, currentcolor 4%, transparent);
 
 	& img {
 		display: block;
@@ -27,7 +27,7 @@
 	align-items: center;
 	gap: 1rem;
 	padding: 1rem;
-	border-bottom: 1px solid color-mix(in oklch, currentcolor 8%, transparent);
+	border-bottom: 1px solid color-mix(in srgb, currentcolor 8%, transparent);
 }
 
 .aggressive-apparel-quick-view__drawer-thumb {
@@ -75,7 +75,7 @@
 	gap: 0.75rem;
 	padding: 0.75rem 1rem;
 	padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
-	border-top: 1px solid color-mix(in oklch, currentcolor 8%, transparent);
+	border-top: 1px solid color-mix(in srgb, currentcolor 8%, transparent);
 	background: var(--quick-view-panel-bg);
 	position: sticky;
 	bottom: 0;
@@ -308,7 +308,7 @@
 		.aggressive-apparel-quick-view__drawer.is-open
 			.aggressive-apparel-quick-view__drawer-scrim {
 			background: color-mix(
-				in oklch,
+				in srgb,
 				var(--aa-color-foreground) 0%,
 				transparent
 			);

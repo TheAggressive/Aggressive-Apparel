@@ -486,7 +486,7 @@ export const { state, actions } = store< QuickViewStore >(
 				const v = swatchData.value;
 				if (
 					/^#[0-9a-f]{3,8}$/i.test( v ) ||
-					/^oklch\([^;{}]*\)$/i.test( v )
+					/^(?:rgba?|oklch)\([^;{}]*\)$/i.test( v )
 				) {
 					return v;
 				}
@@ -565,7 +565,7 @@ export const { state, actions } = store< QuickViewStore >(
 				const v = swatchData.value;
 				if (
 					/^#[0-9a-f]{3,8}$/i.test( v ) ||
-					/^oklch\([^;{}]*\)$/i.test( v )
+					/^(?:rgba?|oklch)\([^;{}]*\)$/i.test( v )
 				) {
 					ref.style.setProperty( '--swatch-color', v );
 				}

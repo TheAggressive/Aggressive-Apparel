@@ -75,7 +75,7 @@
 		min-width: 2.75rem;
 		box-shadow: inset 0 0 0 2px
 			color-mix(
-				in oklch,
+				in srgb,
 				var(--wp--custom--button--choice--border) 15%,
 				transparent
 			);

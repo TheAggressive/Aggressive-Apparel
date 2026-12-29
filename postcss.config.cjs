@@ -11,56 +11,56 @@
  * for native-only output — this plugin inlines aliases for all browsers.
  */
 function expandCustomMedia() {
-  return {
-    postcssPlugin: 'postcss-expand-custom-media',
-    Once(root) {
-      /** @type {Map<string, string>} */
-      const definitions = new Map();
+	return {
+		postcssPlugin: 'postcss-expand-custom-media',
+		Once( root ) {
+			/** @type {Map<string, string>} */
+			const definitions = new Map();
 
-      root.walkAtRules('custom-media', (rule) => {
-        const params = rule.params.trim();
-        const space = params.indexOf(' ');
+			root.walkAtRules( 'custom-media', ( rule ) => {
+				const params = rule.params.trim();
+				const space = params.indexOf( ' ' );
 
-        if (-1 === space) {
-          return;
-        }
+				if ( -1 === space ) {
+					return;
+				}
 
-        const name = params.slice(0, space).trim();
-        const query = params.slice(space + 1).trim();
-        definitions.set(name, query);
-        rule.remove();
-      });
+				const name = params.slice( 0, space ).trim();
+				const query = params.slice( space + 1 ).trim();
+				definitions.set( name, query );
+				rule.remove();
+			} );
 
-      if (0 === definitions.size) {
-        return;
-      }
+			if ( 0 === definitions.size ) {
+				return;
+			}
 
-      root.walkAtRules('media', (rule) => {
-        const params = rule.params.trim();
-        const match = params.match(/^\(\s*(--[\w-]+)\s*\)$/);
+			root.walkAtRules( 'media', ( rule ) => {
+				const params = rule.params.trim();
+				const match = params.match( /^\(\s*(--[\w-]+)\s*\)$/ );
 
-        if (!match) {
-          return;
-        }
+				if ( ! match ) {
+					return;
+				}
 
-        const expanded = definitions.get(match[1]);
+				const expanded = definitions.get( match[ 1 ] );
 
-        if (expanded) {
-          rule.params = expanded;
-        }
-      });
-    },
-  };
+				if ( expanded ) {
+					rule.params = expanded;
+				}
+			} );
+		},
+	};
 }
 
 expandCustomMedia.postcss = true;
 
-const { Features } = require('lightningcss');
+const { Features } = require( 'lightningcss' );
 
 /*
  * The theme's browser floor, set by its newest required feature: light-dark()
  * (Chrome/Edge 123, Firefox 120, Safari 17.5) carries every adaptive colour.
- * Everything else it relies on (oklch(), color-mix(), @layer, container
+ * Everything else it relies on (color-mix(), @layer, container
  * queries, :autofill) is older, so it all ships as written; Lightning only
  * adds the vendor prefixes these versions still need.
  *
@@ -70,11 +70,11 @@ const { Features } = require('lightningcss');
  * would silently lower light-dark() and @layer into fallbacks.
  */
 const BROWSERS = [
-  'chrome >= 123',
-  'edge >= 123',
-  'firefox >= 120',
-  'safari >= 17.5',
-  'ios_saf >= 17.5',
+	'chrome >= 123',
+	'edge >= 123',
+	'firefox >= 120',
+	'safari >= 17.5',
+	'ios_saf >= 17.5',
 ];
 
 /*
@@ -87,12 +87,12 @@ const BROWSERS = [
  * it, so the shipped CSS is flat and selector specificity is fixed at build.
  */
 module.exports = {
-  plugins: [
-    require('postcss-import'),
-    expandCustomMedia(),
-    require('postcss-lightningcss')({
-      browsers: BROWSERS,
-      lightningcssOptions: { minify: true, include: Features.Nesting },
-    }),
-  ],
+	plugins: [
+		require( 'postcss-import' ),
+		expandCustomMedia(),
+		require( 'postcss-lightningcss' )( {
+			browsers: BROWSERS,
+			lightningcssOptions: { minify: true, include: Features.Nesting },
+		} ),
+	],
 };

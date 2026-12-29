@@ -93,7 +93,7 @@ body.aa-list-view .wp-block-woocommerce-product-template > li {
 body.aa-list-view .wp-block-woocommerce-product-template > li:hover {
 	border-color: var(--aa-color-foreground);
 	box-shadow: 0 4px 24px
-		color-mix(in oklch, var(--aa-color-foreground) 10%, transparent);
+		color-mix(in srgb, var(--aa-color-foreground) 10%, transparent);
 }
 
 /* Image — left column, full card height */

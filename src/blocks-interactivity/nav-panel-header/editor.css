@@ -20,7 +20,7 @@
 	}
 
 	&:not(.has-background) {
-		background: color-mix(in oklch, currentcolor 2%, transparent);
+		background: color-mix(in srgb, currentcolor 2%, transparent);
 	}
 }
 

@@ -13,7 +13,7 @@
 
 .aggressive-apparel-shipping-bar__track {
 	height: 6px;
-	background-color: color-mix(in oklch, currentcolor 15%, transparent);
+	background-color: color-mix(in srgb, currentcolor 15%, transparent);
 	border-radius: 3px;
 	overflow: hidden;
 }

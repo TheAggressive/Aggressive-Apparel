@@ -108,7 +108,7 @@
 	transform: scale(0.78);
 	outline: 3px solid
 		color-mix(
-			in oklch,
+			in srgb,
 			var(--swatch-color, var(--aa-color-muted-40)) 60%,
 			var(--aa-color-foreground)
 		);

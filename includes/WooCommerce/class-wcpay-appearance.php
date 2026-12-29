@@ -2,8 +2,8 @@
 /**
  * WooPayments Stripe Elements appearance integration.
  *
- * Enqueues the theme appearance script and clears WooPayments localStorage
- * cache so Stripe Elements match block checkout form styling.
+ * Clears the colors WooPayments saves in the browser, and enqueues the theme
+ * appearance script so Stripe Elements match block checkout form styling.
  *
  * @package Aggressive_Apparel
  * @since 1.16.0
@@ -46,11 +46,14 @@ class Wcpay_Appearance {
 	 * Clear WooPayments appearance cache before WooPayments reads localStorage.
 	 *
 	 * Inline in head so it executes before WooPayments reads localStorage.
+	 * WooPayments reuses saved colors, so a shopper who has since switched
+	 * between light and dark gets text the color of the page behind it. That
+	 * covers checkout and the pay-later line on product and cart pages.
 	 *
 	 * @return void
 	 */
 	public function print_wcpay_appearance_bootstrap(): void {
-		if ( ! $this->should_enqueue_wcpay_appearance() ) {
+		if ( ! $this->shows_wcpay_elements() ) {
 			return;
 		}
 
@@ -78,6 +81,16 @@ class Wcpay_Appearance {
 		}
 
 		Asset_Loader::enqueue_script( self::WCPAY_APPEARANCE_HANDLE, $src );
+	}
+
+	/**
+	 * Whether the page can show something WooPayments colors.
+	 *
+	 * @return bool
+	 */
+	private function shows_wcpay_elements(): bool {
+		return function_exists( 'is_product' )
+			&& ( is_product() || is_cart() || is_checkout() );
 	}
 
 	/**

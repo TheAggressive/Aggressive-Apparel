@@ -104,7 +104,7 @@ class Badge_Palette {
 				continue;
 			}
 
-			// Skip solids we cannot paint in admin :root (e.g. color-mix light-gray).
+			// Skip solids we cannot paint in admin :root (e.g. a color-mix()).
 			$resolved = self::resolve_color(
 				$raw,
 				$adaptive_lights,
@@ -131,7 +131,7 @@ class Badge_Palette {
 	 * swatches and the live canvas resolve without global styles.
 	 *
 	 * Adaptive slugs use light-dark(); other theme solids use their concrete
-	 * theme.json value (oklch / hex).
+	 * theme.json value (rgb / hex).
 	 *
 	 * @return string CSS block, or '' when nothing to print.
 	 */
@@ -245,6 +245,11 @@ class Badge_Palette {
 			return $value;
 		}
 
+		// rgb()/rgba(): three channels and an optional alpha, numbers only.
+		if ( 1 === preg_match( '#^rgba?\(\s*[0-9.]+%?(?:\s*,\s*|\s+)[0-9.]+%?(?:\s*,\s*|\s+)[0-9.]+%?(?:\s*[,/]\s*[0-9.]+%?)?\s*\)$#i', $value ) ) {
+			return $value;
+		}
+
 		return '';
 	}
 
@@ -308,21 +313,9 @@ class Badge_Palette {
 			return null;
 		}
 
-		if ( 'transparent' === strtolower( $raw ) ) {
-			return 'transparent';
-		}
-
-		if ( 1 === preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $raw ) ) {
-			return strtolower( $raw );
-		}
-
-		$oklch_hex = self::oklch_to_hex( $raw );
-		if ( null !== $oklch_hex ) {
-			return $raw; // Prefer original oklch token for :root when valid.
-		}
-
-		if ( 1 === preg_match( '/^oklch\(/i', $raw ) ) {
-			return $raw;
+		$literal = self::sanitize_css_token( $raw );
+		if ( '' !== $literal ) {
+			return $literal;
 		}
 
 		if ( 1 === preg_match( '/^var\(\s*--wp--preset--color--([a-z0-9_-]+)\s*\)$/i', $raw, $matches ) ) {
@@ -350,61 +343,5 @@ class Badge_Palette {
 		}
 
 		return null;
-	}
-
-	/**
-	 * Convert an oklch() solid to #rrggbb (validation helper).
-	 *
-	 * @param string $value Candidate CSS color.
-	 * @return string|null
-	 */
-	public static function oklch_to_hex( string $value ): ?string {
-		if ( 1 !== preg_match(
-			'/^oklch\(\s*([0-9.]+%?)\s+([0-9.]+)\s+(-?[0-9.]+)(?:deg)?(?:\s*\/\s*[0-9.]+%?)?\s*\)$/i',
-			trim( $value ),
-			$matches
-		) ) {
-			return null;
-		}
-
-		$lightness_token = $matches[1];
-		$lightness       = str_ends_with( $lightness_token, '%' )
-			? (float) $lightness_token / 100.0
-			: (float) $lightness_token;
-		if ( $lightness > 1.0 ) {
-			$lightness /= 100.0;
-		}
-
-		$chroma = (float) $matches[2];
-		$hue    = deg2rad( (float) $matches[3] );
-		$a      = $chroma * cos( $hue );
-		$b      = $chroma * sin( $hue );
-
-		$l_ = $lightness + 0.3963377774 * $a + 0.2158037573 * $b;
-		$m_ = $lightness - 0.1055613458 * $a - 0.0638541728 * $b;
-		$s_ = $lightness - 0.0894841775 * $a - 1.2914855480 * $b;
-
-		$l = $l_ * $l_ * $l_;
-		$m = $m_ * $m_ * $m_;
-		$s = $s_ * $s_ * $s_;
-
-		$r_lin = +4.0767416621 * $l - 3.3077115913 * $m + 0.2309699292 * $s;
-		$g_lin = -1.2684380046 * $l + 2.6097574011 * $m - 0.3413193965 * $s;
-		$b_lin = -0.0041960863 * $l - 0.7034186147 * $m + 1.7076147010 * $s;
-
-		$channel = static function ( float $c ): int {
-			$c = max( 0.0, min( 1.0, $c ) );
-			$c = $c <= 0.0031308
-				? 12.92 * $c
-				: 1.055 * ( $c ** ( 1.0 / 2.4 ) ) - 0.055;
-			return (int) round( max( 0.0, min( 1.0, $c ) ) * 255.0 );
-		};
-
-		return sprintf(
-			'#%02x%02x%02x',
-			$channel( $r_lin ),
-			$channel( $g_lin ),
-			$channel( $b_lin )
-		);
 	}
 }

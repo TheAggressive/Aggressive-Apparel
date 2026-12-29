@@ -366,6 +366,12 @@
 					"dark": "rgb(6 6 6)"
 				},
 				{
+					"slug": "product-media",
+					"name": "Product Media (Adaptive)",
+					"light": "rgb(202 202 202)",
+					"dark": "rgb(46 46 46)"
+				},
+				{
 					"slug": "foreground",
 					"name": "Foreground (Adaptive)",
 					"light": "rgb(0 0 0)",
@@ -649,11 +655,6 @@
 					"name": "Black",
 					"slug": "black",
 					"color": "rgb(0 0 0)"
-				},
-				{
-					"name": "Product Media",
-					"slug": "product-media",
-					"color": "rgb(247 247 247)"
 				},
 				{
 					"name": "Transparent",

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Aggressive_Apparel\Tests\Integration\WooCommerce;
 
 use Aggressive_Apparel\WooCommerce\Wishlist;
+use Aggressive_Apparel\WooCommerce\Feature_Settings;
 use Aggressive_Apparel\WooCommerce\Wishlist_Search_Visibility;
 use WP_UnitTestCase;
 
@@ -71,6 +72,18 @@ class Test_Wishlist_Search_Visibility extends WP_UnitTestCase {
 
 		delete_option( Wishlist::PAGE_ID_OPTION );
 		$this->assertSame( array(), $this->visibility->core_robots( array() ) );
+	}
+
+	/**
+	 * The page stays published when the feature is off, and stays hidden.
+	 */
+	public function test_page_is_noindex_with_the_feature_off(): void {
+		$this->assertFalse( Feature_Settings::is_enabled( 'wishlist' ) );
+		$this->go_to( (string) get_permalink( $this->wishlist_id ) );
+
+		$this->assertTrue( apply_filters( 'wp_robots', array( 'index' => true ) )['noindex'] ?? false );
+		// phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- Rank Math's hook.
+		$this->assertSame( 'noindex', apply_filters( 'rank_math/frontend/robots', array( 'index' => 'index' ) )['index'] );
 	}
 
 	/**

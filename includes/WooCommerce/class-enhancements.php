@@ -87,6 +87,7 @@ class Enhancements {
 		Back_In_Stock_Links::class,
 		Back_In_Stock_Privacy::class,
 		Printful_Sync_Guard::class,
+		Wishlist_Search_Visibility::class,
 	);
 
 	/**
@@ -168,6 +169,10 @@ class Enhancements {
 		// Protects product edits from Printful syncs, which has nothing to do
 		// with any one feature: off, its records would drift from the products.
 		$this->container->get( Printful_Sync_Guard::class )->init();
+
+		// The wishlist page outlives its feature, and is as empty to a search
+		// engine with the feature off.
+		$this->container->get( Wishlist_Search_Visibility::class )->init();
 
 		// Seed system badges once the taxonomy exists.
 		if ( Feature_Settings::is_enabled( 'product_badges' ) ) {

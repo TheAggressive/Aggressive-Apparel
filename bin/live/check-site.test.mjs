@@ -66,7 +66,7 @@ const healthy = {
 	'/shop/': { body: page( { canonical: 'shop/' } ) },
 	'/product/tee/': { body: page( { canonical: 'product/tee/' } ) },
 	'/shop/tees/': { body: page( { canonical: 'shop/tees/' } ) },
-	'/wp-json/wc/store/v1/products?per_page=100': { body: products },
+	'/wp-json/wc/store/v1/products?per_page=100&page=1': { body: products },
 	'/sitemap_index.xml': { body: SITEMAPS },
 	'/s.xml': {
 		body: `<urlset>${ entry( 'shop/' ) }${ entry( 'product/tee/', image ) }</urlset>`,
@@ -194,6 +194,98 @@ test( 'a product without a sitemap image fails, a stray entry warns', async () =
 	] );
 	assert.deepEqual( result.warnings, [
 		'The sitemap lists /cart/, which is noindex',
+	] );
+} );
+
+test( 'a product missing from the sitemap fails', async () => {
+	const result = await checkSite(
+		BASE,
+		store( {
+			...healthy,
+			'/s.xml': { body: `<urlset>${ entry( 'shop/' ) }</urlset>` },
+		} )
+	);
+	assert.deepEqual( result.failures, [
+		'1 of 1 products are not in the sitemap',
+	] );
+} );
+
+test( 'a noindex product belongs outside the sitemap', async () => {
+	const result = await checkSite(
+		BASE,
+		store( {
+			...healthy,
+			'/product/tee/': {
+				body: page( {
+					canonical: 'product/tee/',
+					head: '<meta name="robots" content="noindex, follow">',
+				} ),
+			},
+			'/s.xml': { body: `<urlset>${ entry( 'shop/' ) }</urlset>` },
+		} )
+	);
+	assert.deepEqual( result.failures, [] );
+} );
+
+test( 'every page of the catalog is read', async () => {
+	const many = Array.from( { length: 101 }, ( _, i ) => ( {
+		permalink: `${ BASE }product/p${ i }/`,
+	} ) );
+	const routes = {
+		...healthy,
+		'/wp-json/wc/store/v1/products?per_page=100&page=1': {
+			body: JSON.stringify( many.slice( 0, 100 ) ),
+		},
+		'/wp-json/wc/store/v1/products?per_page=100&page=2': {
+			body: JSON.stringify( many.slice( 100 ) ),
+		},
+		'/s.xml': {
+			body: `<urlset>${ many
+				.map( ( _, i ) => entry( `product/p${ i }/`, image ) )
+				.join( '' ) }</urlset>`,
+		},
+	};
+	for ( const i of [ 0, 1, 2 ] ) {
+		routes[ `/product/p${ i }/` ] = {
+			body: page( { canonical: `product/p${ i }/` } ),
+		};
+	}
+	assert.deepEqual( await checkSite( BASE, store( routes ) ), {
+		failures: [],
+		warnings: [],
+	} );
+
+	const short = await checkSite(
+		BASE,
+		store( {
+			...routes,
+			'/wp-json/wc/store/v1/products?per_page=100&page=2': {
+				status: 404,
+			},
+		} )
+	);
+	assert.equal(
+		short.failures[ 0 ],
+		'Page 2 of the Store API products returned 404'
+	);
+} );
+
+test( 'an address WordPress escaped is followed whole', async () => {
+	const result = await checkSite(
+		BASE,
+		store( {
+			...healthy,
+			'/product/tee/': {
+				body: page( {
+					canonical: 'product/tee/',
+					main: '<a href="/shop/?a=1&#038;b=2">Filtered</a>',
+				} ),
+			},
+			'/shop/?a=1&b=2': { status: 404 },
+		} )
+	);
+	assert.deepEqual( result.failures, [
+		'/product/tee/ links to /shop/?a=1&b=2, which returned 404',
 	] );
 } );
 

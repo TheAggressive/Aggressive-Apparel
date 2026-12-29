@@ -153,7 +153,7 @@ final class Product_Filter_Data {
 
 		usort(
 			$sizes,
-			static fn( array $a, array $b ): int => Size_Option_Sorter::size_rank( $a['name'] ) <=> Size_Option_Sorter::size_rank( $b['name'] )
+			static fn( array $a, array $b ): int => Size_Option_Sorter::compare( $a['name'], $b['name'] )
 		);
 
 		return $sizes;

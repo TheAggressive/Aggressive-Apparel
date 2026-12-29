@@ -2,8 +2,8 @@
 /**
  * Size Option Sorter Class
  *
- * Sorts WooCommerce variation size options in logical apparel order
- * (XS → S → M → L → XL → 2XL …) instead of alphabetical/database order.
+ * Lists sizes in apparel order (XXS → XS → S → M → L → XL → XXL → 3XL …)
+ * instead of alphabetical or database order.
  *
  * @package Aggressive_Apparel
  * @since 1.45.0
@@ -21,9 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Size Option Sorter Class
  *
- * Hooks into WooCommerce block rendering to reorder size attribute pills
- * and provides static utilities for size ranking used by other components
- * (e.g. Sticky_Add_To_Cart).
+ * Orders the size terms WooCommerce reads for a product (the variation chips
+ * and the "Additional information" table), and provides the comparison the
+ * theme's own size lists use (shop filter, sticky bar).
  *
  * @since 1.45.0
  */
@@ -79,8 +79,63 @@ class Size_Option_Sorter {
 	 * @return void
 	 */
 	public function init(): void {
+		// Source order, so keyboard and screen reader order match what is seen.
+		add_filter( 'woocommerce_get_product_terms', array( $this, 'sort_product_size_terms' ), 10, 4 );
+		add_filter( 'woocommerce_attribute', array( $this, 'sort_custom_size_values' ), 10, 3 );
+		// Custom (non-taxonomy) sizes reach the chips unsorted.
 		// Priority 20: after Color_Block_Swatch_Manager (priority 10).
 		add_filter( 'render_block_' . Block_Pill_Helper::BLOCK_NAME, array( $this, 'sort_size_options_in_block' ), 20, 2 );
+	}
+
+	/**
+	 * Sort a product's size terms.
+	 *
+	 * Only lists of terms, names or slugs: a list of IDs says nothing about size.
+	 *
+	 * @param mixed                $terms      Terms, as requested by `fields`.
+	 * @param int                  $product_id Product ID.
+	 * @param string               $taxonomy   Attribute taxonomy.
+	 * @param array<string, mixed> $args       Term query arguments.
+	 * @return mixed
+	 */
+	public function sort_product_size_terms( $terms, $product_id, $taxonomy, $args = array() ) {
+		$fields = $args['fields'] ?? 'all';
+		if ( ! is_array( $terms ) || ! self::is_size_attribute( (string) $taxonomy ) || ! in_array( $fields, array( 'all', 'names', 'slugs' ), true ) ) {
+			return $terms;
+		}
+
+		usort(
+			$terms,
+			static fn( $a, $b ): int => self::compare(
+				$a instanceof \WP_Term ? $a->name : (string) $a,
+				$b instanceof \WP_Term ? $b->name : (string) $b
+			)
+		);
+
+		return $terms;
+	}
+
+	/**
+	 * Sort a custom "Size" attribute in the "Additional information" table,
+	 * whose values never pass through the term query above.
+	 *
+	 * @param mixed $html      Formatted values.
+	 * @param mixed $attribute Product attribute.
+	 * @param mixed $values    Values, possibly linked.
+	 * @return mixed
+	 */
+	public function sort_custom_size_values( $html, $attribute, $values ) {
+		if ( ! $attribute instanceof \WC_Product_Attribute || $attribute->is_taxonomy() || ! is_array( $values )
+			|| ! self::is_size_attribute( strtolower( $attribute->get_name() ) ) ) {
+			return $html;
+		}
+
+		usort(
+			$values,
+			static fn( $a, $b ): int => self::compare( wp_strip_all_tags( (string) $a ), wp_strip_all_tags( (string) $b ) )
+		);
+
+		return wpautop( wptexturize( implode( ', ', $values ) ) );
 	}
 
 	/**
@@ -211,14 +266,26 @@ class Size_Option_Sorter {
 	}
 
 	/**
+	 * Compare two size labels, smallest first. Labels with no known rank compare
+	 * equal, so a stable sort keeps them in the order they were given.
+	 *
+	 * @param string $a Size label.
+	 * @param string $b Size label.
+	 */
+	public static function compare( string $a, string $b ): int {
+		return self::size_rank( $a ) <=> self::size_rank( $b );
+	}
+
+	/**
 	 * Calculate a numeric rank for a size label.
 	 *
-	 * Mirrors the JavaScript sizeRank() in quick-view.js.
+	 * Mirrors sizeRank() in quick-view/product-data.ts; size-order.json there
+	 * holds the order both are tested against.
 	 *
 	 * Ranking order:
-	 * - Multiplied smalls: 3XS (-3), 2XS (-2)
+	 * - Multiplied smalls: 3XS or XXXS (-3), 2XS or XXS (-2)
 	 * - Base sizes: XS (1), S (2), M (3), L (4), XL (5)
-	 * - Multiplied larges: 2XL (7), 3XL (8), … 7XL (12)
+	 * - Multiplied larges: 2XL or XXL (7), 3XL or XXXL (8), … 7XL (12)
 	 * - Numeric sizes: 100 + value
 	 * - Unknown: PHP_FLOAT_MAX
 	 *
@@ -227,6 +294,11 @@ class Size_Option_Sorter {
 	 */
 	public static function size_rank( string $size ): float {
 		$s = strtoupper( trim( $size ) );
+
+		// XXS, XXL, XXXL … are 2XS, 2XL, 3XL spelled out.
+		if ( preg_match( '/^(X{2,})([SL])$/', $s, $matches ) ) {
+			$s = strlen( $matches[1] ) . 'X' . $matches[2];
+		}
 
 		// Multiplied small: 2XS, 3XS, etc. — smaller means lower rank.
 		if ( preg_match( '/^(\d+)XS$/', $s, $matches ) ) {

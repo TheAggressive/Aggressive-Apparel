@@ -151,7 +151,11 @@ class Test_Audience_Landing_Pages extends WP_UnitTestCase {
 		$this->assertSame( "Men's Tees", $this->pages->archive_title( 'Tees' ) );
 		$this->assertSame( "Men's Tees", $this->pages->document_title( array( 'title' => 'Tees' ) )['title'] );
 		$this->assertSame( "Men's Graphic Tees | Site", $this->pages->seo_title( 'Graphic Tees | Site' ) );
-		$this->assertSame( 'Shop tees.', $this->pages->seo_description( 'Shop tees.' ) );
+		$this->assertSame( "Men's Tees: Shop tees.", $this->pages->seo_description( 'Shop tees.' ) );
+		$long = $this->pages->seo_description( str_repeat( 'Heavyweight cotton, ', 20 ) );
+		$this->assertLessThanOrEqual( 160, mb_strlen( $long ) );
+		$this->assertStringStartsWith( "Men's Tees: Heavyweight cotton", $long );
+		$this->assertMatchesRegularExpression( '/(Heavyweight|cotton)…$/u', $long, 'Cut between words.' );
 		$this->assertSame( "Men's Tees", $this->pages->seo_description( '' ) );
 		$this->assertSame( $url, $this->pages->canonical( (string) get_term_link( $tees ) ) );
 		$this->assertSame( 'index', $this->pages->robots( array( 'index' => 'index' ) )['index'] );

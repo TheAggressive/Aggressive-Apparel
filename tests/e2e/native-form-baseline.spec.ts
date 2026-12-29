@@ -91,6 +91,8 @@ async function injectForms( page: Page ) {
 		) as HTMLInputElement;
 		const restingBar = css( 'aa-e2e-text', 'border-left-color' );
 		text.focus();
+		// The bar transitions in; read where it ends up, not the first frame.
+		text.getAnimations().forEach( ( animation ) => animation.finish() );
 		const focusedBar = css( 'aa-e2e-text', 'border-left-color' );
 
 		return {

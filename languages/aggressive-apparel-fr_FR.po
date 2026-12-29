@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Aggressive Apparel 1.164.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aggressive-"
 "apparel\n"
-"POT-Creation-Date: 2026-12-28T07:49:19+00:00\n"
+"POT-Creation-Date: 2026-12-29T05:28:38+00:00\n"
 "PO-Revision-Date: 2026-07-18T08:28:48+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -2725,7 +2725,7 @@ msgstr ""
 #: includes/WooCommerce/class-feature-catalog.php:145
 #: includes/WooCommerce/class-mobile-bottom-nav.php:178
 #: includes/WooCommerce/class-mobile-bottom-nav.php:180
-#: includes/WooCommerce/class-wishlist.php:197
+#: includes/WooCommerce/class-wishlist.php:196
 #, aa-mt
 msgid "Wishlist"
 msgstr "Wishlist"
@@ -5407,7 +5407,7 @@ msgstr "Onglet sélectionné"
 #. translators: 1: Quick View label, 2: product name.
 #. translators: 1: Wishlist action label, 2: product name.
 #: includes/WooCommerce/class-quick-view-card-actions.php:75
-#: includes/WooCommerce/class-wishlist.php:468
+#: includes/WooCommerce/class-wishlist.php:467
 #, php-format, aa-mt
 msgid "%1$s: %2$s"
 msgstr "%1$s : %2$s"
@@ -5842,46 +5842,46 @@ msgid "Measurements in inches"
 msgstr "Dimensions en pouces"
 
 #. translators: %s: human-readable time difference, e.g. "5 minutes".
-#: includes/WooCommerce/class-social-proof-purchase.php:178
+#: includes/WooCommerce/class-social-proof-purchase.php:205
 #, php-format, aa-mt
 msgid "%s ago"
 msgstr "Il y a %s"
 
 #. translators: %s: product title.
-#: includes/WooCommerce/class-social-proof-purchase.php:244
+#: includes/WooCommerce/class-social-proof-purchase.php:262
 #, php-format, aa-mt
 msgid "Selling well — %s"
 msgstr "Se vend bien — %s"
 
-#: includes/WooCommerce/class-social-proof-purchase.php:350
+#: includes/WooCommerce/class-social-proof-purchase.php:368
 #, aa-mt
 msgid "Someone"
 msgstr "Quelqu'un"
 
 #. translators: 1: subject, 2: location, 3: product.
-#: includes/WooCommerce/class-social-proof-purchase.php:360
+#: includes/WooCommerce/class-social-proof-purchase.php:378
 #, php-format, aa-mt
 msgid "%1$s in %2$s purchased %3$s"
 msgstr "%1$s, situé à %2$s, a acheté %3$s"
 
 #. translators: 1: subject, 2: location, 3: product.
-#: includes/WooCommerce/class-social-proof-purchase.php:363
+#: includes/WooCommerce/class-social-proof-purchase.php:381
 #, php-format, aa-mt
 msgid "%1$s from %2$s purchased %3$s"
 msgstr "%1$s a acheté %3$s auprès de %2$s"
 
 #. translators: 1: subject, 2: product.
-#: includes/WooCommerce/class-social-proof-purchase.php:367
+#: includes/WooCommerce/class-social-proof-purchase.php:385
 #, php-format, aa-mt
 msgid "%1$s purchased %2$s"
 msgstr "%1$s a acheté %2$s"
 
-#: includes/WooCommerce/class-social-proof-purchase.php:446
+#: includes/WooCommerce/class-social-proof-purchase.php:464
 #, aa-mt
 msgid "preview"
 msgstr "aperçu"
 
-#: includes/WooCommerce/class-social-proof-purchase.php:453
+#: includes/WooCommerce/class-social-proof-purchase.php:471
 #, aa-mt
 msgid "just now"
 msgstr "il y a un instant"
@@ -6396,7 +6396,7 @@ msgstr ""
 "WooCommerce. Les blocs de boutons individuels Wishlist peuvent remplacer ces "
 "icônes."
 
-#: includes/WooCommerce/class-wishlist.php:304
+#: includes/WooCommerce/class-wishlist.php:303
 #: src/blocks-interactivity/wishlist-item-actions/render.php:33
 #, aa-mt
 msgid "Remove from wishlist"
@@ -6404,20 +6404,20 @@ msgstr "Retirer de la liste de souhaits"
 
 #. translators: %s: Product name.
 #. Auto-translated (aa-mt) via deepl — review before release.
-#: includes/WooCommerce/class-wishlist.php:306
+#: includes/WooCommerce/class-wishlist.php:305
 #, php-format, aa-mt
 msgid "Remove %s from wishlist"
 msgstr "Supprimer %s de la liste de souhaits"
 
 #. Auto-translated (aa-mt) via deepl — review before release.
-#: includes/WooCommerce/class-wishlist.php:307
+#: includes/WooCommerce/class-wishlist.php:306
 #, aa-mt
 msgid "Your wishlist could not be updated. Please try again."
 msgstr ""
 "Votre liste de souhaits n'a pas pu être mise à jour. Veuillez réessayer."
 
 #. Auto-translated (aa-mt) via deepl — review before release.
-#: includes/WooCommerce/class-wishlist.php:311
+#: includes/WooCommerce/class-wishlist.php:310
 #, aa-mt
 msgid "Saved on this device"
 msgstr "Enregistré sur cet appareil"

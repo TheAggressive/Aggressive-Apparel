@@ -142,13 +142,13 @@
 /* core/group — Frosted Glass */
 .is-style-frosted {
 	background-color: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-surface-elevated) 75%,
 		transparent
 	);
 	backdrop-filter: blur(16px) saturate(1.6);
 	border: 1px solid
-		color-mix(in oklch, var(--aa-color-border) 50%, transparent);
+		color-mix(in srgb, var(--aa-color-border) 50%, transparent);
 	border-radius: var(--aa-radius-card);
 }
 
@@ -393,12 +393,11 @@
 .wp-block-group.is-style-frosted-dark {
 	backdrop-filter: blur(16px) saturate(180%);
 	background-color: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-black) 65%,
 		transparent
 	);
-	border: 1px solid
-		color-mix(in oklch, var(--aa-color-white) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--aa-color-white) 12%, transparent);
 	border-radius: var(--aa-radius-card);
 	color: var(--aa-color-white);
 }

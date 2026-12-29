@@ -21,17 +21,17 @@
 #reviews {
 	--aa-review-spine: 4px;
 	--aa-review-card-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 5%,
 		var(--aa-color-surface)
 	);
 	--aa-review-card-bg-hover: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 8%,
 		var(--aa-color-surface)
 	);
 	--aa-review-reply-bg: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 3%,
 		var(--aa-color-surface)
 	);
@@ -191,7 +191,7 @@
 		/* Muted, but held to 4.5:1 on the darker reply card too. */
 		& .woocommerce-review__published-date {
 			color: color-mix(
-				in oklch,
+				in srgb,
 				var(--aa-color-foreground-muted) 90%,
 				var(--aa-color-foreground)
 			);

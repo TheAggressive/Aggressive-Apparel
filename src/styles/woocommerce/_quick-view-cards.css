@@ -43,7 +43,7 @@
 	padding: 0.5rem;
 	background: linear-gradient(
 		to top,
-		color-mix(in oklch, var(--aa-color-surface) 88%, transparent),
+		color-mix(in srgb, var(--aa-color-surface) 88%, transparent),
 		transparent
 	);
 }
@@ -425,11 +425,7 @@
 	width: 3.5rem;
 	height: 3.5rem;
 	border-radius: 50%;
-	background: color-mix(
-		in oklch,
-		var(--quick-view-stock-in) 12%,
-		transparent
-	);
+	background: color-mix(in srgb, var(--quick-view-stock-in) 12%, transparent);
 	color: var(--quick-view-stock-in);
 	font-size: 1.5rem;
 	font-weight: 700;
@@ -449,7 +445,7 @@
 	width: 100%;
 	padding: 0.875rem;
 	border-radius: var(--aa-radius-card);
-	background: color-mix(in oklch, currentcolor 4%, transparent);
+	background: color-mix(in srgb, currentcolor 4%, transparent);
 }
 
 .aggressive-apparel-quick-view-success__image {

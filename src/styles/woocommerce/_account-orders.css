@@ -259,10 +259,10 @@
 	gap: 0.5em;
 	padding: 0.5em 0.85em;
 	border: 1px solid
-		color-mix(in oklch, var(--aa-status-color) 40%, transparent);
+		color-mix(in srgb, var(--aa-status-color) 40%, transparent);
 	border-radius: var(--aa-radius-full);
 	background-color: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-status-color) 14%,
 		transparent
 	);
@@ -363,7 +363,7 @@
 .aa-order-progress__step.is-current::before {
 	border-color: var(--aa-color-accent);
 	box-shadow: 0 0 0 4px
-		color-mix(in oklch, var(--aa-color-accent) 22%, transparent);
+		color-mix(in srgb, var(--aa-color-accent) 22%, transparent);
 }
 
 .aa-order-progress__label {
@@ -389,11 +389,11 @@
 	0%,
 	100% {
 		box-shadow: 0 0 0 4px
-			color-mix(in oklch, var(--aa-color-accent) 22%, transparent);
+			color-mix(in srgb, var(--aa-color-accent) 22%, transparent);
 	}
 
 	50% {
 		box-shadow: 0 0 0 7px
-			color-mix(in oklch, var(--aa-color-accent) 8%, transparent);
+			color-mix(in srgb, var(--aa-color-accent) 8%, transparent);
 	}
 }

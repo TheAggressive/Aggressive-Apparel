@@ -21,7 +21,7 @@
 	 * sits on (the token contract keeps --aa-color-foreground-muted AA too); it
 	 * clears 4.5:1 on page and card in either scheme. */
 	--aa-account-muted: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 65%,
 		transparent
 	);
@@ -178,7 +178,7 @@ a.aa-account-card:focus-visible {
 .woocommerce-account .woocommerce-MyAccount-navigation a:focus-visible {
 	border-color: var(--aa-color-border-strong);
 	background-color: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 5%,
 		transparent
 	);

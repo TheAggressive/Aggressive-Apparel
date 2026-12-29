@@ -13,6 +13,7 @@ import {
 	hasStoredColorScheme,
 	resolveColorScheme,
 } from '../utils/color-scheme-storage';
+import { toOpaqueRgb } from '../utils/computed-color';
 
 const WCPAY_CACHE_PREFIX = 'wcpay_appearance_';
 const CHECKOUT_SCOPE = '.wc-block-checkout, .wc-block-cart';
@@ -61,57 +62,6 @@ interface SampledFieldStyles {
  */
 function getCurrentColorScheme(): 'light' | 'dark' {
 	return resolveColorScheme().scheme;
-}
-
-/**
- * Parse rgb/rgba into components.
- */
-function parseRgb( color: string ): {
-	r: number;
-	g: number;
-	b: number;
-	a: number;
-} | null {
-	const match = color.match(
-		/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+))?\s*\)/
-	);
-
-	if ( ! match ) {
-		return null;
-	}
-
-	return {
-		r: parseFloat( match[ 1 ] ),
-		g: parseFloat( match[ 2 ] ),
-		b: parseFloat( match[ 3 ] ),
-		a: match[ 4 ] !== undefined ? parseFloat( match[ 4 ] ) : 1,
-	};
-}
-
-/**
- * Composite a foreground color over a background and return opaque rgb().
- *
- * Stripe's Appearance API rejects rgba backgrounds — checkout fields use
- * color-mix/alpha fills, so we flatten them onto the page surface.
- */
-function toOpaqueRgb( color: string, background: string ): string {
-	const fg = parseRgb( color );
-	const bg = parseRgb( background );
-
-	if ( ! fg ) {
-		return color;
-	}
-
-	if ( ! bg || fg.a >= 1 ) {
-		return `rgb(${ Math.round( fg.r ) }, ${ Math.round( fg.g ) }, ${ Math.round( fg.b ) })`;
-	}
-
-	const alpha = fg.a;
-	const r = Math.round( fg.r * alpha + bg.r * ( 1 - alpha ) );
-	const g = Math.round( fg.g * alpha + bg.g * ( 1 - alpha ) );
-	const b = Math.round( fg.b * alpha + bg.b * ( 1 - alpha ) );
-
-	return `rgb(${ r }, ${ g }, ${ b })`;
 }
 
 /**

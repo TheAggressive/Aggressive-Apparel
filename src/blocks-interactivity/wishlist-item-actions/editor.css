@@ -12,7 +12,7 @@
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 	text-align: center;
-	background: color-mix(in oklch, currentcolor 12%, transparent);
+	background: color-mix(in srgb, currentcolor 12%, transparent);
 	border-radius: var(--aa-radius-sm);
 }
 

@@ -227,7 +227,7 @@
 	.select2-container--default
 	.select2-selection--single
 	.select2-selection__placeholder {
-	color: color-mix(in oklch, var(--aa-color-foreground) 65%, transparent);
+	color: color-mix(in srgb, var(--aa-color-foreground) 65%, transparent);
 }
 
 .select2-dropdown {

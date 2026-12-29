@@ -11,7 +11,7 @@
 	gap: 0.75rem;
 	min-height: var(--aa-compact-action-height, 2.925rem);
 	padding: 0.65rem 1.15rem;
-	border: 2px solid color-mix(in oklch, currentcolor 12%, transparent);
+	border: 2px solid color-mix(in srgb, currentcolor 12%, transparent);
 	border-radius: var(--aa-radius-full, 999px);
 	background: none;
 	color: currentcolor;

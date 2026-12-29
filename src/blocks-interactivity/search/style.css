@@ -54,7 +54,7 @@
 	 * the fully-closed (display:none) state. */
 	pointer-events: none;
 	background-color: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-surface) 0%,
 		transparent
 	);
@@ -68,7 +68,7 @@
 		opacity: 1;
 		pointer-events: auto;
 		background-color: color-mix(
-			in oklch,
+			in srgb,
 			var(--aa-color-surface) 65%,
 			transparent
 		);
@@ -157,7 +157,7 @@
 		outline: 2px solid transparent;
 		border-color: var(--aa-color-accent);
 		box-shadow: 0 0 0 3px
-			color-mix(in oklch, var(--aa-color-accent) 18%, transparent);
+			color-mix(in srgb, var(--aa-color-accent) 18%, transparent);
 	}
 }
 
@@ -260,7 +260,7 @@
 		color: var(--wp--custom--button--choice--selected-text);
 		box-shadow: inset 0 0 0 2px
 			color-mix(
-				in oklch,
+				in srgb,
 				var(--wp--custom--button--choice--border) 60%,
 				transparent
 			);
@@ -441,7 +441,7 @@
 	&:focus-visible {
 		color: var(--aa-color-foreground);
 		background-color: color-mix(
-			in oklch,
+			in srgb,
 			var(--aa-color-foreground) 6%,
 			transparent
 		);
@@ -451,7 +451,7 @@
 	 * users can track position distinctly from mouse hover. */
 	&.is-focused {
 		background-color: color-mix(
-			in oklch,
+			in srgb,
 			var(--aa-color-foreground) 9%,
 			transparent
 		);
@@ -476,7 +476,7 @@
 	object-fit: cover;
 	border-radius: var(--aa-radius-md);
 	background-color: color-mix(
-		in oklch,
+		in srgb,
 		var(--aa-color-foreground) 8%,
 		transparent
 	);
@@ -635,7 +635,7 @@
 		min-width: 1.25rem;
 		padding: 0.05rem 0.3rem;
 		background-color: color-mix(
-			in oklch,
+			in srgb,
 			var(--aa-color-foreground) 10%,
 			transparent
 		);

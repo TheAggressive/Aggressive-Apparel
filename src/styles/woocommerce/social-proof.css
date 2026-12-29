@@ -118,7 +118,7 @@
 	padding: 0.25rem;
 	border-radius: 0.375rem;
 	background-color: var(--aa-color-hover-subtle);
-	background-color: color-mix(in oklch, currentcolor 7%, transparent);
+	background-color: color-mix(in srgb, currentcolor 7%, transparent);
 
 	&[hidden] {
 		display: none;
@@ -173,7 +173,7 @@
 	border-radius: 999px;
 	background-color: var(--aa-color-surface);
 	box-shadow:
-		0 0 0 1px color-mix(in oklch, currentcolor 14%, transparent),
+		0 0 0 1px color-mix(in srgb, currentcolor 14%, transparent),
 		0 2px 4px var(--aa-color-border-default);
 
 	&[hidden] {
@@ -201,7 +201,7 @@
 .aggressive-apparel-social-proof__time {
 	margin: 0.15rem 0 0;
 	font-size: 0.75rem;
-	color: color-mix(in oklch, currentcolor 70%, transparent);
+	color: color-mix(in srgb, currentcolor 70%, transparent);
 
 	&[hidden] {
 		display: none;
@@ -210,7 +210,7 @@
 
 /* Demo (admin-only preview) — clearly distinct from real notifications. */
 .aggressive-apparel-social-proof__toast.is-demo {
-	outline: 2px dashed color-mix(in oklch, currentcolor 40%, transparent);
+	outline: 2px dashed color-mix(in srgb, currentcolor 40%, transparent);
 	outline-offset: -2px;
 }
 

@@ -11,7 +11,7 @@
  * =================================================================== */
 
 .aa-product-info {
-	--aa-pi-border: color-mix(in oklch, currentcolor 15%, transparent);
+	--aa-pi-border: color-mix(in srgb, currentcolor 15%, transparent);
 	--aa-pi-radius: 0.5rem;
 	--aa-pi-gap: 1.5rem;
 	--aa-pi-heading-size: 1rem;

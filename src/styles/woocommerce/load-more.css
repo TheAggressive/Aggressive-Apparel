@@ -97,7 +97,7 @@
 	width: 1.125rem;
 	height: 1.125rem;
 	border: 2px solid
-		color-mix(in oklch, var(--aa-color-surface) 35%, transparent);
+		color-mix(in srgb, var(--aa-color-surface) 35%, transparent);
 	border-top-color: var(--aa-color-surface);
 	border-radius: 50%;
 	animation: aa-spin 0.6s linear infinite;
@@ -198,7 +198,7 @@
 	width: 1.25rem;
 	height: 1.25rem;
 	border: 2px solid
-		color-mix(in oklch, var(--aa-color-foreground) 20%, transparent);
+		color-mix(in srgb, var(--aa-color-foreground) 20%, transparent);
 	border-top-color: var(--aa-color-accent);
 	border-radius: 50%;
 	animation: aa-spin 0.6s linear infinite;

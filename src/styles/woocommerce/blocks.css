@@ -412,7 +412,7 @@ body
 		   tries to squeeze the pill below its intrinsic width. */
 		min-width: max-content;
 		height: 2.75rem;
-		border: 2px solid color-mix(in oklch, currentcolor 20%, transparent);
+		border: 2px solid color-mix(in srgb, currentcolor 20%, transparent);
 		border-radius: var(--aa-radius-full);
 		overflow: hidden;
 		background-color: var(--aa-color-surface);
@@ -447,7 +447,7 @@ body
 		&:focus,
 		&:focus-visible {
 			outline: 2px solid transparent;
-			background-color: color-mix(in oklch, currentcolor 5%, transparent);
+			background-color: color-mix(in srgb, currentcolor 5%, transparent);
 			box-shadow: inset 0 0 0 2px var(--aa-color-accent);
 		}
 	}
@@ -473,7 +473,7 @@ body
 		   sticky bar, and quick view. */
 		&:hover,
 		&:focus-visible {
-			background-color: color-mix(in oklch, currentcolor 8%, transparent);
+			background-color: color-mix(in srgb, currentcolor 8%, transparent);
 		}
 
 		&:active {

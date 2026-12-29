@@ -13,6 +13,11 @@ For the full design system (colour ramps, primitives, pattern rules) see
 
 ## Color Palette
 
+Theme colors are written as `rgb()` and blends as `color-mix(in srgb, …)`: the
+WordPress color picker and payment widgets cannot read `oklch()`. A browser
+reports a blend as `color(srgb …)`, so code that hands one to a widget converts
+it with `src/utils/computed-color.ts`.
+
 The editor swatch **name matches the slug** (so `var(--aa-color-foreground)` ↔
 "Foreground"), and adaptive (light/dark) colors carry an **"(Adaptive)"** suffix
 so it's clear they shift with the color scheme.

@@ -519,19 +519,19 @@
 				"danger": {
 					"background": "var(--wp--preset--color--error)",
 					"text": "var(--wp--preset--color--white)",
-					"hoverBackground": "color-mix(in oklch, var(--wp--preset--color--error) 85%, black)",
+					"hoverBackground": "color-mix(in srgb, var(--wp--preset--color--error) 85%, black)",
 					"hoverText": "var(--wp--preset--color--white)"
 				},
 				"success": {
 					"background": "var(--wp--preset--color--success)",
 					"text": "var(--wp--preset--color--white)",
-					"hoverBackground": "color-mix(in oklch, var(--wp--preset--color--success) 85%, black)",
+					"hoverBackground": "color-mix(in srgb, var(--wp--preset--color--success) 85%, black)",
 					"hoverText": "var(--wp--preset--color--white)"
 				},
 				"ghost": {
 					"background": "transparent",
 					"text": "var(--wp--preset--color--foreground)",
-					"hoverBackground": "color-mix(in oklch, var(--wp--preset--color--foreground) 8%, transparent)",
+					"hoverBackground": "color-mix(in srgb, var(--wp--preset--color--foreground) 8%, transparent)",
 					"hoverText": "var(--wp--preset--color--foreground)"
 				},
 				"disabledOpacity": "0.5"
@@ -567,8 +567,8 @@
 				"card": "0.75rem"
 			},
 			"shadow": {
-				"color": "color-mix(in oklch, var(--wp--preset--color--foreground) 15%, transparent)",
-				"colorStrong": "color-mix(in oklch, var(--wp--preset--color--foreground) 30%, transparent)"
+				"color": "color-mix(in srgb, var(--wp--preset--color--foreground) 15%, transparent)",
+				"colorStrong": "color-mix(in srgb, var(--wp--preset--color--foreground) 30%, transparent)"
 			},
 			"fontFamily": {
 				"mono": "'Courier New', courier, monospace"
@@ -735,7 +735,7 @@
 				{
 					"name": "Brand Wash",
 					"slug": "brand-wash",
-					"gradient": "linear-gradient(180deg, color-mix(in oklch, var(--wp--preset--color--accent) 18%, transparent) 0%, transparent 100%)"
+					"gradient": "linear-gradient(180deg, color-mix(in srgb, var(--wp--preset--color--accent) 18%, transparent) 0%, transparent 100%)"
 				},
 				{
 					"name": "Brand Edge",
@@ -765,7 +765,7 @@
 				{
 					"name": "Surface Vignette",
 					"slug": "surface-vignette",
-					"gradient": "radial-gradient(ellipse at center, transparent 40%, color-mix(in oklch, var(--wp--preset--color--foreground) 12%, transparent) 100%)"
+					"gradient": "radial-gradient(ellipse at center, transparent 40%, color-mix(in srgb, var(--wp--preset--color--foreground) 12%, transparent) 100%)"
 				},
 				{
 					"name": "Smoke",
@@ -1092,7 +1092,7 @@
 				{
 					"name": "Brand Glow",
 					"slug": "brand-glow",
-					"shadow": "0 0 0 1px color-mix(in oklch, var(--wp--preset--color--accent) 30%, transparent), 0 4px 24px color-mix(in oklch, var(--wp--preset--color--accent) 25%, transparent)"
+					"shadow": "0 0 0 1px color-mix(in srgb, var(--wp--preset--color--accent) 30%, transparent), 0 4px 24px color-mix(in srgb, var(--wp--preset--color--accent) 25%, transparent)"
 				}
 			]
 		},
@@ -1643,7 +1643,7 @@
 			},
 			"woocommerce/product-sale-badge": {
 				"color": {
-					"background": "color-mix(in oklch, var(--wp--preset--color--error) 12%, transparent)",
+					"background": "color-mix(in srgb, var(--wp--preset--color--error) 12%, transparent)",
 					"text": "var:preset|color|error"
 				},
 				"typography": {
@@ -1654,7 +1654,7 @@
 					"letterSpacing": "0.08em"
 				},
 				"border": {
-					"color": "color-mix(in oklch, var(--wp--preset--color--error) 30%, transparent)",
+					"color": "color-mix(in srgb, var(--wp--preset--color--error) 30%, transparent)",
 					"radius": "var(--wp--custom--radius--control)",
 					"width": "1px"
 				},

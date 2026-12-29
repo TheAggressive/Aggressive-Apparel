@@ -79,7 +79,7 @@
 			var(--aa-shadow-sm),
 			0 0 0 6px
 				color-mix(
-					in oklch,
+					in srgb,
 					var(--aa-lookbook-hotspot-bg, var(--aa-color-white)) 30%,
 					transparent
 				);
@@ -155,7 +155,7 @@
 .aggressive-apparel-lookbook__spinner {
 	width: 1.25rem;
 	height: 1.25rem;
-	border: 2px solid color-mix(in oklch, currentcolor 20%, transparent);
+	border: 2px solid color-mix(in srgb, currentcolor 20%, transparent);
 	border-top-color: currentcolor;
 	border-radius: 50%;
 	animation: aa-spin 0.6s linear infinite;

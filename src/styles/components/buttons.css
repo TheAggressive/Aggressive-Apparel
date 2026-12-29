@@ -355,7 +355,7 @@
 	   longer need per-context border patches for this. */
 	box-shadow: inset 0 0 0 2px
 		color-mix(
-			in oklch,
+			in srgb,
 			var(--wp--custom--button--choice--border) 35%,
 			transparent
 		);
@@ -497,13 +497,13 @@
  * control. */
 @media (hover: hover) {
 	:where(.aa-stepper-button):hover:not(:disabled, [aria-disabled="true"]) {
-		background: color-mix(in oklch, currentcolor 8%, transparent);
+		background: color-mix(in srgb, currentcolor 8%, transparent);
 	}
 }
 
 :where(.aa-stepper-button):focus-visible {
 	outline: 2px solid transparent;
-	background: color-mix(in oklch, currentcolor 8%, transparent);
+	background: color-mix(in srgb, currentcolor 8%, transparent);
 	box-shadow: inset 0 0 0 2px var(--aa-color-accent);
 }
 

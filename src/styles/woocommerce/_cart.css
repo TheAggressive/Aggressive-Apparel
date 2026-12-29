@@ -176,7 +176,7 @@
  * unlayered styles keep priority. */
 @layer aa-woocommerce {
 	.aa-cart-shipping-meta__track {
-		background-color: color-mix(in oklch, currentcolor 15%, transparent);
+		background-color: color-mix(in srgb, currentcolor 15%, transparent);
 	}
 
 	.aa-cart-shipping-meta__progress {

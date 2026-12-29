@@ -890,6 +890,17 @@ describe( 'product media surface', () => {
 	} );
 } );
 
+describe( 'product media follows the page scheme', () => {
+	it( 'never pins a photo box to one scheme, so the dark surface can show', async () => {
+		const css = await CompiledCss.load(
+			'src/styles/components/product-media.css'
+		);
+		expect( css.all().map( ( d ) => d.prop ) ).not.toContain(
+			'color-scheme'
+		);
+	} );
+} );
+
 describe( 'editorial category tiles grow to fit their name', () => {
 	it( 'start the name band below the square photo and let the tile grow', async () => {
 		const blocks = await CompiledCss.load(

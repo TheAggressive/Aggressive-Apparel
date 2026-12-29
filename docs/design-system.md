@@ -14,9 +14,10 @@ there); this table records each token's **role**.
 | Slug                   | Role                                                                                         |
 | ---------------------- | -------------------------------------------------------------------------------------------- |
 | `surface`              | Default page/section background. Light mode is a warm paper neutral, dark mode a soft black. |
-| `surface-elevated`     | Highest-contrast surface (white / black): cards, product media wells, overlays.              |
+| `surface-elevated`     | Highest-contrast surface (white / black): cards, overlays.                                   |
 | `surface-muted`        | Soft raised panel between `surface` and `surface-elevated` (account cards, empty states).    |
 | `surface-sunken`       | Recessed wells: image placeholders, input fills.                                             |
+| `product-media`        | Behind every product photo: mid grey in light mode, dark grey in dark.                       |
 | `foreground`           | Primary text.                                                                                |
 | `foreground-muted`     | Secondary text, captions, meta.                                                              |
 | `accent`               | Brand interactive text: links, hover, focus.                                                 |

@@ -22,33 +22,33 @@ The editor swatch **name matches the slug** (so `var(--aa-color-foreground)` ↔
 "Foreground"), and adaptive (light/dark) colors carry an **"(Adaptive)"** suffix
 so it's clear they shift with the color scheme.
 
-| Editor name                         | Slug (= CSS)           | Value                                                                                                 |
-| ----------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
-| Primary                             | `primary`              | Legacy alias to adaptive Accent                                                                       |
-| Red                                 | `red`                  | Legacy alias to adaptive Accent                                                                       |
-| White                               | `white`                | `#ffffff`                                                                                             |
-| Black                               | `black`                | `#000000`                                                                                             |
-| Transparent                         | `transparent`          | `transparent` (explicit "no fill")                                                                    |
-| Light Gray                          | `light-gray`           | `rgb(158 158 158)` (footer copy on the dark footer)                                           |
-| Bright Red                          | `bright-red`           | `rgb(231 0 11)` (absolute brand red)                                                      |
-| Surface (Adaptive)                  | `surface`              | Adaptive page/section background                                                                      |
-| Surface Elevated (Adaptive)         | `surface-elevated`     | Adaptive higher-contrast surface                                                                      |
-| Surface Muted (Adaptive)            | `surface-muted`        | Soft panel between elevated and surface                                                               |
-| Surface Sunken (Adaptive)           | `surface-sunken`       | Recessed wells / input fills                                                                          |
-| Product Media                       | `product-media`        | Studio surface behind every product photo, the same in both schemes (photos are transparent cut-outs) |
-| Foreground (Adaptive)               | `foreground`           | Adaptive primary text                                                                                 |
-| Foreground Muted (Adaptive)         | `foreground-muted`     | Adaptive secondary text                                                                               |
-| Accent (Adaptive)                   | `accent`               | Adaptive brand interactive color                                                                      |
-| Accent Fill (Adaptive)              | `accent-fill`          | Brand red used as a fill (buttons, badges)                                                            |
-| Accent on Foreground (Adaptive)     | `accent-on-foreground` | Inverse accent for foreground surfaces                                                                |
-| Accent on Raised Surface (Adaptive) | `accent-on-raised`     | Accent text on raised dark surfaces where `accent` fails AA                                           |
-| Border (Adaptive)                   | `border`               | Adaptive borders/dividers                                                                             |
-| Border Muted (Adaptive)             | `border-muted`         | Quieter hairlines than `border`                                                                       |
-| Success                             | `success`              | `rgb(21 128 61)` (status)                                                                   |
-| Warning                             | `warning`              | `rgb(194 65 11)` (status)                                                                    |
-| Error                               | `error`                | `rgb(220 38 38)` (status)                                                                    |
-| Info                                | `info`                 | `rgb(29 78 216)` (status)                                                                   |
-| Neutral                             | `neutral`              | `rgb(107 114 128)` (status)                                                                   |
+| Editor name                         | Slug (= CSS)           | Value                                                                |
+| ----------------------------------- | ---------------------- | -------------------------------------------------------------------- |
+| Primary                             | `primary`              | Legacy alias to adaptive Accent                                      |
+| Red                                 | `red`                  | Legacy alias to adaptive Accent                                      |
+| White                               | `white`                | `#ffffff`                                                            |
+| Black                               | `black`                | `#000000`                                                            |
+| Transparent                         | `transparent`          | `transparent` (explicit "no fill")                                   |
+| Light Gray                          | `light-gray`           | `rgb(158 158 158)` (footer copy on the dark footer)                  |
+| Bright Red                          | `bright-red`           | `rgb(231 0 11)` (absolute brand red)                                 |
+| Surface (Adaptive)                  | `surface`              | Adaptive page/section background                                     |
+| Surface Elevated (Adaptive)         | `surface-elevated`     | Adaptive higher-contrast surface                                     |
+| Surface Muted (Adaptive)            | `surface-muted`        | Soft panel between elevated and surface                              |
+| Surface Sunken (Adaptive)           | `surface-sunken`       | Recessed wells / input fills                                         |
+| Product Media (Adaptive)            | `product-media`        | Surface behind every product photo (photos are transparent cut-outs) |
+| Foreground (Adaptive)               | `foreground`           | Adaptive primary text                                                |
+| Foreground Muted (Adaptive)         | `foreground-muted`     | Adaptive secondary text                                              |
+| Accent (Adaptive)                   | `accent`               | Adaptive brand interactive color                                     |
+| Accent Fill (Adaptive)              | `accent-fill`          | Brand red used as a fill (buttons, badges)                           |
+| Accent on Foreground (Adaptive)     | `accent-on-foreground` | Inverse accent for foreground surfaces                               |
+| Accent on Raised Surface (Adaptive) | `accent-on-raised`     | Accent text on raised dark surfaces where `accent` fails AA          |
+| Border (Adaptive)                   | `border`               | Adaptive borders/dividers                                            |
+| Border Muted (Adaptive)             | `border-muted`         | Quieter hairlines than `border`                                      |
+| Success                             | `success`              | `rgb(21 128 61)` (status)                                            |
+| Warning                             | `warning`              | `rgb(194 65 11)` (status)                                            |
+| Error                               | `error`                | `rgb(220 38 38)` (status)                                            |
+| Info                                | `info`                 | `rgb(29 78 216)` (status)                                            |
+| Neutral                             | `neutral`              | `rgb(107 114 128)` (status)                                          |
 
 Adaptive colors are injected as `light-dark()` palette entries by
 `Core/Adaptive_Colors` from `settings.custom.adaptiveColors` (edit their `light`/

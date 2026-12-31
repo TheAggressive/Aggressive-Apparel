@@ -92,6 +92,8 @@ Store Enhancements → Wishlist button placement:
 
 On single-product templates containing `woocommerce/add-to-cart-with-options`, WooCommerce's variation-aware button takes precedence and the main product's separate theme button is suppressed. Related-product cards keep their theme buttons. The placement modes above apply to templates without that native form.
 
+WooCommerce adds its button to the end of that form when the page renders, so it is not in any template and cannot be moved in the Site Editor. For signed-in shoppers it is an outline pill: closed to a heart in a circle where a pointer can hover (it opens on hover or keyboard focus), and shown whole on touch screens. Guests get the theme's heart-only button in the same position.
+
 Store-wide **Wishlist Unsaved Icon** and **Wishlist Saved Icon** controls live under **Appearance → Store Enhancements → Customer Engagement**. These apply to automatic card buttons and the native product-page button. Standalone Wishlist Button blocks offer their own icon overrides in the editor.
 
 Guests keep browser saves. Signed-in customers use WooCommerce's account wishlist, and confirmed guest saves merge after login when a wishlist surface loads. Unconfigured variable products save in the current browser for guests and signed-in shoppers without navigating away. They appear as “Saved on this device” with a choose-options action worded by Store Copy's Variable Product Button Text; selecting options and saving a variation lets WooCommerce sync the item to the account. Published out-of-stock products can still be saved. The theme's Wishlist toggle enables WooCommerce's experimental backend while this theme is active; no persistent WooCommerce feature option is overwritten. On older WooCommerce versions without Shopper Lists, browser storage remains available.
@@ -243,7 +245,7 @@ Place `aggressive-blocks/copyright` in the **footer template part** (already in 
 
 1. Turn on the matching Store Enhancement before expecting commerce UI.
 2. For filters: insert `shop-archive-header` (or both filter blocks) on **all** product archive templates you use.
-3. For wishlist: create a page with the `wishlist` block; set button placement to `block` if you want full template control.
+3. For wishlist: create a page with the `wishlist` block; set button placement to `block` if you want full template control (this does not move WooCommerce's button on a product page that uses its Add to Cart form).
 4. Prefer product-card blocks inside `woocommerce/product-template` so they inherit product context.
 5. After template edits, view a real shop archive and a plain blog post — filters should load only on the archive.
 

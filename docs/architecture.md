@@ -347,7 +347,7 @@ Retina-ready image sizes defined in [class-image-sizes.php](../includes/Core/cla
 
 ## Block Patterns
 
-Located in `patterns/` (83 files). Prefer the Site Editor / pattern inserter over maintaining a full list here. Representative categories include navigation, shop archives, PDP conversion, homepage merchandising, and cart recovery. Placement guidance: [`block-placement.md`](block-placement.md).
+Located in `patterns/` (96 files). Prefer the Site Editor / pattern inserter over maintaining a full list here. Representative categories include navigation, shop archives, PDP conversion, homepage merchandising, and cart recovery. Placement guidance: [`block-placement.md`](block-placement.md).
 
 ## Common Tasks
 

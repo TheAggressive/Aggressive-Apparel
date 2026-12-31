@@ -116,6 +116,27 @@ test( 'guest hearts persist across reloads without a routine notice', async ( {
 	}
 } );
 
+test( 'the product page pill renames itself when a guest saves', async ( {
+	browser,
+	baseURL,
+} ) => {
+	const context = await browser.newContext( {
+		baseURL,
+		storageState: { cookies: [], origins: [] },
+	} );
+	try {
+		const page = await context.newPage();
+		await page.goto( `/?p=${ fixture.variable }` );
+		const pill = page.locator( 'button.aa-wishlist-pill' );
+		await expect( pill ).toHaveAccessibleName( /^add to wishlist$/i );
+		await pill.click();
+		await expect( pill ).toHaveAccessibleName( /^saved to wishlist$/i );
+		await expect( pill ).toHaveAttribute( 'aria-pressed', 'true' );
+	} finally {
+		await context.close();
+	}
+} );
+
 test( 'variable account saves stay local and never navigate or POST a parent', async ( {
 	page,
 } ) => {

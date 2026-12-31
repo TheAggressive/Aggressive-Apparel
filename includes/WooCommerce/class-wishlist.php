@@ -484,6 +484,35 @@ BLOCKS;
 	}
 
 	/**
+	 * The product page's labelled heart, for shoppers without an account button.
+	 *
+	 * Takes the same pill classes as WooCommerce's button so one set of styles
+	 * drives both. The visible text is the accessible name; CSS shows the one
+	 * matching aria-pressed, so the script has no text to swap.
+	 *
+	 * @param int $product_id Product ID.
+	 * @return string
+	 */
+	public static function get_heart_pill_html( int $product_id ): string {
+		if ( $product_id <= 0 ) {
+			return '';
+		}
+
+		self::ensure_assets();
+
+		$product = function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
+
+		return sprintf(
+			'<button type="button" class="aggressive-apparel-wishlist__toggle aa-wishlist-pill" data-aa-product-id="%1$d" data-aa-product-type="%2$s" aria-pressed="false"><span class="aa-wishlist-pill__icon">%3$s</span><span class="aggressive-apparel-wishlist__label aa-wishlist-pill__label"><span class="aa-wishlist-pill__add">%4$s</span><span class="aa-wishlist-pill__saved">%5$s</span></span></button>',
+			$product_id,
+			esc_attr( $product instanceof \WC_Product ? $product->get_type() : '' ),
+			self::get_toggle_icon_html(),
+			esc_html( Feature_Settings::get_wishlist_button_text() ),
+			esc_html__( 'Saved to wishlist', 'aggressive-apparel' )
+		);
+	}
+
+	/**
 	 * Dual-layer heart for wishlist toggles (stroke idle → fill on active).
 	 *
 	 * Stroking the silhouette alone looks muddy at chip size; a separate fill

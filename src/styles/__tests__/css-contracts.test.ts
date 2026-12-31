@@ -1526,3 +1526,34 @@ describe( 'links in running text', () => {
 		] );
 	} );
 } );
+
+describe( 'product page wishlist pill', () => {
+	const pill = 'button.aa-wishlist-pill[type=button]';
+	const closed = `${ pill }:not(:hover,:focus-visible)`;
+	let wishlist: CompiledCss;
+
+	beforeAll( async () => {
+		wishlist = await CompiledCss.load(
+			'src/styles/woocommerce/wishlist.css'
+		);
+	} );
+
+	it( 'is open by default, so touch screens show the whole button', async () => {
+		expect(
+			await wishlist.declarations( pill, 'grid-template-columns' )
+		).toEqual( [
+			expect.objectContaining( { value: 'auto 1fr', conditions: [] } ),
+		] );
+	} );
+
+	it( 'closes only where a pointer can hover, and not on keyboard focus', async () => {
+		expect(
+			await wishlist.declarations( closed, 'grid-template-columns' )
+		).toEqual( [
+			expect.objectContaining( {
+				value: 'auto 0fr',
+				conditions: [ '@media (hover:hover)' ],
+			} ),
+		] );
+	} );
+} );

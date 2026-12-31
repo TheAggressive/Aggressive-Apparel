@@ -102,6 +102,105 @@
 	}
 }
 
+/* WooCommerce's variation-aware button on the product page: a heart in a
+   circle that grows into a pill with its label on hover or keyboard focus, so
+   Add to Cart stays the one button at rest. The label is only clipped, so it
+   still names the button. The attribute is added by Wishlist_Integration.
+   Colours follow currentcolor and the type size is zero-specificity, so the
+   block's editor settings still win. */
+:where(.wc-block-add-to-wishlist-button) {
+	font-size: var(--wp--preset--font-size--x-small);
+}
+
+.wc-block-add-to-wishlist-button
+	.wc-block-add-to-wishlist-button__toggle[data-aa-wishlist-native] {
+	/* Add to Cart's height (46.4px) in whole pixels, so the circle stays round. */
+	--aa-wishlist-size: 2.875rem;
+
+	display: inline-grid;
+	grid-template-columns: auto 0fr;
+	align-items: center;
+	gap: 0;
+	min-width: var(--aa-wishlist-size);
+	min-height: var(--aa-wishlist-size);
+
+	/* Centres the 16px heart inside the 2px border. */
+	padding-inline: calc((var(--aa-wishlist-size) - 4px - 1rem) / 2);
+	border: 2px solid color-mix(in srgb, currentcolor 20%, transparent);
+	border-radius: var(--aa-radius-button);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+
+	& .wc-block-add-to-wishlist-button__icon {
+		/* The heart is drawn low in its box; this centres it in the circle. */
+		translate: 0 -0.625px;
+
+		/* An even size leaves whole pixels on both sides of the circle. */
+		& svg {
+			width: 1rem;
+			height: 1rem;
+		}
+	}
+
+	& .wc-block-add-to-wishlist-button__label {
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		opacity: 0;
+	}
+
+	&:focus-visible {
+		grid-template-columns: auto 1fr;
+		padding-inline-end: var(--wp--preset--spacing--4);
+		outline: 2px solid transparent;
+		box-shadow: var(--aa-focus-ring);
+
+		& .wc-block-add-to-wishlist-button__label {
+			padding-inline-start: 0.5rem;
+			opacity: 1;
+		}
+	}
+
+	&[aria-pressed="true"] .wc-block-add-to-wishlist-button__icon {
+		color: var(--aa-color-accent);
+	}
+
+	/* Touch screens keep the circle: a tap there saves, it does not reveal. A
+	   disabled button still opens, to say that options come first. */
+	@media (hover: hover) {
+		&:hover {
+			grid-template-columns: auto 1fr;
+			padding-inline-end: var(--wp--preset--spacing--4);
+
+			& .wc-block-add-to-wishlist-button__label {
+				padding-inline-start: 0.5rem;
+				opacity: 1;
+			}
+
+			&:not(:disabled) {
+				border-color: currentcolor;
+				text-decoration: none;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			grid-template-columns var(--aa-duration-normal)
+				var(--aa-ease-default),
+			padding var(--aa-duration-normal) var(--aa-ease-default),
+			border-color var(--aa-duration-fast) var(--aa-ease-default);
+
+		& .wc-block-add-to-wishlist-button__label {
+			transition:
+				opacity var(--aa-duration-normal) var(--aa-ease-default),
+				padding var(--aa-duration-normal) var(--aa-ease-default);
+		}
+	}
+}
+
 /* Library icons keep separate unsaved and saved silhouettes. */
 .aa-wishlist-icon-idle,
 .aa-wishlist-icon-saved {

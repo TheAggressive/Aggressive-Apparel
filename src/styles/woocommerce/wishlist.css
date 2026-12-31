@@ -102,10 +102,12 @@
 	}
 }
 
-/* WooCommerce's variation-aware button on the product page: a heart in a
-   circle that grows into a pill with its label on hover or keyboard focus, so
-   Add to Cart stays the one button at rest. The label is only clipped, so it
-   still names the button. The attribute is added by Wishlist_Integration.
+/* WooCommerce's variation-aware button on the product page: an outline pill,
+   closed to a heart in a circle where a pointer can hover, and opened again by
+   hover or keyboard focus, so Add to Cart stays the one button at rest. Touch
+   screens cannot hover, so they keep the whole pill. The label is only
+   clipped, so it still names the button. The attribute is added by
+   Wishlist_Integration.
    Colours follow currentcolor and the type size is zero-specificity, so the
    block's editor settings still win. */
 :where(.wc-block-add-to-wishlist-button) {
@@ -118,14 +120,15 @@
 	--aa-wishlist-size: 2.875rem;
 
 	display: inline-grid;
-	grid-template-columns: auto 0fr;
+	grid-template-columns: auto 1fr;
 	align-items: center;
 	gap: 0;
 	min-width: var(--aa-wishlist-size);
 	min-height: var(--aa-wishlist-size);
 
-	/* Centres the 16px heart inside the 2px border. */
-	padding-inline: calc((var(--aa-wishlist-size) - 4px - 1rem) / 2);
+	/* Centres the 16px heart inside the 2px border of the closed circle. */
+	padding-inline: calc((var(--aa-wishlist-size) - 4px - 1rem) / 2)
+		var(--wp--preset--spacing--4);
 	border: 2px solid color-mix(in srgb, currentcolor 20%, transparent);
 	border-radius: var(--aa-radius-button);
 	font-weight: 700;
@@ -148,41 +151,39 @@
 		min-width: 0;
 		overflow: hidden;
 		white-space: nowrap;
-		opacity: 0;
+		padding-inline-start: 0.5rem;
 	}
 
 	&:focus-visible {
-		grid-template-columns: auto 1fr;
-		padding-inline-end: var(--wp--preset--spacing--4);
 		outline: 2px solid transparent;
 		box-shadow: var(--aa-focus-ring);
+	}
 
-		& .wc-block-add-to-wishlist-button__label {
-			padding-inline-start: 0.5rem;
-			opacity: 1;
-		}
+	/* WooCommerce underlines on hover, which a tap also leaves behind. */
+	&:hover:not(:disabled) {
+		text-decoration: none;
 	}
 
 	&[aria-pressed="true"] .wc-block-add-to-wishlist-button__icon {
 		color: var(--aa-color-accent);
 	}
 
-	/* Touch screens keep the circle: a tap there saves, it does not reveal. A
-	   disabled button still opens, to say that options come first. */
+	/* A disabled button still opens, to say that options come first. */
 	@media (hover: hover) {
-		&:hover {
-			grid-template-columns: auto 1fr;
-			padding-inline-end: var(--wp--preset--spacing--4);
+		&:not(:hover, :focus-visible) {
+			grid-template-columns: auto 0fr;
+			padding-inline-end: calc(
+				(var(--aa-wishlist-size) - 4px - 1rem) / 2
+			);
 
 			& .wc-block-add-to-wishlist-button__label {
-				padding-inline-start: 0.5rem;
-				opacity: 1;
+				padding-inline-start: 0;
+				opacity: 0;
 			}
+		}
 
-			&:not(:disabled) {
-				border-color: currentcolor;
-				text-decoration: none;
-			}
+		&:hover:not(:disabled) {
+			border-color: currentcolor;
 		}
 	}
 

@@ -102,24 +102,35 @@
 	}
 }
 
-/* WooCommerce's variation-aware button on the product page: an outline pill,
-   closed to a heart in a circle where a pointer can hover, and opened again by
-   hover or keyboard focus, so Add to Cart stays the one button at rest. Touch
-   screens cannot hover, so they keep the whole pill. The label is only
-   clipped, so it still names the button. The attribute is added by
-   Wishlist_Integration.
+/* The product page's wishlist button: an outline pill, closed to a heart in a
+   circle where a pointer can hover, and opened again by hover or keyboard
+   focus, so Add to Cart stays the one button at rest. Touch screens cannot
+   hover, so they keep the whole pill. The label is only clipped, so it still
+   names the button. Signed-in shoppers get WooCommerce's variation-aware
+   button (Wishlist_Integration adds the pill classes); guests get the theme's.
    Colours follow currentcolor and the type size is zero-specificity, so the
    block's editor settings still win. */
-:where(.wc-block-add-to-wishlist-button) {
+:where(.wc-block-add-to-wishlist-button, .aa-wishlist-pill) {
 	font-size: var(--wp--preset--font-size--x-small);
 }
 
-.wc-block-add-to-wishlist-button
-	.wc-block-add-to-wishlist-button__toggle[data-aa-wishlist-native] {
+/* The guest button has no block wrapper to space it from the form. */
+:where(.aggressive-apparel-wishlist__toggle.aa-wishlist-pill) {
+	margin-block-start: 0.5em;
+}
+
+:where(.aa-wishlist-pill__icon) {
+	display: inline-flex;
+}
+
+/* The type attribute lifts this above WooCommerce's two-class link styling. */
+button.aa-wishlist-pill[type="button"] {
 	/* Add to Cart's height (46.4px) in whole pixels, so the circle stays round. */
 	--aa-wishlist-size: 2.875rem;
 
-	display: inline-grid;
+	/* A block, so both buttons sit the same distance under Add to Cart. */
+	display: grid;
+	width: fit-content;
 	grid-template-columns: auto 1fr;
 	align-items: center;
 	gap: 0;
@@ -131,12 +142,16 @@
 		var(--wp--preset--spacing--4);
 	border: 2px solid color-mix(in srgb, currentcolor 20%, transparent);
 	border-radius: var(--aa-radius-button);
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	font-family: inherit;
 	font-weight: 700;
 	line-height: 1.1;
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 
-	& .wc-block-add-to-wishlist-button__icon {
+	& .aa-wishlist-pill__icon {
 		/* The heart is drawn low in its box; this centres it in the circle. */
 		translate: 0 -0.625px;
 
@@ -147,7 +162,7 @@
 		}
 	}
 
-	& .wc-block-add-to-wishlist-button__label {
+	& .aa-wishlist-pill__label {
 		min-width: 0;
 		overflow: hidden;
 		white-space: nowrap;
@@ -164,8 +179,13 @@
 		text-decoration: none;
 	}
 
-	&[aria-pressed="true"] .wc-block-add-to-wishlist-button__icon {
+	&[aria-pressed="true"] .aa-wishlist-pill__icon {
 		color: var(--aa-color-accent);
+	}
+
+	&[aria-pressed="true"] .aa-wishlist-pill__add,
+	&[aria-pressed="false"] .aa-wishlist-pill__saved {
+		display: none;
 	}
 
 	/* A disabled button still opens, to say that options come first. */
@@ -176,7 +196,7 @@
 				(var(--aa-wishlist-size) - 4px - 1rem) / 2
 			);
 
-			& .wc-block-add-to-wishlist-button__label {
+			& .aa-wishlist-pill__label {
 				padding-inline-start: 0;
 				opacity: 0;
 			}
@@ -194,7 +214,7 @@
 			padding var(--aa-duration-normal) var(--aa-ease-default),
 			border-color var(--aa-duration-fast) var(--aa-ease-default);
 
-		& .wc-block-add-to-wishlist-button__label {
+		& .aa-wishlist-pill__label {
 			transition:
 				opacity var(--aa-duration-normal) var(--aa-ease-default),
 				padding var(--aa-duration-normal) var(--aa-ease-default);

@@ -94,6 +94,33 @@ class Test_Wishlist_Integration extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'aria-hidden="true"', $html );
 	}
 
+	/** Account and guest buttons carry the same pill classes, named by their text. */
+	public function test_account_and_guest_buttons_share_the_pill(): void {
+		$block                    = new \WP_Block(
+			array(
+				'blockName' => 'woocommerce/add-to-wishlist-button',
+				'attrs'     => array(),
+			)
+		);
+		$block->context['postId'] = 42;
+		$native                   = $this->integration->render_button(
+			'<button class="wc-block-add-to-wishlist-button__toggle"><span class="wc-block-add-to-wishlist-button__icon"></span><span class="wc-block-add-to-wishlist-button__label">Add</span></button>',
+			array(),
+			$block
+		);
+		wp_set_current_user( 0 );
+		$guest = $this->integration->render_button( '', array(), $block );
+
+		foreach ( array( $native, $guest ) as $html ) {
+			foreach ( array( 'aa-wishlist-pill', 'aa-wishlist-pill__icon', 'aa-wishlist-pill__label' ) as $class_name ) {
+				$this->assertMatchesRegularExpression( '/class="[^"]*\b' . $class_name . '(?![-_\w])/', $html );
+			}
+		}
+		$this->assertStringContainsString( 'Saved to wishlist', $guest );
+		// An aria-label would override the text that changes once saved.
+		$this->assertStringNotContainsString( 'aria-label', $guest );
+	}
+
 	/** Guest saving remains available where WooCommerce hides its button. */
 	public function test_native_button_is_available_to_guests(): void {
 		wp_set_current_user( 0 );

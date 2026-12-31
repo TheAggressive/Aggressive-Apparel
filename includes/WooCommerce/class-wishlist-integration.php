@@ -136,7 +136,8 @@ class Wishlist_Integration {
 
 	/**
 	 * Keep the native variation-aware button; replace only its visual icons.
-	 * Guests receive the theme's local-save button in the same position.
+	 * Guests receive the theme's local-save button in the same position, styled
+	 * as the same pill.
 	 *
 	 * @param string    $html Rendered button.
 	 * @param array     $parsed Parsed block.
@@ -154,7 +155,7 @@ class Wishlist_Integration {
 		Wishlist::mark_button_block_rendered( $product_id );
 		Wishlist::ensure_assets();
 		if ( ! is_user_logged_in() ) {
-			return Wishlist::get_heart_button_html( $product_id );
+			return Wishlist::get_heart_pill_html( $product_id );
 		}
 		$icons = array(
 			(string) get_option( self::ICON_OPTION, 'heart-outline' ),
@@ -178,13 +179,15 @@ class Wishlist_Integration {
 			$html
 		);
 		$processor = new \WP_HTML_Tag_Processor( $html );
-		while ( $processor->next_tag(
-			array(
-				'tag_name'   => 'BUTTON',
-				'class_name' => 'wc-block-add-to-wishlist-button__toggle',
-			)
-		) ) {
-			$processor->set_attribute( 'data-aa-wishlist-native', '' );
+		while ( $processor->next_tag() ) {
+			if ( $processor->has_class( 'wc-block-add-to-wishlist-button__toggle' ) ) {
+				$processor->set_attribute( 'data-aa-wishlist-native', '' );
+				$processor->add_class( 'aa-wishlist-pill' );
+			} elseif ( $processor->has_class( 'wc-block-add-to-wishlist-button__icon' ) ) {
+				$processor->add_class( 'aa-wishlist-pill__icon' );
+			} elseif ( $processor->has_class( 'wc-block-add-to-wishlist-button__label' ) ) {
+				$processor->add_class( 'aa-wishlist-pill__label' );
+			}
 		}
 		return $processor->get_updated_html();
 	}

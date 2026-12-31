@@ -6,7 +6,7 @@ Official WooCommerce block theme for [Aggressive Apparel](https://theaggressive.
 
 ## Features
 
-- **Full Site Editing** — 20 templates, 83 block patterns, complete `theme.json` configuration
+- **Full Site Editing** — 20 templates, 96 block patterns, complete `theme.json` configuration
 - **WooCommerce integration** — product gallery, color swatches, and custom shop/cart/checkout templates
 - **Design system tokens** — `theme.json` as source of truth with a compiled `--aa-*` alias layer
 - **17 store enhancements** — premium features behind toggle flags; disabled features load zero hooks or assets
@@ -185,7 +185,7 @@ aggressive-apparel/
 │   ├── Core/                 # Theme supports, icons, updates, adaptive colors
 │   └── WooCommerce/          # Store features and WooCommerce integration
 ├── parts/                    # Template parts (header, footer)
-├── patterns/                 # Block patterns (83)
+├── patterns/                 # Block patterns (96)
 ├── src/
 │   ├── blocks/               # Standard blocks (6)
 │   ├── blocks-interactivity/ # Interactivity API blocks (28, incl. nav and wishlist children)
@@ -365,7 +365,7 @@ Added via `Bootstrap::add_security_headers()`:
 - WordPress 7.0+
 - PHP 8.2+ (the CI gate, PHPStan, and Composer pin the supported floor)
 - Node.js 24+ with pnpm 11+
-- WooCommerce 7.0+ (recommended)
+- WooCommerce 11.3+ for the store features (the oldest version CI tests)
 - WordPress Studio with its terminal CLI enabled
 - MySQL or MariaDB server binary for native PHPUnit (the system service may stay stopped)
 - Docker only for explicit `pnpm qa:ci` release-parity runs

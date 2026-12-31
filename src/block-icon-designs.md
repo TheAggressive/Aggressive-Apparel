@@ -14,7 +14,6 @@ Each listed block has a local `icon.svg` source asset and a matching `icon.tsx` 
 | ------------------------------------------------- | ------------ | ---------------------------------------------------------------------------- |
 | `src/blocks/product-rating`                       | Commerce     | Native-style rating star with a short review score row.                      |
 | `src/blocks/aggressive-apparel-logo`              | Utility      | Native-style framed A mark for the brand logo block.                         |
-| `src/blocks/copyright`                            | Utility      | Shielded copyright mark with native editor proportions.                      |
 | `src/blocks/icon`                                 | Utility      | Reusable icon tile with a simple spark glyph.                                |
 | `src/blocks/dark-mode-toggle`                     | Utility      | Native-style switch with a moon state.                                       |
 | `src/blocks-interactivity/navigation`             | Navigation   | Native-style navigation rows branching to a menu node.                       |
@@ -39,17 +38,9 @@ Each listed block has a local `icon.svg` source asset and a matching `icon.tsx` 
 | `src/blocks-interactivity/product-tabs`           | Commerce     | Native tabbed product information panel.                                     |
 | `src/blocks-interactivity/filter-toggle`          | Commerce     | Native filter funnel with active toggle.                                     |
 | `src/blocks-interactivity/filter-active-bar`      | Commerce     | Native active filter chips row.                                              |
-| `src/blocks-interactivity/hero-carousel`          | Motion Media | Native hero media slide with pagination.                                     |
-| `src/blocks-interactivity/horizontal-scroll`      | Motion Media | Native horizontal card rail.                                                 |
-| `src/blocks-interactivity/parallax`               | Motion Media | Native offset layers for depth movement.                                     |
-| `src/blocks-interactivity/animate-on-scroll`      | Motion Media | Native viewport with an entering block.                                      |
-| `src/blocks-interactivity/ticker`                 | Motion Media | Native moving content strip.                                                 |
-| `src/blocks-interactivity/card-flip`              | Motion Media | Native card with a flip arrow.                                               |
 | `src/blocks-interactivity/lookbook`               | Motion Media | Native editorial spread.                                                     |
-| `src/blocks-interactivity/split-story`            | Motion Media | Native split editorial layout.                                               |
 | `src/blocks-interactivity/recently-viewed`        | Motion Media | Native eye with a history cue.                                               |
 | `src/blocks-interactivity/countdown-timer`        | Utility      | Native timer with deadline hand.                                             |
-| `src/blocks-interactivity/modal`                  | Utility      | Native modal dialog over page frame.                                         |
 | `src/blocks-interactivity/search`                 | Utility      | Native search lens with result lines.                                        |
 | `src/blocks-interactivity/grid-list-toggle`       | Utility      | Native grid/list layout toggle.                                              |
 | `src/blocks-interactivity/navigation` variations  | Navigation   | Simple nav rows, dropdown nav rows, and ecommerce cart-nav variation glyphs. |

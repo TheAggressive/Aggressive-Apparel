@@ -1246,6 +1246,32 @@ describe( 'editorial sections', () => {
 		).toEqual( expect.arrayContaining( [ '3.5', '2.5', '1.6' ] ) );
 	} );
 
+	it( 'end a rail on the content column, running to the screen edge only below desktop', async () => {
+		const blocks = await CompiledCss.load(
+			'src/styles/woocommerce/blocks.css'
+		);
+		const bleed = blocks
+			.all()
+			.filter(
+				( d ) =>
+					d.selector.startsWith( '.aa-grid-rail' ) &&
+					[
+						'width',
+						'margin-inline-end',
+						'padding-inline-end',
+					].includes( d.prop )
+			);
+
+		expect( bleed.map( ( d ) => d.prop ).sort() ).toEqual( [
+			'margin-inline-end',
+			'padding-inline-end',
+			'width',
+		] );
+		expect(
+			bleed.every( ( d ) => /1024px/.test( d.conditions.join() ) )
+		).toBe( true );
+	} );
+
 	it( 'show every card photo whole, in a square slot', async () => {
 		const blocks = await CompiledCss.load(
 			'src/styles/woocommerce/blocks.css'

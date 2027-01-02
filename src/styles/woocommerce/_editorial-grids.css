@@ -72,13 +72,9 @@
 	scrollbar-width: thin;
 	padding-block-end: var(--wp--preset--spacing--4);
 
-	/* Runs to the screen's edge (through the section's gutter), so the
-	   next card is cut by the screen, not the column; the last card can
-	   still scroll to the gutter line. */
-	width: calc(100% + var(--wp--preset--spacing--gutter));
+	/* Ends on the content column, level with the heading row and dividers;
+	   the half card at the end shows there is more. */
 	max-width: none;
-	margin-inline-end: calc(-1 * var(--wp--preset--spacing--gutter));
-	padding-inline-end: var(--wp--preset--spacing--gutter);
 
 	& > li {
 		flex: 0 0
@@ -94,6 +90,13 @@
 
 	@media (width < 1024px) {
 		--aa-rail-visible: 2.5;
+
+		/* Swiped, it runs to the screen's edge (through the section's
+		   gutter), so the next card is cut by the screen; the last card can
+		   still scroll to the gutter line. */
+		width: calc(100% + var(--wp--preset--spacing--gutter));
+		margin-inline-end: calc(-1 * var(--wp--preset--spacing--gutter));
+		padding-inline-end: var(--wp--preset--spacing--gutter);
 	}
 
 	@media (width < 600px) {
